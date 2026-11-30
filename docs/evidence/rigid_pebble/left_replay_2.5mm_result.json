@@ -1,0 +1,29 @@
+{
+  "side": "left",
+  "mode": "replay",
+  "passed": false,
+  "stop": "completed",
+  "seconds": 2.4999999999999907,
+  "wall_s": 23.977617717930116,
+  "mass_kg": 0.05000000074505806,
+  "friction": 0.9,
+  "particles": 0,
+  "initial_hand_fk_error_m": 0.0,
+  "initial_finger_distance_mm": [
+    -1.2158312957943413,
+    -0.7674533475017783
+  ],
+  "fit": {},
+  "max_lift_mm": 0.0029206275939941406,
+  "final_lift_mm": -0.010292977094650269,
+  "max_unsupported_hold_s": 0.0,
+  "final_support_up_N": 0.4900883138179779,
+  "final_hand_up_N": 0.0,
+  "object_xml": "assets/rigid_pebble_1130/object_50g.xml",
+  "initialization": "mapped rigid generalized coordinates; zero initial velocities; no soft particles or object binding",
+  "source_motion": "previous recorded actual joint motion, not the previous closed-loop controller",
+  "force_limits_Nm": {
+    "thumb": 0.2,
+    "index": 0.1
+  }
+}

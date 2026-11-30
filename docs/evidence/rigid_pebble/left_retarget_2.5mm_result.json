@@ -1,0 +1,47 @@
+{
+  "side": "left",
+  "mode": "retarget",
+  "passed": false,
+  "stop": "completed",
+  "seconds": 4.199999999999955,
+  "wall_s": 12.536847005947493,
+  "mass_kg": 0.05000000074505806,
+  "friction": 0.9,
+  "particles": 0,
+  "initial_hand_fk_error_m": 0.0,
+  "initial_finger_distance_mm": [
+    -1.2158312957943413,
+    -0.7674533475017783
+  ],
+  "fit": {
+    "open": {
+      "distance_mm": [
+        0.7999924875918668,
+        0.7999900876272401
+      ],
+      "success": true,
+      "max_joint_change_rad": 0.02048161373586732
+    },
+    "close": {
+      "distance_mm": [
+        -0.15000364334052663,
+        -0.15000371579171734
+      ],
+      "success": true,
+      "max_joint_change_rad": 0.010717640050448507
+    }
+  },
+  "max_lift_mm": -0.0033117830753326416,
+  "final_lift_mm": -0.009756535291671753,
+  "max_unsupported_hold_s": 0.0,
+  "max_target_overlap_mm": 0.07572956383228302,
+  "final_support_up_N": 0.4911859631538391,
+  "final_hand_up_N": 0.0,
+  "object_xml": "assets/rigid_pebble_1130/object_50g.xml",
+  "initialization": "mapped rigid generalized coordinates; zero initial velocities; no soft particles or object binding",
+  "source_motion": "previous recorded actual joint motion, not the previous closed-loop controller",
+  "force_limits_Nm": {
+    "thumb": 0.2,
+    "index": 0.1
+  }
+}

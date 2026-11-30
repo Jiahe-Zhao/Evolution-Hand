@@ -1,0 +1,136 @@
+{
+  "stop": "high_pressure_lift_not_held",
+  "acceptance_passed": false,
+  "mass_g": 50.00000074505806,
+  "mu": 0.9,
+  "trigger_s": 0.10500000000000002,
+  "max_hold_s": 0.0,
+  "max_stone_rise_mm": 0.6125718355178833,
+  "final_stone_rise_mm": 0.3996603190898895,
+  "final_stone_tilt_deg": 5.780315614437815,
+  "max_overlap_mm": 0.14200711250305176,
+  "object_xml": "/home/zjh/Evolution_PC/scripts/nov20/ax50_pebble07/assets/object_topwide_50g.xml",
+  "thumb_start": 7852,
+  "thumb_end": 8104,
+  "thumb_body": 28,
+  "pressure_targets_N": {
+    "thumb": 1.2,
+    "index_elastic": 1.1
+  },
+  "prelift_gate_N": null,
+  "forced_lift_without_stable_gate": true,
+  "restored_from": "dualpad_highpressure_1130_checkpoint.npz",
+  "diagnostic_only": true,
+  "local_compression_stop_disabled_by_user": true,
+  "simulation_dt_s": 0.000125,
+  "cartesian_lead_cap_m": 0.0012,
+  "prelift_stable_s": 0.0,
+  "constitutive_model": {
+    "model": "compressible log Neo-Hookean",
+    "same_small_strain_Lame": true,
+    "mu_Pa": 5000,
+    "lambda_Pa": 10000,
+    "continuation_below_J": 0.01,
+    "scope": "distal thumb and index volumes"
+  },
+  "physical_substep_min_J": {
+    "index": 0.020293841138482094,
+    "thumb": 0.18310554325580597
+  },
+  "prelift_filter_tau_approx_s": 0.05,
+  "prelift_motion_window_s": 0.5,
+  "prelift_max_position_span_mm": 0.5,
+  "controller": "direct wrist lift after 0.1 s from high-pressure checkpoint; no stable-clamp gate; retained preload and 1.20/1.10 N force targets",
+  "index_volume_update_stats": [
+    213.0,
+    -0.4596583843231201,
+    0.0011715184664353728,
+    0.0
+  ],
+  "index_volume_stage_counts": [
+    33,
+    180
+  ],
+  "volume_fix": {
+    "method": "determinant-domain backtracking inside VBD truncation before velocity update",
+    "minimum_volume_ratio": 0.001,
+    "safety_fraction": 0.9,
+    "material_changed": false,
+    "contact_disabled": false,
+    "geometry_changed": false
+  },
+  "volume_update_stats": [
+    0.0,
+    0.07579557597637177,
+    0.07579557597637177,
+    0.0
+  ],
+  "volume_stage_counts": [
+    0,
+    0
+  ],
+  "actual_mu_range": [
+    0.8999999761581421,
+    0.8999999761581421
+  ],
+  "max_thumb_compression_mm": 1.2314963844416809,
+  "max_thumb_contact_hull_mm2": 46.816139644271324,
+  "max_index_contact_hull_mm2": 23.100325201107538,
+  "max_thumb_normal_N": 1.1007354259490967,
+  "max_index_elastic_N": 1.0770710706710815,
+  "time_s": 2.114999999999977,
+  "final_contact_height_fractions": {
+    "thumb": 0.6263363414275291,
+    "index": 0.6641735397214675
+  },
+  "thumb_tet_volume_ratio_range": [
+    0.18680817309713058,
+    1.2430967089027696
+  ],
+  "thumb_no_inverted_tets": true,
+  "geometry_clearance_mm": {
+    "final": -0.02919504883504981,
+    "min": -0.03982494583779084,
+    "max": 0.00015890931343714998
+  },
+  "independent_contact_audit": {
+    "rigid_backing_contact_peak_N": {
+      "thumb": 0,
+      "index": 0
+    },
+    "last_half_second_external_normal_max_N": 0.6673526167869568,
+    "last_half_second_other_hand_max_N": 0.0,
+    "last_half_second_mean_N": {
+      "thumb_mean_N": 0.7863861363713104,
+      "index_mean_N": 0.7449032519713487,
+      "thumb_vertical_N": 0.13059937747398226,
+      "index_vertical_N": 0.08483608987523557,
+      "thumb_up_friction_N": 0.05533585262699237,
+      "index_up_friction_N": 0.03610156660514543,
+      "support_fz": 0.27513277619191917
+    },
+    "joint_saturation_frame_counts": {
+      "thumb": 0,
+      "index": 0
+    },
+    "last_half_second_IK_residual_mm": {
+      "thumb": 1.262145530849319,
+      "index": 0.004539299502672448
+    }
+  },
+  "independent_hold_audit": {
+    "time_s": 2.114999999999977,
+    "last_half_second_force_N": {
+      "thumb_mean_N": 0.7863861363713104,
+      "index_mean_N": 0.7449032519713487,
+      "index_elastic_N": 0.7092966517009357,
+      "thumb_vertical_N": 0.13059937747398226,
+      "index_vertical_N": 0.08483608987523557,
+      "support_fz": 0.27513277619191917
+    },
+    "last_half_second_clearance_min_mm": -0.03982494583779084,
+    "last_half_second_position_span_mm": 0.5405145287513733,
+    "last_half_second_balance_error_N": 6.824354113693643e-05
+  },
+  "physical_quality_passed": false
+}

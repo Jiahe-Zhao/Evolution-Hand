@@ -6,7 +6,7 @@ import warp as wp
 from .runtime import HandRuntime
 ROOT=Path(__file__).resolve().parents[1]
 
-def create(scene,**kwargs):
+def create(scene,object_xml=None,**kwargs):
     spec=json.loads((ROOT/'configs/newton_scenes.json').read_text())[scene]
     sys.path.insert(0,str(ROOT/spec['module_dir']))
     module=importlib.import_module(spec['module']);original=getattr(module,spec['class'])
@@ -18,7 +18,7 @@ def create(scene,**kwargs):
         module.OUT_DIR.mkdir(parents=True,exist_ok=True)
         hand.clean_summary=getattr(module,'clean_'+task+'_xml')(hand.source_xml,hand.clean_xml)
     if scene=='ax50-04':hand.extra_leaf_force=None
-    if scene=='ax50-07':hand.object_xml=module.OBJECT_XML
+    if scene=='ax50-07':hand.object_xml=Path(object_xml) if object_xml is not None else module.OBJECT_XML
     if scene=='ax50-14':hand.brush_xml=module.DEFAULT_BRUSH_XML
     if scene=='ax50-05':
         kwargs.setdefault('position',module.MOUNT);kwargs.setdefault('orientation',module.HAND_ROT.as_quat())

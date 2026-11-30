@@ -1,0 +1,48 @@
+from common import *
+sys.path.insert(0,str(ROOT/'scripts/nov20/ax50_pebble07'))
+from render_pebble import VisualSkin,load_object,rot,camera,panel,strip,encode,setup_font,ImageDraw
+import csv
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+setup_font()
+fig,axes=plt.subplots(3,1,figsize=(10,9),sharex=True)
+for side in ['left','right']:
+ tag=side+'_retarget_2.5mm'
+ z=np.load(OUT/(tag+'.npz'));t=z['time'];bq=z['body_q'];names=list(map(str,z['body_names']));idx={n.rsplit('/',1)[-1]:i for i,n in enumerate(names)}
+ rows=list(csv.DictReader((OUT/(tag+'.csv')).open()))
+ vals=lambda key:np.array([float(r[key]) for r in rows])
+ meta=json.loads((OUT/(tag+'_result.json')).read_text())
+ skin=VisualSkin(side,names,device='cpu');geoms,fixed=load_object(ROOT/meta['object_xml'])
+ points=[]
+ for i in np.linspace(0,len(t)-1,12,dtype=int):
+  v,f=skin.update(bq[i]);points.extend(v[::80])
+ center=bq[0,idx['item'],:3];near=np.array([center+np.array([x,y,z]) for x in [-.028,.028] for y in [-.028,.028] for z in [-.018,.028]])
+ dirs=[[-.65,-1,.48],[1,.08,.16]]
+ if side=='right':dirs=[np.array(d)*[1,-1,1] for d in dirs]
+ cams=[camera(points,dirs[0]),camera(near,dirs[1])]
+ contacts=json.loads((OUT/(tag+'_contacts.json')).read_text())
+ frames=[]
+ for i in np.unique(np.searchsorted(t,np.arange(t[0],t[-1],1/30)).clip(0,len(t)-1)):
+  r=rot(bq[i,:,3:]);p=bq[i,:,:3];meshes=list(fixed)
+  for g in geoms:
+   j=idx[g['body']];meshes.append((g['v']@(r[j]@g['R']).T+p[j]+r[j]@g['p'],g['geom'][1],g['geom'][2],g['geom'][3]))
+  v,f=skin.update(bq[i]);meshes.append((v,f,(222,174,143),'hand'))
+  ims=[]
+  for cam in cams:
+   im=panel(meshes,cam);draw=ImageDraw.Draw(im)
+   for c in contacts[i]:
+    pt=np.asarray(c[:3])@cam[0]*cam[1]+cam[2];color=(255,80,50) if c[6]==0 else (40,210,255) if c[6]==1 else (180,180,180)
+    draw.ellipse((pt[0]-3,pt[1]-3,pt[0]+3,pt[1]+3),fill=color)
+   ims.append(im)
+  foot=[f't={t[i]:.2f}s | {rows[i]["phase"]}',f'Thumb {vals("thumb_N")[i]:.3f} N | Index {vals("index_N")[i]:.3f} N',f'Hand up {vals("hand_up_N")[i]:.3f} N | Weight 0.491 N']
+  frames.append(strip(ims,['Whole hand','Stone and contact points'],[foot,foot],f'AX50 RigidTactile | {side} | 2x slow | grasp NOT achieved'))
+ frames[len(frames)//2].save(OUT/(tag+'_preview.png'));encode(OUT/(tag+'.mp4'),15,frames)
+ axes[0].plot(t,vals('thumb_N'),label=side+' thumb');axes[0].plot(t,vals('index_N'),'--',label=side+' index')
+ axes[1].plot(t,vals('hand_up_N'),label=side+' hand');axes[1].plot(t,vals('support_up_N'),'--',label=side+' support')
+ axes[2].plot(t,vals('lift_mm'),label=side)
+for ax in axes:ax.legend();ax.grid(alpha=.25);ax.axvline(1.2,color='gray',ls=':')
+axes[0].set_ylabel('Finger normal force (N)');axes[1].set_ylabel('Vertical force (N)');axes[1].axhline(.4905,color='black',ls=':',label='weight');axes[2].set_ylabel('Stone rise (mm)');axes[2].set_xlabel('Physics time (s)')
+fig.suptitle('Rigid hand pebble trial: both hands remain supported by tray')
+fig.tight_layout();fig.savefig(OUT/'force_curves.png',dpi=160)
+
