@@ -1,0 +1,62 @@
+[
+  {
+    "name": "motion_left",
+    "passed": true,
+    "returncode": 0
+  },
+  {
+    "name": "contact_left_link_2_0",
+    "passed": true,
+    "returncode": 0
+  },
+  {
+    "name": "contact_left_link_2_3",
+    "passed": true,
+    "returncode": 0
+  },
+  {
+    "name": "no_contact_left",
+    "passed": true,
+    "returncode": 0
+  },
+  {
+    "name": "motion_right",
+    "passed": true,
+    "returncode": 0
+  },
+  {
+    "name": "contact_right_link_2_0",
+    "passed": true,
+    "returncode": 0
+  },
+  {
+    "name": "contact_right_link_2_3",
+    "passed": true,
+    "returncode": 0
+  },
+  {
+    "name": "no_contact_right",
+    "passed": true,
+    "returncode": 0
+  },
+  {
+    "name": "cpu_contact",
+    "passed": true,
+    "returncode": 0
+  },
+  {
+    "name": "benchmark_soft",
+    "passed": true,
+    "returncode": 0
+  },
+  {
+    "name": "benchmark_rigid_same_dt",
+    "passed": true,
+    "returncode": 0
+  },
+  {
+    "name": "benchmark_rigid",
+    "passed": true,
+    "returncode": 0
+  }
+]

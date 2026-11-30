@@ -1,0 +1,6 @@
+{
+  "scope": "two independent hand instances; not vectorized worlds",
+  "other_instance_unchanged": true,
+  "reset_tactile_zero": true,
+  "passed": true
+}

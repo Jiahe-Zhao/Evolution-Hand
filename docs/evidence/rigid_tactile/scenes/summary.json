@@ -1,0 +1,135 @@
+{
+  "group": "ax50",
+  "scope": "installation and execution, not task-success qualification",
+  "passed": true,
+  "cases": [
+    {
+      "scene": "ax50-02",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_s": 5.42,
+      "log": "outputs/portable_validation/ax50/ax50-02_left.log"
+    },
+    {
+      "scene": "ax50-02",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_s": 5.02,
+      "log": "outputs/portable_validation/ax50/ax50-02_right.log"
+    },
+    {
+      "scene": "ax50-04",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_s": 5.08,
+      "log": "outputs/portable_validation/ax50/ax50-04_left.log"
+    },
+    {
+      "scene": "ax50-04",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_s": 5.13,
+      "log": "outputs/portable_validation/ax50/ax50-04_right.log"
+    },
+    {
+      "scene": "ax50-05",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_s": 4.98,
+      "log": "outputs/portable_validation/ax50/ax50-05_left.log"
+    },
+    {
+      "scene": "ax50-05",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_s": 5.03,
+      "log": "outputs/portable_validation/ax50/ax50-05_right.log"
+    },
+    {
+      "scene": "ax50-07",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_s": 5.27,
+      "log": "outputs/portable_validation/ax50/ax50-07_left.log"
+    },
+    {
+      "scene": "ax50-07",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_s": 5.22,
+      "log": "outputs/portable_validation/ax50/ax50-07_right.log"
+    },
+    {
+      "scene": "ax50-13",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_s": 5.07,
+      "log": "outputs/portable_validation/ax50/ax50-13_left.log"
+    },
+    {
+      "scene": "ax50-13",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_s": 5.07,
+      "log": "outputs/portable_validation/ax50/ax50-13_right.log"
+    },
+    {
+      "scene": "ax50-14",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_s": 10.78,
+      "log": "outputs/portable_validation/ax50/ax50-14_left.log"
+    },
+    {
+      "scene": "ax50-14",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_s": 10.63,
+      "log": "outputs/portable_validation/ax50/ax50-14_right.log"
+    },
+    {
+      "scene": "ax50-16",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_s": 4.98,
+      "log": "outputs/portable_validation/ax50/ax50-16_left.log"
+    },
+    {
+      "scene": "ax50-16",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_s": 4.97,
+      "log": "outputs/portable_validation/ax50/ax50-16_right.log"
+    },
+    {
+      "scene": "ax50-17",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_s": 4.83,
+      "log": "outputs/portable_validation/ax50/ax50-17_left.log"
+    },
+    {
+      "scene": "ax50-17",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_s": 4.83,
+      "log": "outputs/portable_validation/ax50/ax50-17_right.log"
+    }
+  ]
+}

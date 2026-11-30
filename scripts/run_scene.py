@@ -81,7 +81,7 @@ def main():
     p.add_argument('--result',type=Path)
     a=p.parse_args();specs=json.loads((ROOT/'configs/newton_scenes.json').read_text())
     if a.list:
-        for key,spec in specs.items():print(key,spec['name'],spec['backend'])
+        for key,spec in specs.items():print(key,spec['name'],('ax50_'+a.physics) if spec['backend']=='ax50_soft' else spec['backend'])
         return
     if a.scene not in specs:p.error('Select a scene listed by --list')
     spec=specs[a.scene]

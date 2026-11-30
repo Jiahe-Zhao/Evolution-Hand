@@ -11,7 +11,7 @@ import time
 ROOT=Path(__file__).resolve().parents[1]
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--group',choices=['rigid','ax50','all','demo'],default='all');p.add_argument('--timeout',type=int,default=300);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--group',choices=['rigid','ax50','all','demo'],default='all');p.add_argument('--timeout',type=int,default=300);p.add_argument('--physics',choices=['rigid','soft'],default='rigid');a=p.parse_args()
     specs=json.loads((ROOT/'configs/newton_scenes.json').read_text());out=ROOT/'outputs/portable_validation'/a.group;out.mkdir(parents=True,exist_ok=True)
     jobs=[]
     for key,spec in specs.items():
@@ -21,6 +21,7 @@ def main():
     def run(job):
         key,side,soft=job;name=key+'_'+side;log=out/(name+'.log');result=out/(name+'.json');start=time.monotonic()
         command=[sys.executable,str(ROOT/'scripts/run_scene.py'),key,'--side',side,'--result',str(result)]
+        if soft:command+=['--physics',a.physics]
         if a.group=='demo':command+=['--mode','demo']
         env=os.environ.copy();env['OMP_NUM_THREADS']='1'
         if not soft:env['CUDA_VISIBLE_DEVICES']=''
@@ -33,7 +34,7 @@ def main():
     results=[]
     with ThreadPoolExecutor(max_workers=1 if a.group=="demo" else 3) as pool:results.extend(pool.map(run,[j for j in jobs if not j[2]]))
     for job in [j for j in jobs if j[2]]:results.append(run(job))
-    report={'group':a.group,'scope':'installation and execution, not task-success qualification','passed':all(x['passed'] for x in results),'cases':results}
+    report={'group':a.group,'ax50_physics':a.physics,'scope':'installation and execution, not task-success qualification','passed':all(x['passed'] for x in results),'cases':results}
     (out/'summary.json').write_text(json.dumps(report,indent=2)+'\n')
     if not report['passed']:raise SystemExit(1)
 if __name__=='__main__':main()

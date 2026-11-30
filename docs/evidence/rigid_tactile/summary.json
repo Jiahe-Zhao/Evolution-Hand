@@ -1,0 +1,19 @@
+{
+  "source_commit": "fb14c3afb9832267feb1ce6d649b69cdde0df7fd",
+  "same_dt_speedup": 43.32449077530991,
+  "default_dt_speedup": 87.62334783843066,
+  "total_mass_kg": 0.3485318124294281,
+  "source_sha256": {
+    "ax50_rigid/__init__.py": "f4795a4866bc379774640555bd80c02807a9a93defd407ecb847051ffffb0a81",
+    "ax50_rigid/runtime.py": "55201ba44033a6fb94f85e4826e9510741fe1f0fc2259a9f8c51550102b529ac",
+    "ax50_rigid/scenes.py": "679b1e7a4cee3c78350e370b64f39a4eb24946cffedf59c76ae498a83230ce23"
+  },
+  "clean_export": {
+    "path": "independent git archive export",
+    "scene": "ax50-04/right",
+    "cpu_contact_passed": true,
+    "forbidden_old_source_reads": "Python audit guard enabled",
+    "uses_isolated_python_env": true
+  },
+  "gpu": "NVIDIA GeForce RTX 4090, 580.178.04"
+}

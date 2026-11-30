@@ -1,0 +1,16 @@
+{
+  "scene": "ax50-05",
+  "name": "AX50 装柄石锤",
+  "scope": "dependency/loading/short physics smoke; not task success certification",
+  "physics": "rigid_tactile",
+  "finite": true,
+  "reset_max_error": 0.0,
+  "bodies": 31,
+  "dofs": 34,
+  "actions": 27,
+  "particles": 0,
+  "side": "left",
+  "steps": 2000,
+  "dt": 0.00025,
+  "passed": true
+}

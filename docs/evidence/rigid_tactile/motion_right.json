@@ -1,0 +1,249 @@
+{
+  "side": "right",
+  "rest_drift_max_rad_or_m": 0.0,
+  "actions": [
+    {
+      "joint": "diagnostic_wrist_x",
+      "direction": -1,
+      "target_delta": -0.002,
+      "actual_delta": -0.0019999989308416843
+    },
+    {
+      "joint": "diagnostic_wrist_x",
+      "direction": 1,
+      "target_delta": 0.002,
+      "actual_delta": 0.001999999163672328
+    },
+    {
+      "joint": "diagnostic_wrist_y",
+      "direction": -1,
+      "target_delta": -0.002,
+      "actual_delta": -0.0020019339863210917
+    },
+    {
+      "joint": "diagnostic_wrist_y",
+      "direction": 1,
+      "target_delta": 0.002,
+      "actual_delta": 0.0020019339863210917
+    },
+    {
+      "joint": "diagnostic_wrist_z",
+      "direction": -1,
+      "target_delta": -0.002,
+      "actual_delta": -0.0019999949727207422
+    },
+    {
+      "joint": "diagnostic_wrist_z",
+      "direction": 1,
+      "target_delta": 0.002,
+      "actual_delta": 0.0019999949727207422
+    },
+    {
+      "joint": "wrist_roll",
+      "direction": -1,
+      "target_delta": -0.12,
+      "actual_delta": -0.12000370770692825
+    },
+    {
+      "joint": "wrist_roll",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1200038343667984
+    },
+    {
+      "joint": "wrist_pitch",
+      "direction": -1,
+      "target_delta": -0.12,
+      "actual_delta": -0.11999938637018204
+    },
+    {
+      "joint": "wrist_pitch",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.11999938637018204
+    },
+    {
+      "joint": "wrist_yaw",
+      "direction": -1,
+      "target_delta": -0.12,
+      "actual_delta": -0.11999932676553726
+    },
+    {
+      "joint": "wrist_yaw",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.11999931931495667
+    },
+    {
+      "joint": "arch_2",
+      "direction": -1,
+      "target_delta": -0.12,
+      "actual_delta": -0.1199997290968895
+    },
+    {
+      "joint": "arch_2",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    },
+    {
+      "joint": "digit_2_flex_1",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    },
+    {
+      "joint": "digit_2_flex_2",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    },
+    {
+      "joint": "digit_2_flex_3",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    },
+    {
+      "joint": "arch_3",
+      "direction": -1,
+      "target_delta": -0.12,
+      "actual_delta": -0.1199997290968895
+    },
+    {
+      "joint": "arch_3",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    },
+    {
+      "joint": "digit_3_flex_1",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    },
+    {
+      "joint": "digit_3_flex_2",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    },
+    {
+      "joint": "digit_3_flex_3",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    },
+    {
+      "joint": "arch_4",
+      "direction": -1,
+      "target_delta": -0.12,
+      "actual_delta": -0.1199997290968895
+    },
+    {
+      "joint": "arch_4",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    },
+    {
+      "joint": "digit_4_flex_1",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    },
+    {
+      "joint": "digit_4_flex_2",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    },
+    {
+      "joint": "digit_4_flex_3",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    },
+    {
+      "joint": "arch_5",
+      "direction": -1,
+      "target_delta": -0.12,
+      "actual_delta": -0.1199997290968895
+    },
+    {
+      "joint": "arch_5",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    },
+    {
+      "joint": "digit_5_flex_1",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    },
+    {
+      "joint": "digit_5_flex_2",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    },
+    {
+      "joint": "digit_5_flex_3",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    },
+    {
+      "joint": "thumb_sweep",
+      "direction": -1,
+      "target_delta": -0.12,
+      "actual_delta": -0.1199997290968895
+    },
+    {
+      "joint": "thumb_sweep",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.08322369307279587
+    },
+    {
+      "joint": "arch_1",
+      "direction": -1,
+      "target_delta": -0.12,
+      "actual_delta": -0.1199997290968895
+    },
+    {
+      "joint": "arch_1",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    },
+    {
+      "joint": "thumb_axial",
+      "direction": -1,
+      "target_delta": -0.12,
+      "actual_delta": -0.1199997290968895
+    },
+    {
+      "joint": "thumb_axial",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    },
+    {
+      "joint": "digit_1_flex_1",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    },
+    {
+      "joint": "digit_1_flex_2",
+      "direction": 1,
+      "target_delta": 0.12,
+      "actual_delta": 0.1199997290968895
+    }
+  ],
+  "particles": 0,
+  "reset_error": 0.0,
+  "passed": true
+}
