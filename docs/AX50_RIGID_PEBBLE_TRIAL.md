@@ -72,3 +72,31 @@ python scripts/rigid_pebble/render.py --mode constrained
 ```
 `docs/evidence/rigid_pebble/` 保存原始诊断、修复后结果与曲线数据；视频由对应物理记录渲染。
 
+
+## 先夹紧、再抬手（2026-12-01）
+
+新增 `--mode force_tracking`，保持原模型、50 g 石子、摩擦和拇指/食指 0.2/0.1 Nm 力矩上限。
+
+- 接触力目标为每指 0.5 N。两指实际窗口法向力和滤波值都至少 0.35 N，连续 0.2 s，才允许抬手。
+- 0.35 N 是本次 50 g、摩擦系数 0.9 的预夹持门槛：理想对向摩擦预算约 0.63 N，大于重量 0.491 N；不是已实现持握的证明，仍以离地和支撑力验收。
+- 抬手指令用 2 s 平滑增加至 2.5 mm；若任一指滤波力低于 0.25 N，暂停升高并重新夹紧。
+- 每 50 ms 依据模拟器中石子的实际位姿更新闭合目标，接触力按 10 ms 窗口反馈。这是使用真实物理状态的控制验证，不是仅靠触觉估计位姿的部署控制器。
+- 保留原掌骨间隙检查，并新增两指末端间隙约束。中间试验发现两指会互顶，该中间结果保存在远端 `outputs/rigid_pebble_1130/pre_tip_guard/`，不计为夹紧成功。
+- 本次控制调整不修改手型、不关闭碰撞、不训练、不绑定石子。
+
+复现：
+```bash
+python scripts/rigid_pebble/run.py --mode force_tracking --side left
+python scripts/rigid_pebble/run.py --mode force_tracking --side right
+python scripts/rigid_pebble/summarize_grip.py
+python scripts/rigid_pebble/render.py --mode force_tracking
+```
+
+最终结果以 `docs/evidence/rigid_pebble/force_gated_summary.json` 和对应 CSV 为准。`summarize_grip.py` 会检查是否出现未满足门槛便发出抬手指令的情况。
+
+
+最终左右手各运行 8 s，状态全部有限，抬手门槛检查通过，抬手指令全程为 0 mm。
+左手拇指/食指峰值为 0.217/0.111 N，右手为 0.205/0.132 N，均未达到每指 0.35 N 的门槛。
+石子最大横移分别为 5.36/5.06 mm；无支撑持握均为 0 s。
+每 10 ms 采样的最大自碰撞力为零，目标石最大接触重叠约 0.251/0.239 mm。
+因此“先夹后抬”的控制顺序已经实现，但夹紧阶段仍失败，不能标为抓取成功。后续需要改善接触位置与相向挤压关系，而不能降低抬手门槛来制造成功。

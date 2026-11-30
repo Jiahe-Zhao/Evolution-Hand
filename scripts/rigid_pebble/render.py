@@ -6,7 +6,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import argparse
-p=argparse.ArgumentParser();p.add_argument('--mode',default='retarget',choices=['retarget','constrained']);args=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--mode',default='retarget',choices=['retarget','constrained','force_gated','force_opposed','force_tracking']);args=p.parse_args()
 setup_font()
 fig,axes=plt.subplots(3,1,figsize=(10,9),sharex=True)
 for side in ['left','right']:
@@ -38,13 +38,13 @@ for side in ['left','right']:
     draw.ellipse((pt[0]-3,pt[1]-3,pt[0]+3,pt[1]+3),fill=color)
    ims.append(im)
   foot=[f't={t[i]:.2f}s | {rows[i]["phase"]}',f'Thumb {vals("thumb_N")[i]:.3f} N | Index {vals("index_N")[i]:.3f} N',f'Hand up {vals("hand_up_N")[i]:.3f} N | Weight 0.491 N']
-  frames.append(strip(ims,['Whole hand','Stone and contact points'],[foot,foot],f'AX50 RigidTactile | {side} | 2x slow | grasp NOT achieved'))
+  frames.append(strip(ims,['Whole hand','Stone and contact points'],[foot,foot],f'AX50 RigidTactile | {side} | {args.mode} | 2x slow | '+('PASS' if meta['passed'] else 'NOT achieved')))
  frames[len(frames)//2].save(OUT/(tag+'_preview.png'));encode(OUT/(tag+'.mp4'),15,frames)
  axes[0].plot(t,vals('thumb_N'),label=side+' thumb');axes[0].plot(t,vals('index_N'),'--',label=side+' index')
  axes[1].plot(t,vals('hand_up_N'),label=side+' hand');axes[1].plot(t,vals('support_up_N'),'--',label=side+' support')
  axes[2].plot(t,vals('lift_mm'),label=side)
 for ax in axes:ax.legend();ax.grid(alpha=.25);ax.axvline(1.2,color='gray',ls=':')
 axes[0].set_ylabel('Finger normal force (N)');axes[1].set_ylabel('Vertical force (N)');axes[1].axhline(.4905,color='black',ls=':',label='weight');axes[2].set_ylabel('Stone rise (mm)');axes[2].set_xlabel('Physics time (s)')
-fig.suptitle('Rigid hand pebble trial: stone remains supported by tray')
-fig.tight_layout();fig.savefig(OUT/('force_curves.png' if args.mode=='retarget' else 'constrained_force_curves.png'),dpi=160)
+fig.suptitle('Rigid hand pebble trial: '+args.mode)
+fig.tight_layout();fig.savefig(OUT/('force_curves.png' if args.mode=='retarget' else args.mode+'_force_curves.png'),dpi=160)
 

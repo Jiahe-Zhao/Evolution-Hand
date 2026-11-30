@@ -1,0 +1,69 @@
+{
+  "lift_gate_started_s": null,
+  "grip_gate_each_finger_N": 0.35,
+  "grip_gate_duration_s": 0.2,
+  "force_target_each_finger_N": 0.5,
+  "side": "right",
+  "mode": "force_tracking",
+  "passed": false,
+  "stop": "completed",
+  "seconds": 7.999999999999874,
+  "wall_s": 110.13844714395236,
+  "mass_kg": 0.05000000074505806,
+  "friction": 0.9,
+  "particles": 0,
+  "initial_hand_fk_error_m": 1.154050018468091e-07,
+  "initial_finger_distance_mm": [
+    -1.1713207760414777,
+    -0.870535829764172
+  ],
+  "fit": {
+    "open": {
+      "distance_mm": [
+        0.7999997942736188,
+        0.7999994239248895
+      ],
+      "success": true,
+      "geometric_feasible": true,
+      "optimizer_status": 3,
+      "max_joint_change_rad": 0.1646720857318189,
+      "min_clearance_mm": 0.5005763872510568
+    },
+    "close": {
+      "distance_mm": [
+        -0.15000014592859676,
+        -0.14999451741597616
+      ],
+      "success": true,
+      "geometric_feasible": true,
+      "optimizer_status": 3,
+      "max_joint_change_rad": 0.1709320952403499,
+      "min_clearance_mm": 0.5000930375417302
+    },
+    "strong": {
+      "distance_mm": [
+        -2.9999996755079548,
+        -2.9977866603244685
+      ],
+      "success": false,
+      "geometric_feasible": true,
+      "optimizer_status": 0,
+      "max_joint_change_rad": 0.19865724819198727,
+      "min_clearance_mm": 0.4998387573259752
+    }
+  },
+  "max_lift_mm": -0.0033117830753326416,
+  "final_lift_mm": -0.04643946886062622,
+  "max_unsupported_hold_s": 0.0,
+  "max_target_overlap_mm": 0.23942078405525535,
+  "max_self_contact_N": 0.0,
+  "final_support_up_N": 0.47336143255233765,
+  "final_hand_up_N": 0.010920865461230278,
+  "object_xml": "assets/rigid_pebble_1130/object_50g_right.xml",
+  "initialization": "mapped rigid generalized coordinates; zero initial velocities; no soft particles or object binding",
+  "source_motion": "new force-gated controller initialized from prior rigid coordinates",
+  "force_limits_Nm": {
+    "thumb": 0.2,
+    "index": 0.1
+  }
+}

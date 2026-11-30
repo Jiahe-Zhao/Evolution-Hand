@@ -1,0 +1,69 @@
+{
+  "lift_gate_started_s": null,
+  "grip_gate_each_finger_N": 0.35,
+  "grip_gate_duration_s": 0.2,
+  "force_target_each_finger_N": 0.5,
+  "side": "left",
+  "mode": "force_tracking",
+  "passed": false,
+  "stop": "completed",
+  "seconds": 7.999999999999874,
+  "wall_s": 107.4313814350171,
+  "mass_kg": 0.05000000074505806,
+  "friction": 0.9,
+  "particles": 0,
+  "initial_hand_fk_error_m": 0.0,
+  "initial_finger_distance_mm": [
+    -1.2158312957943413,
+    -0.7674533475017783
+  ],
+  "fit": {
+    "open": {
+      "distance_mm": [
+        0.7999996073561803,
+        0.8000004103721987
+      ],
+      "success": false,
+      "geometric_feasible": true,
+      "optimizer_status": 0,
+      "max_joint_change_rad": 0.16086063297664022,
+      "min_clearance_mm": 0.4999975578712443
+    },
+    "close": {
+      "distance_mm": [
+        -0.1445375292552511,
+        -0.14952446312924314
+      ],
+      "success": true,
+      "geometric_feasible": true,
+      "optimizer_status": 3,
+      "max_joint_change_rad": 0.1630824435590964,
+      "min_clearance_mm": 0.4993052214625731
+    },
+    "strong": {
+      "distance_mm": [
+        -3.000007966381541,
+        -2.999404560371364
+      ],
+      "success": true,
+      "geometric_feasible": true,
+      "optimizer_status": 3,
+      "max_joint_change_rad": 0.20770718391259363,
+      "min_clearance_mm": 0.49990042682757735
+    }
+  },
+  "max_lift_mm": -0.0033117830753326416,
+  "final_lift_mm": -0.03620609641075134,
+  "max_unsupported_hold_s": 0.0,
+  "max_target_overlap_mm": 0.25098075275309384,
+  "max_self_contact_N": 0.0,
+  "final_support_up_N": 0.4986020028591156,
+  "final_hand_up_N": 0.0029134119395166636,
+  "object_xml": "assets/rigid_pebble_1130/object_50g.xml",
+  "initialization": "mapped rigid generalized coordinates; zero initial velocities; no soft particles or object binding",
+  "source_motion": "new force-gated controller initialized from prior rigid coordinates",
+  "force_limits_Nm": {
+    "thumb": 0.2,
+    "index": 0.1
+  }
+}

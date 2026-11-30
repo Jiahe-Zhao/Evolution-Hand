@@ -1,0 +1,32 @@
+{
+  "left": {
+    "stop": "completed",
+    "seconds": 7.999999999999874,
+    "lift_started_s": null,
+    "max_thumb_N": 0.2174120843410492,
+    "max_index_N": 0.1114359050989151,
+    "max_hand_up_N": 0.06804630160331726,
+    "max_commanded_lift_mm": 0.0,
+    "stone_max_xy_motion_mm": 5.362574100494385,
+    "unsupported_hold_s": 0.0,
+    "sampled_max_self_contact_N": 0.0,
+    "max_target_overlap_mm": 0.25098075275309384,
+    "all_finite": true,
+    "gate_check_passed": true
+  },
+  "right": {
+    "stop": "completed",
+    "seconds": 7.999999999999874,
+    "lift_started_s": null,
+    "max_thumb_N": 0.2054431289434433,
+    "max_index_N": 0.1319151222705841,
+    "max_hand_up_N": 0.07569326460361481,
+    "max_commanded_lift_mm": 0.0,
+    "stone_max_xy_motion_mm": 5.0551629066467285,
+    "unsupported_hold_s": 0.0,
+    "sampled_max_self_contact_N": 0.0,
+    "max_target_overlap_mm": 0.23942078405525535,
+    "all_finite": true,
+    "gate_check_passed": true
+  }
+}
