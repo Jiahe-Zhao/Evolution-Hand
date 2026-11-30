@@ -1,0 +1,24 @@
+{
+  "left": {
+    "max_thumb_N": 0.09227438271045685,
+    "max_index_N": 0.052448589354753494,
+    "max_hand_up_N": 0.06030724197626114,
+    "prelift_max_finger_error_deg": 0.07599606082901074,
+    "sampled_max_self_contact_N": 0.0,
+    "bilateral_contact_fraction_over_1mN": 0.5357142857142857,
+    "unsupported_hold_s": 0.0,
+    "all_finite": true,
+    "weight_N": 0.4905000073090196
+  },
+  "right": {
+    "max_thumb_N": 0.08898457139730453,
+    "max_index_N": 0.061020512133836746,
+    "max_hand_up_N": 0.06864625960588455,
+    "prelift_max_finger_error_deg": 0.07577240860850701,
+    "sampled_max_self_contact_N": 0.0,
+    "bilateral_contact_fraction_over_1mN": 0.5428571428571428,
+    "unsupported_hold_s": 0.0,
+    "all_finite": true,
+    "weight_N": 0.4905000073090196
+  }
+}

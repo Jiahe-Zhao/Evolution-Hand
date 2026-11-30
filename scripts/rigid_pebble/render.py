@@ -5,10 +5,12 @@ import csv
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import argparse
+p=argparse.ArgumentParser();p.add_argument('--mode',default='retarget',choices=['retarget','constrained']);args=p.parse_args()
 setup_font()
 fig,axes=plt.subplots(3,1,figsize=(10,9),sharex=True)
 for side in ['left','right']:
- tag=side+'_retarget_2.5mm'
+ tag=side+'_'+args.mode+'_2.5mm'
  z=np.load(OUT/(tag+'.npz'));t=z['time'];bq=z['body_q'];names=list(map(str,z['body_names']));idx={n.rsplit('/',1)[-1]:i for i,n in enumerate(names)}
  rows=list(csv.DictReader((OUT/(tag+'.csv')).open()))
  vals=lambda key:np.array([float(r[key]) for r in rows])
@@ -43,6 +45,6 @@ for side in ['left','right']:
  axes[2].plot(t,vals('lift_mm'),label=side)
 for ax in axes:ax.legend();ax.grid(alpha=.25);ax.axvline(1.2,color='gray',ls=':')
 axes[0].set_ylabel('Finger normal force (N)');axes[1].set_ylabel('Vertical force (N)');axes[1].axhline(.4905,color='black',ls=':',label='weight');axes[2].set_ylabel('Stone rise (mm)');axes[2].set_xlabel('Physics time (s)')
-fig.suptitle('Rigid hand pebble trial: both hands remain supported by tray')
-fig.tight_layout();fig.savefig(OUT/'force_curves.png',dpi=160)
+fig.suptitle('Rigid hand pebble trial: stone remains supported by tray')
+fig.tight_layout();fig.savefig(OUT/('force_curves.png' if args.mode=='retarget' else 'constrained_force_curves.png'),dpi=160)
 
