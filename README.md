@@ -2,6 +2,12 @@
 
 Evolution Hand is the baseline repository for hand morphology evolution, multi-task evaluation, and Isaac Lab task integration. This repo keeps the reusable source code, robot descriptions, and slot overrides that should be shared across different compute nodes.
 
+## 刚体＋触觉版本（2026-11-30）
+
+AX50 八场景的统一入口现默认使用 **AX50 RigidTactile 1.0.0**：保留连续外观、左右手与六轴腕，以刚体碰撞力提供触觉，不再运行软掌/指垫 VBD。原软体可通过 --physics soft 选择。
+
+[刚体手导入与验证说明](docs/AX50_RIGID_TACTILE.md)
+
 ## 从零运行场景（推荐入口）
 
 已补齐原生 Newton 场景脚本、模型、固定动作种子和锁定依赖，不需要原实验机或 IsaacLab 安装。

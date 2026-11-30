@@ -1,5 +1,7 @@
 # 从零运行 Newton 场景
 
+2026-11-30 更新：统一入口的 AX50 场景默认切换为 [RigidTactile 1.0.0](AX50_RIGID_TACTILE.md)，2000 × 0.25 ms 启动检查。添加 --physics soft 才运行下文原软体版本的 400 × 0.125 ms 检查。下方 2026-11-28 证据为软体发布时的历史记录；新证据在 docs/evidence/rigid_tactile/。
+
 这个入口不需要原实验机、原 Evolution_PC 目录或 IsaacLab 安装。需要 Linux、Python 3.12；AX50 软体场景需要 NVIDIA CUDA GPU 和兼容驱动。基础刚体示例使用 CPU。C 编译器仅供少数自定义渲染器使用。
 
 ## 安装
@@ -42,7 +44,7 @@ Bootstrap 会验证 AX50 ZIP、场景分卷、每个输入文件和固定动作�
 .venv/bin/python scripts/validate_scenes.py --group demo
 ```
 
-输出位于 `outputs/portable_validation/`。基础场景 22 组，AX50 八场景乘左右手 16 组。AX50 短测默认 400 个 0.125 ms 子步，即 0.05 s；这只是启动验收。基础完整动作示例另行跑完，不以烟雾测试替代。
+输出位于 `outputs/portable_validation/`。基础场景 22 组，AX50 八场景乘左右手 16 组。原软体 AX50 短测为 400 个 0.125 ms 子步，即 0.05 s；这只是启动验收。基础完整动作示例另行跑完，不以烟雾测试替代。
 
 已从 Git 导出的两个空目录重新解压，并使用独立环境实测：22/22 基础短测、16/16 AX50 左右手启动/reset、22/22 完整示例正常退出。Python 审计与底层文件访问记录未发现读取旧项目文件；系统驱动和 Warp 编译缓存复用。刮擦 08 的本次 CPU 回放未达成任务目标，启动/执行通过不等于任务成功。详细证据见 [发布实测](evidence/portable_release/README.md)。
 
