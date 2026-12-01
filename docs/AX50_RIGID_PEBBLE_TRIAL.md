@@ -277,3 +277,37 @@ python scripts/rigid_pebble/render_antipodal.py --grip-target .75 --run-label co
 ```
 
 视频使用同一物理记录，绿点 COM 表示实际质心的投影位置，红/青点和箭头为实际拇指/食指接触与施加给石子的力，2 倍慢放。完整保留末段重新接触支撑的过程。证据：com0_summary.json、com_low075_summary.json、com0_hold_intervals.json 及四组 CSV/result.json。每组一次试验，尚未多次重复验证，未替换基准手或默认控制配置。
+
+
+### 抬起后停腕、持续夹紧与 10 秒验收（2026-12-01）
+
+沿用 com0 冻结抓点、原手型、质量、mu=0.9、elliptic/impratio10、力矩上限和 0.8 mm 穿透停止门槛。新增 --stationary-hold：双指夹稳后抬升，升高至少 3 mm 且已无支撑至少 0.1 s 时，固定六轴腕目标；停腕后的连续合格持握另计，必须达到 10 s，不能把抬升阶段或重新接触托盘时间算入。
+
+停腕后维持实际夹紧水平，每指目标下限取当时滤波法向力与 0.75 N 较大值，上限 0.85 N。根据模拟器实测石子高度，下降超过 0.05 mm 且滤波下滑速度超过 0.05 mm/s 时，每 50 ms 附加 0.01 mm 水平闭合目标，累计不超过 0.4 mm。穿透达到 0.74 mm 不再增加闭合量，原 0.8 mm 停止条件保持不变。这是使用仿真真值的控制验证，尚非仅靠触觉部署的滑移估计器。
+
+首轮直接将目标切换到石子当前位姿，造成目标跳变与向下跟随，已弃用。修正版在停腕瞬间保留原关节目标对应的指腹位置，冻结世界空间抓点参考，仅叠加水平力控和滑移补紧，避免切换时重新瞄准。初轮文件与错误版本的右手重放留在 outputs/rigid_pebble_1130/hold_switch_diagnostics 等诊断记录，不混入最终 com_hold10_v2。最终左右手均使用修正后的 contact_policy，报告已核验一致。
+
+| 指标 | 左手 | 右手 |
+|---|---:|---:|
+| 停腕时刻 | 4.97 s | 4.01 s |
+| 停腕后最长连续合格无支撑持握 | 1.03 s | 0.10 s |
+| 包含抬升阶段的最长合格无支撑持握 | 1.46 s | 0.21 s |
+| 最大石子升高 | 3.035 mm | 3.679 mm |
+| 最大实际穿透 | 0.7987 mm | 0.7665 mm |
+| 累计额外补紧目标 | 0.23 mm | 0.40 mm |
+| 实际仿真总时长 | 21.24 s | 20.26 s |
+| 10 秒验收 | 未通过 | 未通过 |
+
+两手均正常跑满夹稳后 18 s 的观察窗口，未触发穿透或自碰撞停止，数值有限，采样自碰撞峰值 0 N。停腕后六轴目标各自的峰峰变化均为零；实际腕根受 PD 柔顺性影响，最大平移变化左/右 0.390/0.155 mm、角度变化 0.508/0.131 度，未将手腕改成物理固定约束。末帧外部支撑力约 1.171/0.446 N，因此不能报告为稳定留在手中。单纯停腕并补紧未改善这组姿态的长时持握，实际向上承载力在停腕后下降；仍需排查接触滑移与法向方向变化，而不是继续无上限加压。原 com0 移动抬升结果保留，未替换为成功版本。
+
+复现最终修正版：
+```bash
+python scripts/rigid_pebble/run_antipodal.py --side left --plan-name com0 --solver-profile elliptic10 --grip-target .75 --lift-seconds 3 --post-gate-seconds 18 --maintain-force .525 --max-indent-mm 4 --stationary-hold --run-label com_hold10_v2
+python scripts/rigid_pebble/run_antipodal.py --side right --plan-name com0 --solver-profile elliptic10 --grip-target .75 --lift-seconds 3 --post-gate-seconds 18 --maintain-force .525 --max-indent-mm 4 --stationary-hold --run-label com_hold10_v2
+python scripts/rigid_pebble/summarize_slow_hold.py --run-label com_hold10_v2
+python scripts/rigid_pebble/render_antipodal.py --grip-target .75 --run-label com_hold10_v2
+```
+
+证据：com_hold10_v2_summary.json、com_hold10_v2_wrist_audit.json、左右手 CSV/result.json。视频计时为停腕后的连续持握，曲线新增连续持握时长，虚线标停腕时刻，点线标夹稳启动时刻，2 倍慢放。没有承诺连续 10 秒成功，每组一次复测。
+
+补充计时：若去掉升高至少 2 mm 的高度条件，仅要求停腕后双指接触且外部支撑低于 0.02 N，左右手最长分别为 1.28 / 0.1 s，仍均未达到 10 s。正式合格持握表沿用原 2 mm 高度判据。

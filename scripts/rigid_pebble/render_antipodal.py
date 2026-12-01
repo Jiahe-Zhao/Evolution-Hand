@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import argparse
 p=argparse.ArgumentParser();p.add_argument('--lift-mm',type=float,default=10.);p.add_argument('--grip-target',type=float,default=.5);p.add_argument('--run-label',default='');args=p.parse_args();args.mode='antipodal'
 setup_font()
-fig,axes=plt.subplots(4,1,figsize=(10,11),sharex=True)
+fig,axes=plt.subplots(5,1,figsize=(10,13),sharex=True)
 for side in ['left','right']:
  tag=side+'_'+args.mode+f'_{args.lift_mm:g}mm'
  if args.grip_target!=.5:tag+=f'_grip{args.grip_target:g}'
@@ -49,18 +49,21 @@ for side in ['left','right']:
    if com_local is not None:
     com=bq[i,idx['item'],:3]+r[idx['item']]@np.array(com_local);xy=com@cam[0]*cam[1]+cam[2];draw.ellipse((xy[0]-4,xy[1]-4,xy[0]+4,xy[1]+4),fill=(40,230,80));draw.text((xy[0]+6,xy[1]-12),'COM',fill=(20,160,50))
    ims.append(im)
-  foot=[f't={t[i]:.2f}s | {rows[i]["phase"]}',f'Thumb {vals("thumb_N")[i]:.3f} N | Index {vals("index_N")[i]:.3f} N',f'Up {vals("hand_up_N")[i]:.3f} N | Hold {vals("held_s")[i]:.2f}s']
-  frames.append(strip(ims,[side+' whole hand',side+' contacts / force on stone'],[foot,foot],f'AX50 | {side} | {args.run_label or args.mode} | 2x slow | best hold {meta["max_unsupported_hold_s"]:.2f}s | '+('end supported' if float(rows[-1]['external_support_normal_N'])>=.02 else 'end unsupported')))
+  foot=[f't={t[i]:.2f}s | {rows[i]["phase"]}',f'Thumb {vals("thumb_N")[i]:.3f} N | Index {vals("index_N")[i]:.3f} N',f'Up {vals("hand_up_N")[i]:.3f} N | Hold {vals("stationary_held_s" if meta.get("stationary_hold_requested") else "held_s")[i]:.2f}s']
+  frames.append(strip(ims,[side+' whole hand',side+' contacts / force on stone'],[foot,foot],f'AX50 | {side} | {args.run_label or args.mode} | 2x slow | best hold {(meta["max_stationary_hold_s"] if meta.get("stationary_hold_requested") else meta["max_unsupported_hold_s"]):.2f}s | '+('end supported' if float(rows[-1]['external_support_normal_N'])>=.02 else 'end unsupported')))
  frames[len(frames)//2].save(OUT/(tag+'_preview.png'));encode(OUT/(tag+'.mp4'),15,frames)
  axes[0].plot(t,vals('thumb_N'),label=side+' thumb');axes[0].plot(t,vals('index_N'),'--',label=side+' index')
  axes[1].plot(t,vals('hand_up_N'),label=side+' hand');axes[1].plot(t,vals('support_up_N'),'--',label=side+' support')
  axes[2].plot(t,vals('lift_mm'),label=side+' actual stone')
  axes[2].plot(t,vals('commanded_lift_mm'),'--',label=side+' command')
  axes[3].plot(t,vals('lateral_mm'),label=side+' lateral movement')
+ axes[4].plot(t,vals('stationary_held_s' if meta.get('stationary_hold_requested') else 'held_s'),label=side+' continuous hold')
+ if meta.get('wrist_freeze_time_s') is not None:
+  for ax in axes:ax.axvline(meta['wrist_freeze_time_s'],ls='--',color='tab:blue' if side=='left' else 'tab:orange',alpha=.55)
  if meta['lift_gate_started_s'] is not None:
   for ax in axes:ax.axvline(meta['lift_gate_started_s'],ls=':',color='tab:blue' if side=='left' else 'tab:orange',alpha=.65)
 for ax in axes:ax.legend();ax.grid(alpha=.25)
-axes[0].set_ylabel('Finger normal force (N)');axes[1].set_ylabel('Vertical force (N)');axes[1].axhline(.4905,color='black',ls=':',label='weight');axes[2].set_ylabel('Stone rise (mm)');axes[3].set_ylabel('Lateral displacement (mm)');axes[3].set_xlabel('Physics time (s)');axes[0].axhline(max(.35,.7*args.grip_target),color='black',ls=':',label='grip gate')
+axes[0].set_ylabel('Finger normal force (N)');axes[1].set_ylabel('Vertical force (N)');axes[1].axhline(.4905,color='black',ls=':',label='weight');axes[2].set_ylabel('Stone rise (mm)');axes[3].set_ylabel('Lateral displacement (mm)');axes[4].set_xlabel('Physics time (s)');axes[4].set_ylabel('Continuous hold (s)');axes[0].axhline(max(.35,.7*args.grip_target),color='black',ls=':',label='grip gate')
 fig.suptitle('Rigid hand pebble trial: '+args.mode)
 for ax in axes:ax.legend()
 fig.tight_layout();fig.savefig(OUT/('force_curves.png' if args.mode=='retarget' else args.mode+f'_{args.lift_mm:g}mm'+('_'+args.run_label if args.run_label else '')+'_force_curves.png'),dpi=160)
