@@ -4,8 +4,8 @@ from scipy.spatial import ConvexHull
 from scipy.optimize import least_squares
 from pxr import Usd,UsdGeom
 class PinchPlanner:
- def __init__(self,h,q,strategy='front_edge',height_offset_mm=0.,horizontal_press=False):
-  self.strategy=strategy;self.height_offset_mm=height_offset_mm;self.horizontal_press=horizontal_press
+ def __init__(self,h,q,strategy='front_edge',height_offset_mm=0.,horizontal_press=False,center_mode="bbox"):
+  self.center_mode=center_mode;self.strategy=strategy;self.height_offset_mm=height_offset_mm;self.horizontal_press=horizontal_press
   self.h=h;self.m,self.d=native_fk(h,q);m=self.m;d=self.d
   self.seed=q[h.action_indices]*h.signs
   self.addr=np.array([m.jnt_qposadr[next(j for j in range(m.njnt) if m.joint(j).name.endswith('_Joints_'+n))] for n in h.action_names])
@@ -68,6 +68,7 @@ class PinchPlanner:
   self.pad=np.array(points);self.normal=np.array(normals)
  def plan(self):
   v=self.geom_vertices(self.sg);hull=ConvexHull(v);center=(v.max(0)+v.min(0))/2;center[2]+=0. if self.strategy=='front_edge' else .0015
+  if self.center_mode=="com":center=self.d.xipos[self.stone_body].copy()
   center[2]+=self.height_offset_mm/1000
   candidates=[];best=None
   for trial_no,angle in enumerate(([115,105,125] if self.horizontal_press else [90,65,115,90,65,115,90,65,115])):
@@ -97,7 +98,7 @@ class PinchPlanner:
   _,q,patch,norm,row,self.pad,self.normal=best;self.forward(q)
   # Return contacts in stone-body coordinates for mirrored, live pose tracking.
   b=self.stone_body;r=self.d.xmat[b].reshape(3,3);pos=self.d.xpos[b]
-  return dict(height_offset_mm=self.height_offset_mm,horizontal_press=self.horizontal_press,strategy=self.strategy,q=q.tolist(),patch_local=((patch-pos)@r).tolist(),normal_local=(norm@r).tolist(),pad_local=self.pad.tolist(),pad_normal_local=self.normal.tolist(),pad_length_m=self.length,candidates=candidates,chosen=row,feasible=bool(row['pad_error_mm']<.8 and min(row['pad_alignment_cos'])>.95 and min(row['stone_gap_mm'])>0 and row['clearance_mm']>.2))
+  return dict(center_mode=self.center_mode,grasp_line_center_world_m=center.tolist(),stone_com_world_m=self.d.xipos[self.stone_body].tolist(),stone_com_body_m=self.m.body_ipos[self.stone_body].tolist(),height_offset_mm=self.height_offset_mm,horizontal_press=self.horizontal_press,strategy=self.strategy,q=q.tolist(),patch_local=((patch-pos)@r).tolist(),normal_local=(norm@r).tolist(),pad_local=self.pad.tolist(),pad_normal_local=self.normal.tolist(),pad_length_m=self.length,candidates=candidates,chosen=row,feasible=bool(row['pad_error_mm']<.8 and min(row['pad_alignment_cos'])>.95 and min(row['stone_gap_mm'])>0 and row['clearance_mm']>.2))
 if __name__=='__main__':
  import argparse
  ap=argparse.ArgumentParser();ap.add_argument('--side',default='left');ap.add_argument('--strategy',choices=['front_edge','horizontal'],default='front_edge');a=ap.parse_args()

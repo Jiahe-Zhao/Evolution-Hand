@@ -245,3 +245,35 @@ python scripts/rigid_pebble/render_antipodal.py --grip-target .75 --run-label lo
 ```
 
 plan_lower_contacts.py 是再规划入口；实际运行优先用已提交的冻结 JSON，优化器参数版本变化不保证再次搜索得到完全同一姿态。各计划包含生成时的位置权重和掌侧角度搜索界限。证据为 lower2_press_summary.json 及对应 CSV/result.json。视频是本轮真实刚体记录，含整手/局部同步、实际接触点/接触力，2 倍慢放，保留停止前全部过程。
+
+
+### 围绕实际质心调整抓点（2026-12-01）
+
+读取惯性定义的石子实际质心，而非仅使用外形中心。左手场景 COM-bbox 中心差为 [0.041,-0.011,0.075] mm，上一轮抓点高度约在 COM 下方 2.075 mm。分别规划水平夹持连线穿过 COM（com0）与 COM 下方 0.75 mm（com_low075），每档保留角度 115/105/125 度的小范围几何搜索，冻结左右手计划。只改变抓点与相应预抓姿态，手型、质量、mu=0.9、elliptic/impratio10、力矩上限、0.75 N 目标、0.525 N/0.2 s 启动门槛、0.525 N 低力暂停、4 mm 虚拟闭合目标行程、10 mm/3 s 请求、8 s 后续观察均沿用上一轮。实际接触穿透仍以 0.8 mm 为停止门槛，自碰撞停止门槛仍为 1 N。
+
+| 方案 | 左手最长无支撑持握 | 右手最长无支撑持握 | 状态 |
+|---|---:|---:|---|
+| 原 COM 下方约 2.075 mm | 0 s | 0 s | 穿透停止 |
+| 穿过 COM | 3.46 s | 2.45 s | 短时持握达标，末段重新受到外部支撑 |
+| COM 下方 0.75 mm | 0 s | 2.02 s | 左手初始化自碰撞停止，淘汰 |
+
+com0 左/右最大升高为 5.685/5.589 mm，最大目标接触重叠为 0.7868/0.7624 mm，采样自碰撞峰值均 0 N，数值有限。连续合格持握区间分别为约 [4.58,8.04] s 与 [3.90,6.35] s。合格条件仍为升高至少 2 mm、外部支撑法向力低于 0.02 N、双指法向力各大于 0.02 N。两组均正常跑满夹稳后 8 s，但末帧外部支撑恢复到 0.578/0.647 N，不能称为全程持握成功。既有 passed 字段表示最长合格时间至少 1 s，而非最终仍在手中，视频标题明确显示 best hold 与 end supported。
+
+新增实际接触力相对于 COM 的力矩记录（瞬时采样，N·m）：com0 合格区间均值左/右约 0.000124/0.000208，峰值 0.000714/0.000671。它用于观察转动趋势，不能仅凭力矩小推断已稳定。初始水平抓点连线穿过 COM 的几何设计不保证实际接触点始终在该连线上。
+
+com_low075 左手在第一帧出现 12.18 N 自碰撞并立即停止，目标石穿透仅 0.0147 mm；这不是石子穿透导致的停止。现有几何规划仅检查若干关键间隙，尚不等同于全手所有配对碰撞检查。失败候选和证据保留，不作为可用姿态。最终选用 com0。
+
+复现小范围搜索与四组物理测试：
+```bash
+python scripts/rigid_pebble/sweep_com_contacts.py --side left
+python scripts/rigid_pebble/sweep_com_contacts.py --side right
+```
+复现已冻结的优选姿态：
+```bash
+python scripts/rigid_pebble/run_antipodal.py --side left --plan-name com0 --solver-profile elliptic10 --grip-target .75 --lift-seconds 3 --post-gate-seconds 8 --maintain-force .525 --max-indent-mm 4 --run-label com0
+python scripts/rigid_pebble/run_antipodal.py --side right --plan-name com0 --solver-profile elliptic10 --grip-target .75 --lift-seconds 3 --post-gate-seconds 8 --maintain-force .525 --max-indent-mm 4 --run-label com0
+python scripts/rigid_pebble/summarize_slow_hold.py --run-label com0
+python scripts/rigid_pebble/render_antipodal.py --grip-target .75 --run-label com0
+```
+
+视频使用同一物理记录，绿点 COM 表示实际质心的投影位置，红/青点和箭头为实际拇指/食指接触与施加给石子的力，2 倍慢放。完整保留末段重新接触支撑的过程。证据：com0_summary.json、com_low075_summary.json、com0_hold_intervals.json 及四组 CSV/result.json。每组一次试验，尚未多次重复验证，未替换基准手或默认控制配置。

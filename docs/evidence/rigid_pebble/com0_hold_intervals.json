@@ -1,0 +1,24 @@
+{
+  "left": {
+    "hold_intervals_s": [
+      [
+        4.579999999999947,
+        8.039999999999873
+      ]
+    ],
+    "mean_hand_torque_during_hold_Nm": 0.00012385694496033783,
+    "max_hand_torque_during_hold_Nm": 0.0007142297171802678,
+    "final_support_N": 0.5782154202461243
+  },
+  "right": {
+    "hold_intervals_s": [
+      [
+        3.899999999999961,
+        6.349999999999909
+      ]
+    ],
+    "mean_hand_torque_during_hold_Nm": 0.00020765528576003703,
+    "max_hand_torque_during_hold_Nm": 0.0006711284106844312,
+    "final_support_N": 0.6469689607620239
+  }
+}

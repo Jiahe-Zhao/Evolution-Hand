@@ -17,12 +17,13 @@ for side in ['left','right']:
  rows=list(csv.DictReader((OUT/(tag+'.csv')).open()))
  vals=lambda key:np.array([float(r[key]) for r in rows])
  meta=json.loads((OUT/(tag+'_result.json')).read_text())
+ plan_path=ASSETS/('antipodal_'+meta.get('plan_name','front_edge')+'_'+side+'.json');plan_meta=json.loads(plan_path.read_text());com_local=plan_meta.get('stone_com_body_m')
  skin=VisualSkin(side,names,device='cpu');geoms,fixed=load_object(ROOT/meta['object_xml'])
  points=[]
  for i in np.linspace(0,len(t)-1,12,dtype=int):
   v,f=skin.update(bq[i]);points.extend(v[::80])
  center=bq[0,idx['item'],:3];near=np.array([center+np.array([x,y,z]) for x in [-.028,.028] for y in [-.028,.028] for z in [-.018,.028]])
- dirs=[[-.65,-1,.48],[-.65,-1,.48] if args.run_label.startswith('lower2') else [1,.08,.16]]
+ dirs=[[-.65,-1,.48],[-.65,-1,.48] if args.run_label.startswith(('lower2','com')) else [1,.08,.16]]
  if side=='right':dirs=[np.array(d)*[1,-1,1] for d in dirs]
  cams=[camera(points,dirs[0]),camera(near,dirs[1])]
  contacts=json.loads((OUT/(tag+'_contacts.json')).read_text())
@@ -45,9 +46,11 @@ for side in ['left','right']:
      if length>3:
       unit=delta/length;perp=np.array([-unit[1],unit[0]])
       draw.polygon([tuple(end[:2]),tuple(end[:2]-7*unit+3*perp),tuple(end[:2]-7*unit-3*perp)],fill=color)
+   if com_local is not None:
+    com=bq[i,idx['item'],:3]+r[idx['item']]@np.array(com_local);xy=com@cam[0]*cam[1]+cam[2];draw.ellipse((xy[0]-4,xy[1]-4,xy[0]+4,xy[1]+4),fill=(40,230,80));draw.text((xy[0]+6,xy[1]-12),'COM',fill=(20,160,50))
    ims.append(im)
   foot=[f't={t[i]:.2f}s | {rows[i]["phase"]}',f'Thumb {vals("thumb_N")[i]:.3f} N | Index {vals("index_N")[i]:.3f} N',f'Up {vals("hand_up_N")[i]:.3f} N | Hold {vals("held_s")[i]:.2f}s']
-  frames.append(strip(ims,[side+' whole hand',side+' contacts / force on stone'],[foot,foot],f'AX50 RigidTactile | {side} | {args.mode} | 2x slow | '+('PASS' if meta['passed'] else 'NOT achieved')))
+  frames.append(strip(ims,[side+' whole hand',side+' contacts / force on stone'],[foot,foot],f'AX50 | {side} | {args.run_label or args.mode} | 2x slow | best hold {meta["max_unsupported_hold_s"]:.2f}s | '+('end supported' if float(rows[-1]['external_support_normal_N'])>=.02 else 'end unsupported')))
  frames[len(frames)//2].save(OUT/(tag+'_preview.png'));encode(OUT/(tag+'.mp4'),15,frames)
  axes[0].plot(t,vals('thumb_N'),label=side+' thumb');axes[0].plot(t,vals('index_N'),'--',label=side+' index')
  axes[1].plot(t,vals('hand_up_N'),label=side+' hand');axes[1].plot(t,vals('support_up_N'),'--',label=side+' support')
