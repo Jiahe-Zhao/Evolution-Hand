@@ -1,0 +1,98 @@
+{
+  "left_elliptic10": {
+    "reference_time_s": 4.989999999999938,
+    "bottom_clearance_at_reference_mm": 1.509759934190804,
+    "max_bottom_clearance_mm": 1.5255117616515927,
+    "final_bottom_clearance_mm": -0.10155337070405501,
+    "0.1": {
+      "bottom_clearance_mm": 1.3303734912019118,
+      "stone_origin_drop_mm": 0.1488998532295227,
+      "link_1_2_origin_dz_mm": 0.025402754545211792,
+      "link_2_3_origin_dz_mm": 0.035274773836135864
+    },
+    "0.5": {
+      "bottom_clearance_mm": 0.9088727175539484,
+      "stone_origin_drop_mm": 0.5768276453018188,
+      "link_1_2_origin_dz_mm": 0.011082738637924194,
+      "link_2_3_origin_dz_mm": 0.052928924560546875
+    },
+    "1": {
+      "bottom_clearance_mm": 0.2512674278838355,
+      "stone_origin_drop_mm": 0.954747200012207,
+      "link_1_2_origin_dz_mm": -0.0014640390872955322,
+      "link_2_3_origin_dz_mm": 0.06744638085365295
+    }
+  },
+  "left_elliptic100": {
+    "reference_time_s": 3.4099999999999713,
+    "bottom_clearance_at_reference_mm": -0.03125253484585408,
+    "max_bottom_clearance_mm": 0.8013954222719222,
+    "final_bottom_clearance_mm": 0.8013954222719222,
+    "0.1": {
+      "bottom_clearance_mm": -0.02860704331180547,
+      "stone_origin_drop_mm": -0.0008158385753631592,
+      "link_1_2_origin_dz_mm": 0.005595386028289795,
+      "link_2_3_origin_dz_mm": 0.000130385160446167
+    },
+    "0.5": {
+      "bottom_clearance_mm": -0.0059090650786734755,
+      "stone_origin_drop_mm": -0.1435503363609314,
+      "link_1_2_origin_dz_mm": 0.24737045168876648,
+      "link_2_3_origin_dz_mm": 0.2516061067581177
+    },
+    "1": {
+      "bottom_clearance_mm": -0.0009481017364219857,
+      "stone_origin_drop_mm": -1.5517659187316895,
+      "link_1_2_origin_dz_mm": 1.9589513540267944,
+      "link_2_3_origin_dz_mm": 1.921318531036377
+    }
+  },
+  "right_elliptic10": {
+    "reference_time_s": 3.9999999999999587,
+    "bottom_clearance_at_reference_mm": 0.07935516973997178,
+    "max_bottom_clearance_mm": 0.08623366624899154,
+    "final_bottom_clearance_mm": -0.27648536152453596,
+    "0.1": {
+      "bottom_clearance_mm": -0.10627299511032154,
+      "stone_origin_drop_mm": 0.14722347259521484,
+      "link_1_2_origin_dz_mm": 0.04136189818382263,
+      "link_2_3_origin_dz_mm": 0.042553991079330444
+    },
+    "0.5": {
+      "bottom_clearance_mm": -0.1392458064339991,
+      "stone_origin_drop_mm": 0.21611154079437256,
+      "link_1_2_origin_dz_mm": 0.1790858805179596,
+      "link_2_3_origin_dz_mm": 0.18033385276794434
+    },
+    "1": {
+      "bottom_clearance_mm": -0.16775851619909785,
+      "stone_origin_drop_mm": 0.26706233620643616,
+      "link_1_2_origin_dz_mm": 0.2522766590118408,
+      "link_2_3_origin_dz_mm": 0.2638101577758789
+    }
+  },
+  "right_elliptic100": {
+    "reference_time_s": 3.849999999999962,
+    "bottom_clearance_at_reference_mm": 0.4057760935846193,
+    "max_bottom_clearance_mm": 0.44202946296264745,
+    "final_bottom_clearance_mm": -0.07207778210058247,
+    "0.1": {
+      "bottom_clearance_mm": 0.36755472809430617,
+      "stone_origin_drop_mm": 0.012677162885665894,
+      "link_1_2_origin_dz_mm": 0.032067298889160156,
+      "link_2_3_origin_dz_mm": 0.029452145099639893
+    },
+    "0.5": {
+      "bottom_clearance_mm": 0.14348711024584834,
+      "stone_origin_drop_mm": 0.13905763626098633,
+      "link_1_2_origin_dz_mm": 0.03460422158241272,
+      "link_2_3_origin_dz_mm": 0.01274794340133667
+    },
+    "1": {
+      "bottom_clearance_mm": -0.0067656725358418435,
+      "stone_origin_drop_mm": 0.2122446894645691,
+      "link_1_2_origin_dz_mm": 0.046372413635253906,
+      "link_2_3_origin_dz_mm": 0.02695620059967041
+    }
+  }
+}
