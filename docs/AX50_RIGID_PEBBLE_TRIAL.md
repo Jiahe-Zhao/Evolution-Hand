@@ -161,3 +161,32 @@ python scripts/rigid_pebble/render_antipodal.py --lift-mm 10
 结论：更大预夹力有所帮助，但不能单独解决；抬升中的接触迁移和正压力下降仍存在。最终左手两指压入目标达到 2 mm 上限，实际力却下降，不能仅继续加目标力来维持夹持。先保留默认参数，不修改手型。下一步应查抬升时接触保持及接触求解，避免以更大重叠替代真实承载。
 
 复现：run_antipodal.py --side left/right --grip-target 0.75（或 1）；完成两档后运行 summarize_grip_sweep.py。证据位于 docs/evidence/rigid_pebble/grip_target_sweep.json 及各组 CSV/result.json。曲线输出 outputs/rigid_pebble_1130/grip_target_sweep.png，虚线标各自抬手门槛触发时刻。本轮每组一次确定性对照，未做多种子泛化验证。
+
+
+### 夹紧后慢速抬升与 8 秒观察（2026-12-01）
+
+实际重跑左右手，非复用上一轮视频。手型、摩擦 0.9、力矩上限和碰撞设置不变。每指目标 0.75 N，实际及滤波力达到 0.525 N 连续 0.2 s 才启动抬升；请求 10 mm / 3 s，任一指滤波力低于 0.525 N 暂停升高并继续夹紧。门槛触发后观察 8 s，不将暂停期间计作成功持握。
+
+| 指标 | 左手 | 右手 |
+|---|---:|---:|
+| 仿真时长 | 10.56 s | 10.15 s |
+| 夹稳门槛触发 | 2.55 s | 2.14 s |
+| 最大指令升高 | 7.363 mm | 8.087 mm |
+| 石子实际最大升高 | 0.014 mm | 0.157 mm |
+| 外部支撑法向力最低值 | 0.160 N | 0.087 N |
+| 合格无支撑持握 | 0 s | 0 s |
+| 仅要求双指接触且外部支撑低于 0.02 N 的最长时间 | 0 s | 0 s |
+| 最大接触重叠 | 0.667 mm | 0.742 mm |
+| 最终手对石子向上合力 | -0.554 N | -0.808 N |
+
+两手没有提前抬手、没有采样到额外自碰撞，均正常跑完观察窗口。但石子始终由托盘承重，没有稳定离开托盘；后半段夹持力仍存在，竖直合力却向下。慢速抬升和提高维持力门槛没有解决接触迁移，不能把石子留在托盘上误报为留在手里。此方案结果比此前右手 0.75 N、1 s 抬升的瞬时 1.59 mm 升高更差，因此不作为已验证成功控制器。
+
+复现：
+```bash
+python scripts/rigid_pebble/run_antipodal.py --side left --grip-target .75 --lift-seconds 3 --post-gate-seconds 8 --maintain-force .525 --run-label slow_hold
+python scripts/rigid_pebble/run_antipodal.py --side right --grip-target .75 --lift-seconds 3 --post-gate-seconds 8 --maintain-force .525 --run-label slow_hold
+python scripts/rigid_pebble/summarize_slow_hold.py
+python scripts/rigid_pebble/render_antipodal.py --grip-target .75 --run-label slow_hold
+```
+
+证据为 slow_hold_summary.json 及对应 CSV/result.json。视频保留完整失败过程，整手与局部同步，实际接触点和力箭头、时间、夹持力、向上力及合格持握计时叠加，2 倍慢放。默认控制参数保持不变。

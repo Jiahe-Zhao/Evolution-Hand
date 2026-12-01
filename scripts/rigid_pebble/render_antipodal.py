@@ -6,11 +6,13 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import argparse
-p=argparse.ArgumentParser();p.add_argument('--lift-mm',type=float,default=10.);args=p.parse_args();args.mode='antipodal'
+p=argparse.ArgumentParser();p.add_argument('--lift-mm',type=float,default=10.);p.add_argument('--grip-target',type=float,default=.5);p.add_argument('--run-label',default='');args=p.parse_args();args.mode='antipodal'
 setup_font()
 fig,axes=plt.subplots(4,1,figsize=(10,11),sharex=True)
 for side in ['left','right']:
  tag=side+'_'+args.mode+f'_{args.lift_mm:g}mm'
+ if args.grip_target!=.5:tag+=f'_grip{args.grip_target:g}'
+ if args.run_label:tag+='_'+args.run_label
  z=np.load(OUT/(tag+'.npz'));t=z['time'];bq=z['body_q'];names=list(map(str,z['body_names']));idx={n.rsplit('/',1)[-1]:i for i,n in enumerate(names)}
  rows=list(csv.DictReader((OUT/(tag+'.csv')).open()))
  vals=lambda key:np.array([float(r[key]) for r in rows])
@@ -44,7 +46,7 @@ for side in ['left','right']:
       unit=delta/length;perp=np.array([-unit[1],unit[0]])
       draw.polygon([tuple(end[:2]),tuple(end[:2]-7*unit+3*perp),tuple(end[:2]-7*unit-3*perp)],fill=color)
    ims.append(im)
-  foot=[f't={t[i]:.2f}s | {rows[i]["phase"]}',f'Thumb {vals("thumb_N")[i]:.3f} N | Index {vals("index_N")[i]:.3f} N',f'Hand up {vals("hand_up_N")[i]:.3f} N | Weight 0.491 N']
+  foot=[f't={t[i]:.2f}s | {rows[i]["phase"]}',f'Thumb {vals("thumb_N")[i]:.3f} N | Index {vals("index_N")[i]:.3f} N',f'Up {vals("hand_up_N")[i]:.3f} N | Hold {vals("held_s")[i]:.2f}s']
   frames.append(strip(ims,[side+' whole hand',side+' contacts / force on stone'],[foot,foot],f'AX50 RigidTactile | {side} | {args.mode} | 2x slow | '+('PASS' if meta['passed'] else 'NOT achieved')))
  frames[len(frames)//2].save(OUT/(tag+'_preview.png'));encode(OUT/(tag+'.mp4'),15,frames)
  axes[0].plot(t,vals('thumb_N'),label=side+' thumb');axes[0].plot(t,vals('index_N'),'--',label=side+' index')
@@ -55,6 +57,7 @@ for side in ['left','right']:
  if meta['lift_gate_started_s'] is not None:
   for ax in axes:ax.axvline(meta['lift_gate_started_s'],ls=':',color='tab:blue' if side=='left' else 'tab:orange',alpha=.65)
 for ax in axes:ax.legend();ax.grid(alpha=.25)
-axes[0].set_ylabel('Finger normal force (N)');axes[1].set_ylabel('Vertical force (N)');axes[1].axhline(.4905,color='black',ls=':',label='weight');axes[2].set_ylabel('Stone rise (mm)');axes[3].set_ylabel('Lateral displacement (mm)');axes[3].set_xlabel('Physics time (s)');axes[0].axhline(.35,color='black',ls=':',label='grip gate')
+axes[0].set_ylabel('Finger normal force (N)');axes[1].set_ylabel('Vertical force (N)');axes[1].axhline(.4905,color='black',ls=':',label='weight');axes[2].set_ylabel('Stone rise (mm)');axes[3].set_ylabel('Lateral displacement (mm)');axes[3].set_xlabel('Physics time (s)');axes[0].axhline(max(.35,.7*args.grip_target),color='black',ls=':',label='grip gate')
 fig.suptitle('Rigid hand pebble trial: '+args.mode)
-fig.tight_layout();fig.savefig(OUT/('force_curves.png' if args.mode=='retarget' else args.mode+f'_{args.lift_mm:g}mm_force_curves.png'),dpi=160)
+for ax in axes:ax.legend()
+fig.tight_layout();fig.savefig(OUT/('force_curves.png' if args.mode=='retarget' else args.mode+f'_{args.lift_mm:g}mm'+('_'+args.run_label if args.run_label else '')+'_force_curves.png'),dpi=160)

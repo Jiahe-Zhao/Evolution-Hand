@@ -3,11 +3,12 @@ from antipodal_plan import PinchPlanner
 from common import *
 from scipy.optimize import least_squares
 import argparse,csv,time
-ap=argparse.ArgumentParser();ap.add_argument('--side',choices=['left','right'],default='left');ap.add_argument('--lift-mm',type=float,default=10.);ap.add_argument('--lift-seconds',type=float,default=1.);ap.add_argument('--hand-friction',type=float,default=.9);ap.add_argument('--grip-target',type=float,default=.5);a=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('--side',choices=['left','right'],default='left');ap.add_argument('--lift-mm',type=float,default=10.);ap.add_argument('--lift-seconds',type=float,default=1.);ap.add_argument('--hand-friction',type=float,default=.9);ap.add_argument('--grip-target',type=float,default=.5);ap.add_argument('--run-label',default='');ap.add_argument('--post-gate-seconds',type=float,default=4.);ap.add_argument('--maintain-force',type=float,default=.25);a=ap.parse_args()
 gate_force=max(.35,.7*a.grip_target)
 tag=a.side+f'_antipodal_{a.lift_mm:g}mm'
 if a.hand_friction!=.9:tag+=f'_mu{a.hand_friction:g}'
 if a.grip_target!=.5:tag+=f'_grip{a.grip_target:g}'
+if a.run_label:tag+='_'+a.run_label
 plan=json.loads((ASSETS/('antipodal_front_edge_'+a.side+'.json')).read_text())
 if not plan['feasible']:raise RuntimeError('No geometrically feasible opposing-pad plan')
 h,_,xml=build(a.side);source=np.load(ASSETS/'recorded_rigid_motion.npz');q0=remap_q(h,source['initial_q'])
@@ -25,7 +26,7 @@ indent=np.full(2,-.0008);filtered=np.zeros(2);last=np.zeros(2);ready=0.;lift_sta
 up=R.from_quat(h.orientation).inv().apply([0.,0.,1.])
 if a.side=='right':up=A@up
 rows=[];bframes=[];qframes=[];targets=[];contacts=[];held=0.;best=0.;stop='time_limit';wall=time.perf_counter()
-for frame in range(1000):
+for frame in range(max(1000,int((a.post_gate_seconds+10)*100))):
  t=frame*.01
  if frame>=25 and frame%5==0:
   delta=.0015*.05*np.clip((a.grip_target-filtered)/a.grip_target,-1,1)
@@ -36,9 +37,9 @@ for frame in range(1000):
  else:ready=0.
  if lift_start is None and ready>=.2:
   lift_start=t;lift_ref=h.state.body_q.numpy()[h.item].copy()
- if lift_start is not None and min(filtered)>=.25:
+ if lift_start is not None and min(filtered)>=a.maintain_force:
   lift_elapsed+=.01;u=min(1.,lift_elapsed/a.lift_seconds);lift=a.lift_mm/1000*u*u*(3-2*u)
- phase='settle' if frame<25 else 'tighten' if lift_start is None else 'retighten' if min(filtered)<.25 else 'lift' if lift_elapsed<a.lift_seconds else 'hold'
+ phase='settle' if frame<25 else 'tighten' if lift_start is None else 'retighten' if min(filtered)<a.maintain_force else 'lift' if lift_elapsed<a.lift_seconds else 'hold'
  canonical[:6]=base[:6];canonical[:3]+=up*lift
  if frame%5==0:
   p.m,p.d=native_fk(h,h.state.joint_q.numpy())
@@ -81,13 +82,13 @@ for frame in range(1000):
  if frame%50==0:print(tag,json.dumps(row),flush=True)
  if self_force>1. or depth>.8:stop='contact_limit';break
  if lateral>20:stop='stone_slid_20mm';break
- if lift_start is not None and t-lift_start>=4.:stop='lift_trial_ended';break
+ if lift_start is not None and t-lift_start>=a.post_gate_seconds:stop='lift_trial_ended';break
 if lift_start is None and stop=='time_limit':stop='grip_not_ready'
 live_friction=h.rigid.mjw_data.contact.friction.numpy()
 active_mu=[]
 for j,(s0,s1) in enumerate(zip(rec['shape0'],rec['shape1'])):
  if h.item in [sb[s0],sb[s1]] and any(0<=b<h.hand_body_count for b in [sb[s0],sb[s1]]):active_mu.append(float(live_friction.reshape(-1,5)[j,0]))
-report=dict(live_hand_stone_friction=sorted(set(active_mu)),gravity_compensation=False,requested_lift_mm=a.lift_mm,lift_duration_s=a.lift_seconds,side=a.side,mode='antipodal',passed=best>=1.,stop=stop,seconds=h.time,wall_s=time.perf_counter()-wall,object_xml=str(xml.relative_to(ROOT)),mass_kg=mass,friction=.9,hand_friction=a.hand_friction,particles=h.model.particle_count,lift_gate_started_s=lift_start,max_unsupported_hold_s=best,max_lift_mm=max(r['lift_mm'] for r in rows),max_lateral_mm=max(r['lateral_mm'] for r in rows),max_thumb_N=max(r['thumb_N'] for r in rows),max_index_N=max(r['index_N'] for r in rows),max_self_contact_N=max(r['self_contact_peak_N'] for r in rows),max_target_overlap_mm=max(r['max_target_overlap_mm'] for r in rows),grip_target_each_finger_N=a.grip_target,grip_gate_each_finger_N=gate_force,grip_gate_duration_s=.2,force_limits_Nm={'thumb':.2,'index':.1},plan=plan['chosen'],contact_policy='two fixed stone-body surface patches; anatomical palmar pad region; simulator stone pose before lift, frozen lifted reference after gate')
+report=dict(post_gate_seconds=a.post_gate_seconds,maintain_force_N=a.maintain_force,live_hand_stone_friction=sorted(set(active_mu)),gravity_compensation=False,requested_lift_mm=a.lift_mm,lift_duration_s=a.lift_seconds,side=a.side,mode='antipodal',passed=best>=1.,stop=stop,seconds=h.time,wall_s=time.perf_counter()-wall,object_xml=str(xml.relative_to(ROOT)),mass_kg=mass,friction=.9,hand_friction=a.hand_friction,particles=h.model.particle_count,lift_gate_started_s=lift_start,max_unsupported_hold_s=best,max_lift_mm=max(r['lift_mm'] for r in rows),max_lateral_mm=max(r['lateral_mm'] for r in rows),max_thumb_N=max(r['thumb_N'] for r in rows),max_index_N=max(r['index_N'] for r in rows),max_self_contact_N=max(r['self_contact_peak_N'] for r in rows),max_target_overlap_mm=max(r['max_target_overlap_mm'] for r in rows),grip_target_each_finger_N=a.grip_target,grip_gate_each_finger_N=gate_force,grip_gate_duration_s=.2,force_limits_Nm={'thumb':.2,'index':.1},plan=plan['chosen'],contact_policy='two fixed stone-body surface patches; anatomical palmar pad region; simulator stone pose before lift, frozen lifted reference after gate')
 np.savez_compressed(OUT/(tag+'.npz'),time=[r['time_s'] for r in rows],body_q=bframes,joint_q=qframes,target=targets,body_names=h.model.body_label,phase=[r['phase'] for r in rows])
 with (OUT/(tag+'.csv')).open('w') as file:w=csv.DictWriter(file,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
 (OUT/(tag+'_contacts.json')).write_text(json.dumps(contacts));(OUT/(tag+'_result.json')).write_text(json.dumps(report,indent=2));print('RESULT',json.dumps(report),flush=True)
