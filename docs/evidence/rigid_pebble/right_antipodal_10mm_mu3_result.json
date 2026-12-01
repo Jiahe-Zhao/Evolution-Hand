@@ -1,0 +1,55 @@
+{
+  "live_hand_stone_friction": [
+    3.0
+  ],
+  "gravity_compensation": false,
+  "requested_lift_mm": 10.0,
+  "lift_duration_s": 1.0,
+  "side": "right",
+  "mode": "antipodal",
+  "passed": false,
+  "stop": "contact_limit",
+  "seconds": 1.420000000000001,
+  "wall_s": 19.422998177004047,
+  "object_xml": "assets/rigid_pebble_1130/object_50g_right.xml",
+  "mass_kg": 0.05000000074505806,
+  "friction": 0.9,
+  "hand_friction": 3.0,
+  "particles": 0,
+  "lift_gate_started_s": null,
+  "max_unsupported_hold_s": 0.0,
+  "max_lift_mm": -0.0033117830753326416,
+  "max_lateral_mm": 0.011469591408967972,
+  "max_thumb_N": 0.02033432014286518,
+  "max_index_N": 0.011374305933713913,
+  "max_self_contact_N": 0.0,
+  "max_target_overlap_mm": 0.8053106721490622,
+  "grip_gate_each_finger_N": 0.35,
+  "grip_gate_duration_s": 0.2,
+  "force_limits_Nm": {
+    "thumb": 0.2,
+    "index": 0.1
+  },
+  "plan": {
+    "trial_no": 8,
+    "angle": 115,
+    "pad_parameters": [
+      0.5999999999999999,
+      -0.5999999999999999,
+      0.018899999999999997,
+      0.0153
+    ],
+    "pad_error_mm": 0.7016153345569306,
+    "pad_alignment_cos": [
+      0.9988456184019161,
+      0.9980042176636374
+    ],
+    "clearance_mm": 0.4578424637905268,
+    "stone_gap_mm": [
+      0.8120819037069218,
+      0.8835805065317022
+    ],
+    "optimizer_success": true
+  },
+  "contact_policy": "two fixed stone-body surface patches; anatomical palmar pad region; simulator stone pose before lift, frozen lifted reference after gate"
+}
