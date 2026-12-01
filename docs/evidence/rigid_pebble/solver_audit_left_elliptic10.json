@@ -1,0 +1,20 @@
+{
+  "max_all_contact_overlap_mm": 0.8282460570335388,
+  "side": "left",
+  "profile": "elliptic10",
+  "cone": 1,
+  "impratio": 10.0,
+  "max_rise_mm": 4.237979888916016,
+  "min_support_N": 0.0,
+  "hold_s": 2.709999999999986,
+  "final": {
+    "time": 10.55999999999982,
+    "rise_mm": 2.7808806896209717,
+    "thumb_N": 0.7865148782730103,
+    "index_N": 0.7754181623458862,
+    "up_N": 0.0053870342671871185,
+    "support_N": 0.48513296246528625,
+    "finite": true
+  },
+  "frames": 1056
+}

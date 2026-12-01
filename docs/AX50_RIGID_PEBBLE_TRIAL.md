@@ -190,3 +190,28 @@ python scripts/rigid_pebble/render_antipodal.py --grip-target .75 --run-label sl
 ```
 
 证据为 slow_hold_summary.json 及对应 CSV/result.json。视频保留完整失败过程，整手与局部同步，实际接触点和力箭头、时间、夹持力、向上力及合格持握计时叠加，2 倍慢放。默认控制参数保持不变。
+
+
+### 为什么看起来很滑：同轨迹求解器诊断（2026-12-01）
+
+核验实际默认配置：SolverMuJoCo/MJWarp，pyramidal 摩擦锥、impratio=1、40 次最大迭代、GPU tolerance=1e-6；CPU 模型 tolerance 约 1e-8，不能误用 CPU 值描述 GPU。皮肤 geom_solref=[0.02,0.353553]，solimp=[0.9,0.95,0.001,0.5,2]，condim=3。mu=0.9 已在实际接触中核验。
+
+底层 Newton 转换函数明确将 MuJoCo 对 geom2 的力取负，存为 shape0 受力，任务再按石子属于 shape0/1 换算；未发现这条符号约定错误。以 10 ms 记录的刚体姿态差分计算接触处相对切向速度（有接触力 >0.1 N，t=2.6~3.8 s），左右手中位数约 3.22/4.25 mm/s，95 分位约 4.68/5.16 mm/s，说明是真实相对滑移，而非纯视觉错觉。该速度为姿态差分估计，非逐物理子步读数。
+
+左手固定重放上一轮所有关节目标，不重新运行反馈 IK，以隔离求解器影响。手型、摩擦、力矩上限、目标序列保持一致：
+
+| 求解方式 | 最大升高 | 最长满足原离地/双指接触判据时间 |
+|---|---:|---:|
+| pyramidal / impratio 1（基线重放） | 0.014 mm | 0 s |
+| elliptic / impratio 1 | 0.062 mm | 0 s |
+| elliptic / impratio 10 | 4.238 mm | 2.71 s |
+
+**这是诊断敏感性证据，不是正式验收通过。** 诊断脚本有意重放完整目标序列，不执行原控制器的 0.8 mm 重叠停止条件；elliptic10 全接触最大重叠达到 0.828 mm。末帧外部支撑又回到 0.485 N，不能报告为全程悬空持握。原基准手和正式运行默认求解器未更改。后续需在原穿透/自碰撞门槛下重新跑左右手闭环验证。
+
+当前证据支持：接触软约束导致的数值滑移是重要因素，并非单纯材料摩擦不足；滑移后接触滚到上缘，受力转向下，进一步失去承载。MuJoCo Warp 的 pyramidal 接触正则项显式包含 mu 的平方项，法向与切向约束耦合，能解释此前增大 mu 同时改变穿透/法向承载的敏感性；它并不是只把真实材料变粗糙。不能把此前高 mu 的失败直接解释为人手高摩擦也更差。
+
+官方参考：
+- https://mujoco.readthedocs.io/en/latest/modeling.html （Preventing slip / solver parameters）
+- https://mujoco.readthedocs.io/en/3.7.0/overview.html （soft-constraint slip）
+
+复现：python scripts/rigid_pebble/audit_slip_solver.py --side left --profile base（或 elliptic、elliptic10）。依赖上一轮 slow_hold NPZ；先按上一节生成。原始记录为 docs/evidence/rigid_pebble/solver_audit_left_*.json/csv。
