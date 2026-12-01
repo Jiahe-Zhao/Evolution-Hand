@@ -49,3 +49,34 @@
 - docs/evidence/rigid_pebble/hold_failure_audit.json
 - docs/evidence/rigid_pebble/hold_clearance_audit.json
 - 原四组 com_solver CSV/result.json 及此前同步视频保留，不覆盖。
+
+## 修复与四组实测（同日后续）
+
+已实现 clearance_depth_v1：
+
+- StoneClearance 从当前场景的 stone0 网格和 foot0 碰撞盒、实际石子姿态计算最低处到托盘顶面间隙；停腕要求底部间隙至少 3 mm，连续 0.1 s 满足双指接触、原升高判据与外部支撑小于 0.02 N。持握计时另要求底部间隙为正。
+- DepthGuard 覆盖闭合、抬升与停腕全部阶段。上一采样穿透达到 0.74 mm 后暂停增加抬升，禁止进一步压紧，并在每 50 ms 控制更新中至少退让 0.01 mm；穿透降到 0.70 mm 才恢复，避免阈值附近抖动。原 0.8 mm 停机条件不变。保护存在离散采样和机械响应延迟，0.74 mm 是干预阈值，不是保证实际穿透永远小于该值。
+- 没有改手型、摩擦系数 0.9、50 g 石子、夹力目标 0.75 N、拇指/食指力矩上限 0.2/0.1 Nm。elliptic100 仍是显式试验选项，没有将全局求解默认改成 100。
+
+| 组别 | 停腕时最低间隙 | 停腕后连续合格持握 | 全程最大穿透 | 结果 |
+|---|---:|---:|---:|---|
+| 左 elliptic10 | 未达到，最大 1.106 mm | 未进入 | 0.7748 mm | 未通过 |
+| 右 elliptic10 | 未达到，最大 1.297 mm | 未进入 | 0.7439 mm | 未通过 |
+| 左 elliptic100 | 3.506 mm | 10.01 s | 0.7790 mm | 本次通过 |
+| 右 elliptic100 | 3.375 mm | 10.01 s | 0.7428 mm | 本次通过 |
+
+候选两手持握期间最大外部支撑力均为 0 N；六轴腕目标峰峰变化均为零（实际关节仍为 PD 驱动，并非物理焊死）。持握期间最低底部间隙左 2.837 mm、右 0.966 mm；末帧向上合力分别 0.49051/0.49004 N，接近重量 0.49050 N。数值有限，没有采样到额外自碰撞。尚有缓慢下滑，尤其右手余量在缩小，不能宣称无限时长稳定。每组仅一次复测，未做扰动或多种初态鲁棒性验收。
+
+独立轨迹核验：四组在 guard 生效时均未增加抬升指令或压紧目标；两个停腕案例此前连续 10 个采样的真实底部间隙均至少 3 mm 且无外部支撑。两个未停腕案例的窗口检查记为 null（不适用）。几何旋转/平移测试和保护迟滞/释放测试通过。脚本编译及 git diff --check 通过。
+
+复现修复后的候选：
+```bash
+for side in left right; do
+ python scripts/rigid_pebble/run_antipodal.py --side "$side" --plan-name com0 --solver-profile elliptic100 --grip-target .75 --lift-seconds 3 --post-gate-seconds 18 --maintain-force .525 --max-indent-mm 4 --stationary-hold --freeze-clearance-mm 3 --run-label com_safe_elliptic100
+done
+python scripts/rigid_pebble/summarize_slow_hold.py --run-label com_safe_elliptic100
+python scripts/rigid_pebble/render_antipodal.py --grip-target .75 --run-label com_safe_elliptic100
+```
+原参数对照将 profile 和标签中的 elliptic100 替换成 elliptic10；四组完成后运行 verify_safe_hold.py 与 plot_safe_hold.py。完整物理记录留在 outputs/rigid_pebble_1130/*com_safe*，CSV/result.json 和核验摘要提交于 docs/evidence/rigid_pebble；视频增加实时最低间隙显示。旧结果保留。
+
+结论：两处控制修复与候选接触参数组合，在本次左右手试验中达成停腕后 10 s 无支撑持握；单用原接触参数仍未获得足够净空。无需放宽穿透门槛或改手型。

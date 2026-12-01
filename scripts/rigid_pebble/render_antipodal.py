@@ -49,7 +49,7 @@ for side in ['left','right']:
    if com_local is not None:
     com=bq[i,idx['item'],:3]+r[idx['item']]@np.array(com_local);xy=com@cam[0]*cam[1]+cam[2];draw.ellipse((xy[0]-4,xy[1]-4,xy[0]+4,xy[1]+4),fill=(40,230,80));draw.text((xy[0]+6,xy[1]-12),'COM',fill=(20,160,50))
    ims.append(im)
-  foot=[f't={t[i]:.2f}s | {rows[i]["phase"]}',f'Thumb {vals("thumb_N")[i]:.3f} N | Index {vals("index_N")[i]:.3f} N',f'Up {vals("hand_up_N")[i]:.3f} N | Hold {vals("stationary_held_s" if meta.get("stationary_hold_requested") else "held_s")[i]:.2f}s']
+  foot=[f't={t[i]:.2f}s | {rows[i]["phase"]}'+(f' | gap {float(rows[i]["bottom_clearance_mm"]):.2f}mm' if 'bottom_clearance_mm' in rows[i] else ''),f'Thumb {vals("thumb_N")[i]:.3f} N | Index {vals("index_N")[i]:.3f} N',f'Up {vals("hand_up_N")[i]:.3f} N | Hold {vals("stationary_held_s" if meta.get("stationary_hold_requested") else "held_s")[i]:.2f}s']
   frames.append(strip(ims,[side+' whole hand',side+' contacts / force on stone'],[foot,foot],f'AX50 | {side} | {args.run_label or args.mode} | 2x slow | best hold {(meta["max_stationary_hold_s"] if meta.get("stationary_hold_requested") else meta["max_unsupported_hold_s"]):.2f}s | '+('end supported' if float(rows[-1]['external_support_normal_N'])>=.02 else 'end unsupported')))
  frames[len(frames)//2].save(OUT/(tag+'_preview.png'));encode(OUT/(tag+'.mp4'),15,frames)
  axes[0].plot(t,vals('thumb_N'),label=side+' thumb');axes[0].plot(t,vals('index_N'),'--',label=side+' index')
