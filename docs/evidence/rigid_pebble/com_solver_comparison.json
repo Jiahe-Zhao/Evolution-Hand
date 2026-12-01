@@ -1,0 +1,50 @@
+{
+  "left": {
+    "elliptic10": {
+      "passed": false,
+      "stop": "lift_trial_ended",
+      "seconds": 21.250000000000522,
+      "wrist_freeze_time_s": 4.989999999999938,
+      "max_stationary_hold_s": 1.0800000000000007,
+      "max_unsupported_hold_s": 1.480000000000001,
+      "max_lift_mm": 3.021825075149536,
+      "max_target_overlap_mm": 0.7982355309650302,
+      "max_self_contact_N": 0.0
+    },
+    "elliptic100": {
+      "passed": false,
+      "stop": "contact_limit",
+      "seconds": 4.739999999999943,
+      "wrist_freeze_time_s": null,
+      "max_stationary_hold_s": 0.0,
+      "max_unsupported_hold_s": 0.13999999999999999,
+      "max_lift_mm": 2.5666840076446533,
+      "max_target_overlap_mm": 0.8027920266613364,
+      "max_self_contact_N": 0.0
+    }
+  },
+  "right": {
+    "elliptic10": {
+      "passed": false,
+      "stop": "lift_trial_ended",
+      "seconds": 20.250000000000366,
+      "wrist_freeze_time_s": 3.9999999999999587,
+      "max_stationary_hold_s": 0.09,
+      "max_unsupported_hold_s": 0.20000000000000004,
+      "max_lift_mm": 3.6651976108551025,
+      "max_target_overlap_mm": 0.7669405895285308,
+      "max_self_contact_N": 0.0
+    },
+    "elliptic100": {
+      "passed": false,
+      "stop": "lift_trial_ended",
+      "seconds": 20.34000000000038,
+      "wrist_freeze_time_s": 3.849999999999962,
+      "max_stationary_hold_s": 0.9300000000000006,
+      "max_unsupported_hold_s": 1.0400000000000007,
+      "max_lift_mm": 3.2596588134765625,
+      "max_target_overlap_mm": 0.7438871543854475,
+      "max_self_contact_N": 0.0
+    }
+  }
+}

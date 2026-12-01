@@ -3,7 +3,7 @@ from antipodal_plan import PinchPlanner
 from common import *
 from scipy.optimize import least_squares
 import argparse,csv,time
-ap=argparse.ArgumentParser();ap.add_argument('--side',choices=['left','right'],default='left');ap.add_argument('--lift-mm',type=float,default=10.);ap.add_argument('--lift-seconds',type=float,default=1.);ap.add_argument('--hand-friction',type=float,default=.9);ap.add_argument('--grip-target',type=float,default=.5);ap.add_argument('--run-label',default='');ap.add_argument('--post-gate-seconds',type=float,default=4.);ap.add_argument('--maintain-force',type=float,default=.25);ap.add_argument('--plan-name',default='front_edge');ap.add_argument('--solver-profile',choices=['base','elliptic10'],default='base');ap.add_argument('--max-indent-mm',type=float,default=2.);ap.add_argument('--stationary-hold',action='store_true');a=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('--side',choices=['left','right'],default='left');ap.add_argument('--lift-mm',type=float,default=10.);ap.add_argument('--lift-seconds',type=float,default=1.);ap.add_argument('--hand-friction',type=float,default=.9);ap.add_argument('--grip-target',type=float,default=.5);ap.add_argument('--run-label',default='');ap.add_argument('--post-gate-seconds',type=float,default=4.);ap.add_argument('--maintain-force',type=float,default=.25);ap.add_argument('--plan-name',default='front_edge');ap.add_argument('--solver-profile',choices=['base','elliptic10','elliptic100'],default='base');ap.add_argument('--max-indent-mm',type=float,default=2.);ap.add_argument('--stationary-hold',action='store_true');a=ap.parse_args()
 gate_force=max(.35,.7*a.grip_target)
 tag=a.side+f'_antipodal_{a.lift_mm:g}mm'
 if a.hand_friction!=.9:tag+=f'_mu{a.hand_friction:g}'
@@ -13,8 +13,8 @@ plan=json.loads((ASSETS/('antipodal_'+a.plan_name+'_'+a.side+'.json')).read_text
 if not plan['feasible']:raise RuntimeError('No geometrically feasible opposing-pad plan')
 h,_,xml=build(a.side);source=np.load(ASSETS/'recorded_rigid_motion.npz');q0=remap_q(h,source['initial_q'])
 mu=h.model.shape_material_mu.numpy();bodies=h.model.shape_body.numpy();mu[(bodies>=0)&(bodies<h.hand_body_count)]=a.hand_friction;h.model.shape_material_mu.assign(mu);h.rigid.notify_model_changed(newton.ModelFlags.SHAPE_PROPERTIES)
-if a.solver_profile=='elliptic10':
- h.rigid=newton.solvers.SolverMuJoCo(h.model,use_mujoco_cpu=False,use_mujoco_contacts=True,iterations=40,nconmax=4096,njmax=8192,integrator='implicitfast',cone='elliptic',impratio=10.)
+if a.solver_profile in ('elliptic10','elliptic100'):
+ h.rigid=newton.solvers.SolverMuJoCo(h.model,use_mujoco_cpu=False,use_mujoco_contacts=True,iterations=40,nconmax=4096,njmax=8192,integrator='implicitfast',cone='elliptic',impratio=100. if a.solver_profile=='elliptic100' else 10.)
  h.rigid.notify_model_changed(newton.ModelFlags.SHAPE_PROPERTIES)
 p=PinchPlanner(h,q0);p.pad=np.array(plan['pad_local']);p.normal=np.array(plan['pad_normal_local'])
 canonical=np.array(plan['q']);base=canonical.copy();q0[h.action_indices]=canonical*h.signs;initialize(h,q0)

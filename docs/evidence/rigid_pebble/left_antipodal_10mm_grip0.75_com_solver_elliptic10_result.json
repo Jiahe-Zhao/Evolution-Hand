@@ -1,0 +1,72 @@
+{
+  "stationary_hold_requested": true,
+  "wrist_freeze_time_s": 4.989999999999938,
+  "max_stationary_hold_s": 1.0800000000000007,
+  "hold_force_floor_N": [
+    0.8285232643063476,
+    0.8167954257768114
+  ],
+  "max_target_indent_mm": 4.0,
+  "plan_name": "com0",
+  "solver_profile": "elliptic10",
+  "post_gate_seconds": 18.0,
+  "maintain_force_N": 0.525,
+  "live_hand_stone_friction": [
+    0.8999999761581421
+  ],
+  "gravity_compensation": false,
+  "requested_lift_mm": 10.0,
+  "lift_duration_s": 3.0,
+  "side": "left",
+  "mode": "antipodal",
+  "passed": false,
+  "stop": "lift_trial_ended",
+  "seconds": 21.250000000000522,
+  "wall_s": 94.21559010294732,
+  "object_xml": "assets/rigid_pebble_1130/object_50g.xml",
+  "mass_kg": 0.05000000074505806,
+  "friction": 0.9,
+  "hand_friction": 0.9,
+  "particles": 0,
+  "lift_gate_started_s": 3.24,
+  "max_unsupported_hold_s": 1.480000000000001,
+  "max_lift_mm": 3.021825075149536,
+  "max_lateral_mm": 0.5447083711624146,
+  "max_thumb_N": 0.8724523782730103,
+  "max_index_N": 0.8508933782577515,
+  "max_self_contact_N": 0.0,
+  "max_target_overlap_mm": 0.7982355309650302,
+  "grip_target_each_finger_N": 0.75,
+  "grip_gate_each_finger_N": 0.5249999999999999,
+  "grip_gate_duration_s": 0.2,
+  "force_limits_Nm": {
+    "thumb": 0.2,
+    "index": 0.1
+  },
+  "plan": {
+    "axial_vertical_components": [
+      -0.31019584020339935,
+      -0.7586492234487339
+    ],
+    "trial_no": 0,
+    "angle": 115,
+    "pad_parameters": [
+      0.712536111531884,
+      -0.5907187318718086,
+      0.018862411568073,
+      0.015297886988465561
+    ],
+    "pad_error_mm": 0.11701775672905183,
+    "pad_alignment_cos": [
+      0.9931384357145107,
+      0.9993689099916767
+    ],
+    "clearance_mm": 0.49139750538937366,
+    "stone_gap_mm": [
+      0.5218144760821629,
+      0.874715545164589
+    ],
+    "optimizer_success": true
+  },
+  "contact_policy": "stone COM surface patches; lifted reference until wrist freezes; continuous frozen finger targets at wrist stop; force and slip-based horizontal tightening only"
+}

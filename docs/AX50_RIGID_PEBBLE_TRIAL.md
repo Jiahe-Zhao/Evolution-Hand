@@ -327,3 +327,25 @@ python scripts/rigid_pebble/render_antipodal.py --grip-target .75 --run-label co
 完全自由石子会旋转约 8–10 度，夹力衰减至失去接触，三组均失败。不能据引导测试宣称整手已能稳定持握，也不能单纯归因于石子摩擦系数太小。所有对照最大接触穿透低于 0.102 mm，保留 0.8 mm 门槛。每组一次诊断试验；尚未把候选参数用于左右整手验证。
 
 复现：`python scripts/rigid_pebble/run_fixture_comparison.py`，整理：`python scripts/rigid_pebble/summarize_fixture_control.py`。原始 CSV、JSON 和曲线位于 [fixture_control](evidence/rigid_pebble/fixture_control/)。下一步应以相同整手轨迹对比 elliptic10/100，同时记录旋转、法向力衰减和实际穿透，不先改变手型或提高夹紧上限。
+
+### 左右整手接触参数对照（2026-12-01）
+
+加入可选 elliptic100，不改变默认设置。四组重新运行，同一 com0 抓点、原手型、50 g 石子、mu=0.9、0.75 N 夹力目标、原力矩上限、夹稳后抬升、停腕及下滑补紧规则。闭环反馈会改变实际动作时序，因此这是相同控制规则的参数对照，不是逐帧完全相同的开环动作重放。仍以升高至少 2 mm、外部支撑小于 0.02 N、两指各大于 0.02 N 定义合格持握，停腕后要求连续 10 s。
+
+| 手 | impratio | 停腕后合格持握 | 最大升高 | 最大穿透 | 结果 |
+|---|---:|---:|---:|---:|---|
+| 左 | 10 | 1.08 s | 3.022 mm | 0.7982 mm | 未通过 |
+| 左 | 100 | 未进入停腕 | 2.567 mm | 0.8028 mm | 4.74 s 触发原 0.8 mm 穿透停止 |
+| 右 | 10 | 0.09 s | 3.665 mm | 0.7669 mm | 未通过 |
+| 右 | 100 | 0.93 s | 3.260 mm | 0.7439 mm | 未通过 |
+
+左手候选在抬升阶段的最长合格无支撑时间为 0.14 s；右手候选包含抬升阶段为 1.04 s。所有采样自碰撞峰值为零，未出现非有限状态。右手改善但不足 10 s，左手违反穿透验收，不能将候选作为已验证修复或替换默认设置。接触求解敏感性得到整手验证，但长时持握仍未解决；需要进一步区分抓持旋转、力方向变化和补紧触及穿透余量。每组一次复测，不代表统计成功率。
+
+复现：对 side=left/right、profile=elliptic10/elliptic100，运行
+```bash
+python scripts/rigid_pebble/run_antipodal.py --side "$side" --plan-name com0 --solver-profile "$profile" --grip-target .75 --lift-seconds 3 --post-gate-seconds 18 --maintain-force .525 --max-indent-mm 4 --stationary-hold --run-label "com_solver_${profile}"
+python scripts/rigid_pebble/summarize_slow_hold.py --run-label "com_solver_${profile}"
+python scripts/rigid_pebble/render_antipodal.py --grip-target .75 --run-label "com_solver_${profile}"
+python scripts/rigid_pebble/compare_hand_solvers.py
+```
+证据：docs/evidence/rigid_pebble/com_solver_comparison.json，以及四组 com_solver CSV/result.json。视频使用保存的真实物理状态，2 倍慢放，红/青标记为拇指/食指实际接触与施加给石子的力，绿点为质心。候选左手视频终止于穿透停止时刻，不能把后续画面停留算作继续持握。
