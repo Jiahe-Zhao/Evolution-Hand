@@ -22,7 +22,7 @@ for side in ['left','right']:
  for i in np.linspace(0,len(t)-1,12,dtype=int):
   v,f=skin.update(bq[i]);points.extend(v[::80])
  center=bq[0,idx['item'],:3];near=np.array([center+np.array([x,y,z]) for x in [-.028,.028] for y in [-.028,.028] for z in [-.018,.028]])
- dirs=[[-.65,-1,.48],[1,.08,.16]]
+ dirs=[[-.65,-1,.48],[-.65,-1,.48] if args.run_label.startswith('lower2') else [1,.08,.16]]
  if side=='right':dirs=[np.array(d)*[1,-1,1] for d in dirs]
  cams=[camera(points,dirs[0]),camera(near,dirs[1])]
  contacts=json.loads((OUT/(tag+'_contacts.json')).read_text())
