@@ -4,8 +4,8 @@ from scipy.spatial import ConvexHull
 from scipy.optimize import least_squares
 from pxr import Usd,UsdGeom
 class PinchPlanner:
- def __init__(self,h,q,strategy='front_edge'):
-  self.strategy=strategy
+ def __init__(self,h,q,strategy='front_edge',height_offset_mm=0.,horizontal_press=False):
+  self.strategy=strategy;self.height_offset_mm=height_offset_mm;self.horizontal_press=horizontal_press
   self.h=h;self.m,self.d=native_fk(h,q);m=self.m;d=self.d
   self.seed=q[h.action_indices]*h.signs
   self.addr=np.array([m.jnt_qposadr[next(j for j in range(m.njnt) if m.joint(j).name.endswith('_Joints_'+n))] for n in h.action_names])
@@ -68,24 +68,25 @@ class PinchPlanner:
   self.pad=np.array(points);self.normal=np.array(normals)
  def plan(self):
   v=self.geom_vertices(self.sg);hull=ConvexHull(v);center=(v.max(0)+v.min(0))/2;center[2]+=0. if self.strategy=='front_edge' else .0015
+  center[2]+=self.height_offset_mm/1000
   candidates=[];best=None
-  for trial_no,angle in enumerate([90,65,115,90,65,115,90,65,115]):
+  for trial_no,angle in enumerate(([115,105,125] if self.horizontal_press else [90,65,115,90,65,115,90,65,115])):
    direction=np.array([np.cos(np.deg2rad(angle)),np.sin(np.deg2rad(angle)),0.])
    if self.h.side=='right':direction=S@direction
    patch=[];norm=[]
    for sign in [-1,1]:
     ray=sign*direction;den=hull.equations[:,:3]@ray
     ts=np.where(den>1e-9,-(hull.equations[:,:3]@center+hull.equations[:,3])/np.maximum(den,1e-30),np.inf)
-    k=int(np.argmin(ts));patch.append(center+ts[k]*ray);norm.append(hull.equations[k,:3])
+    k=int(np.argmin(ts));patch.append(center+ts[k]*ray);norm.append(ray if self.horizontal_press else hull.equations[k,:3])
    patch=np.array(patch);norm=np.array(norm);desired=patch+.0008*norm
    def residual(x):
     q=self.seed.copy();q[self.selected]=x[:len(self.selected)];self.set_pad(x[len(self.selected):]);p,n=self.forward(q)
     reg=(q[self.selected]-self.seed[self.selected])*np.r_[np.full(3,.04),np.full(3,.0002),np.full(9,.00005)]
-    return np.r_[5*(p-desired).ravel(),.025*(n+norm).ravel(),([] if self.strategy=='front_edge' else .02*np.array([self.d.xmat[b].reshape(3,3)[2,2] for b in self.fb])),20*np.minimum(self.gaps()-.0005,0),5*(self.stone_gaps()-.0008),reg]
+    return np.r_[(8 if self.horizontal_press else 5)*(p-desired).ravel(),.025*(n+norm).ravel(),([] if self.strategy=='front_edge' else .02*np.array([self.d.xmat[b].reshape(3,3)[2,2] for b in self.fb])),20*np.minimum(self.gaps()-.0005,0),5*(self.stone_gaps()-.0008),reg]
    initial=self.seed.copy()
-   initial[self.h.action_names.index('thumb_axial')]=[-1.4,0.,1.2][trial_no//3]
-   initial[self.h.action_names.index('digit_1_flex_1')]=[.05,.4,.8][trial_no//3]
-   result=least_squares(residual,np.r_[np.clip(initial[self.selected],self.lo+1e-8,self.hi-1e-8),0.,0.,np.array(self.length)*.55],bounds=(np.r_[self.lo,-.6,-.6,np.array(self.length)*.35],np.r_[self.hi,.6,.6,np.array(self.length)*(.9 if self.strategy=='front_edge' else .8)]),diff_step=1e-4,max_nfev=450,gtol=1e-8,xtol=1e-9,ftol=1e-9,x_scale='jac')
+   if not self.horizontal_press:initial[self.h.action_names.index('thumb_axial')]=[-1.4,0.,1.2][trial_no//3]
+   if not self.horizontal_press:initial[self.h.action_names.index('digit_1_flex_1')]=[.05,.4,.8][trial_no//3]
+   result=least_squares(residual,np.r_[np.clip(initial[self.selected],self.lo+1e-8,self.hi-1e-8),0.,0.,np.array(self.length)*.55],bounds=(np.r_[self.lo,([-0.85,-0.85] if self.horizontal_press else [-.6,-.6]),np.array(self.length)*.35],np.r_[self.hi,([0.85,0.85] if self.horizontal_press else [.6,.6]),np.array(self.length)*(.9 if self.strategy=='front_edge' else .8)]),diff_step=1e-4,max_nfev=450,gtol=1e-8,xtol=1e-9,ftol=1e-9,x_scale='jac')
    q=self.seed.copy();q[self.selected]=result.x[:len(self.selected)];self.set_pad(result.x[len(self.selected):]);p,n=self.forward(q)
    err=float(np.max(np.linalg.norm(p-desired,axis=1)));cos=np.sum(n*-norm,axis=1);gap=float(min(self.gaps()))
    row=dict(axial_vertical_components=[float(self.d.xmat[b].reshape(3,3)[2,2]) for b in self.fb],trial_no=trial_no,angle=angle,pad_parameters=result.x[len(self.selected):].tolist(),pad_error_mm=err*1000,pad_alignment_cos=cos.tolist(),clearance_mm=gap*1000,stone_gap_mm=(self.stone_gaps()*1000).tolist(),optimizer_success=bool(result.success))
@@ -96,7 +97,7 @@ class PinchPlanner:
   _,q,patch,norm,row,self.pad,self.normal=best;self.forward(q)
   # Return contacts in stone-body coordinates for mirrored, live pose tracking.
   b=self.stone_body;r=self.d.xmat[b].reshape(3,3);pos=self.d.xpos[b]
-  return dict(strategy=self.strategy,q=q.tolist(),patch_local=((patch-pos)@r).tolist(),normal_local=(norm@r).tolist(),pad_local=self.pad.tolist(),pad_normal_local=self.normal.tolist(),pad_length_m=self.length,candidates=candidates,chosen=row,feasible=bool(row['pad_error_mm']<.8 and min(row['pad_alignment_cos'])>.95 and min(row['stone_gap_mm'])>0 and row['clearance_mm']>.2))
+  return dict(height_offset_mm=self.height_offset_mm,horizontal_press=self.horizontal_press,strategy=self.strategy,q=q.tolist(),patch_local=((patch-pos)@r).tolist(),normal_local=(norm@r).tolist(),pad_local=self.pad.tolist(),pad_normal_local=self.normal.tolist(),pad_length_m=self.length,candidates=candidates,chosen=row,feasible=bool(row['pad_error_mm']<.8 and min(row['pad_alignment_cos'])>.95 and min(row['stone_gap_mm'])>0 and row['clearance_mm']>.2))
 if __name__=='__main__':
  import argparse
  ap=argparse.ArgumentParser();ap.add_argument('--side',default='left');ap.add_argument('--strategy',choices=['front_edge','horizontal'],default='front_edge');a=ap.parse_args()

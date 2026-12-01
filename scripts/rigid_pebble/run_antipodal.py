@@ -3,16 +3,19 @@ from antipodal_plan import PinchPlanner
 from common import *
 from scipy.optimize import least_squares
 import argparse,csv,time
-ap=argparse.ArgumentParser();ap.add_argument('--side',choices=['left','right'],default='left');ap.add_argument('--lift-mm',type=float,default=10.);ap.add_argument('--lift-seconds',type=float,default=1.);ap.add_argument('--hand-friction',type=float,default=.9);ap.add_argument('--grip-target',type=float,default=.5);ap.add_argument('--run-label',default='');ap.add_argument('--post-gate-seconds',type=float,default=4.);ap.add_argument('--maintain-force',type=float,default=.25);a=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('--side',choices=['left','right'],default='left');ap.add_argument('--lift-mm',type=float,default=10.);ap.add_argument('--lift-seconds',type=float,default=1.);ap.add_argument('--hand-friction',type=float,default=.9);ap.add_argument('--grip-target',type=float,default=.5);ap.add_argument('--run-label',default='');ap.add_argument('--post-gate-seconds',type=float,default=4.);ap.add_argument('--maintain-force',type=float,default=.25);ap.add_argument('--plan-name',default='front_edge');ap.add_argument('--solver-profile',choices=['base','elliptic10'],default='base');ap.add_argument('--max-indent-mm',type=float,default=2.);a=ap.parse_args()
 gate_force=max(.35,.7*a.grip_target)
 tag=a.side+f'_antipodal_{a.lift_mm:g}mm'
 if a.hand_friction!=.9:tag+=f'_mu{a.hand_friction:g}'
 if a.grip_target!=.5:tag+=f'_grip{a.grip_target:g}'
 if a.run_label:tag+='_'+a.run_label
-plan=json.loads((ASSETS/('antipodal_front_edge_'+a.side+'.json')).read_text())
+plan=json.loads((ASSETS/('antipodal_'+a.plan_name+'_'+a.side+'.json')).read_text())
 if not plan['feasible']:raise RuntimeError('No geometrically feasible opposing-pad plan')
 h,_,xml=build(a.side);source=np.load(ASSETS/'recorded_rigid_motion.npz');q0=remap_q(h,source['initial_q'])
 mu=h.model.shape_material_mu.numpy();bodies=h.model.shape_body.numpy();mu[(bodies>=0)&(bodies<h.hand_body_count)]=a.hand_friction;h.model.shape_material_mu.assign(mu);h.rigid.notify_model_changed(newton.ModelFlags.SHAPE_PROPERTIES)
+if a.solver_profile=='elliptic10':
+ h.rigid=newton.solvers.SolverMuJoCo(h.model,use_mujoco_cpu=False,use_mujoco_contacts=True,iterations=40,nconmax=4096,njmax=8192,integrator='implicitfast',cone='elliptic',impratio=10.)
+ h.rigid.notify_model_changed(newton.ModelFlags.SHAPE_PROPERTIES)
 p=PinchPlanner(h,q0);p.pad=np.array(plan['pad_local']);p.normal=np.array(plan['pad_normal_local'])
 canonical=np.array(plan['q']);base=canonical.copy();q0[h.action_indices]=canonical*h.signs;initialize(h,q0)
 caps=h.caps.numpy()
@@ -32,7 +35,7 @@ for frame in range(max(1000,int((a.post_gate_seconds+10)*100))):
   delta=.0015*.05*np.clip((a.grip_target-filtered)/a.grip_target,-1,1)
   for k in range(2):
    if filtered[k]>filtered[1-k]+.10:delta[k]=min(delta[k],0.)
-  indent=np.clip(indent+delta,-.001,.002)
+  indent=np.clip(indent+delta,-.001,a.max_indent_mm/1000)
  if min(last)>=gate_force and min(filtered)>=gate_force:ready+=.01
  else:ready=0.
  if lift_start is None and ready>=.2:
@@ -46,6 +49,8 @@ for frame in range(max(1000,int((a.post_gate_seconds+10)*100))):
   pose=h.state.body_q.numpy()[h.item].copy() if lift_ref is None else lift_ref.copy()
   if lift_ref is not None:pose[:3]+=np.array([0,0,lift])
   r=R.from_quat(pose[3:]).as_matrix();world_patch=patch@r.T+pose[:3];world_normal=normal@r.T
+  if plan.get('horizontal_press',False):
+   world_normal[:,2]=0.;world_normal/=np.linalg.norm(world_normal,axis=1)[:,None]
   desired=world_patch-indent[:,None]*world_normal
   old=canonical.copy();lo=np.maximum(h.action_lower[p.finger],old[p.finger]-.04);hi=np.minimum(h.action_upper[p.finger],old[p.finger]+.04)
   def objective(x):
@@ -88,7 +93,7 @@ live_friction=h.rigid.mjw_data.contact.friction.numpy()
 active_mu=[]
 for j,(s0,s1) in enumerate(zip(rec['shape0'],rec['shape1'])):
  if h.item in [sb[s0],sb[s1]] and any(0<=b<h.hand_body_count for b in [sb[s0],sb[s1]]):active_mu.append(float(live_friction.reshape(-1,5)[j,0]))
-report=dict(post_gate_seconds=a.post_gate_seconds,maintain_force_N=a.maintain_force,live_hand_stone_friction=sorted(set(active_mu)),gravity_compensation=False,requested_lift_mm=a.lift_mm,lift_duration_s=a.lift_seconds,side=a.side,mode='antipodal',passed=best>=1.,stop=stop,seconds=h.time,wall_s=time.perf_counter()-wall,object_xml=str(xml.relative_to(ROOT)),mass_kg=mass,friction=.9,hand_friction=a.hand_friction,particles=h.model.particle_count,lift_gate_started_s=lift_start,max_unsupported_hold_s=best,max_lift_mm=max(r['lift_mm'] for r in rows),max_lateral_mm=max(r['lateral_mm'] for r in rows),max_thumb_N=max(r['thumb_N'] for r in rows),max_index_N=max(r['index_N'] for r in rows),max_self_contact_N=max(r['self_contact_peak_N'] for r in rows),max_target_overlap_mm=max(r['max_target_overlap_mm'] for r in rows),grip_target_each_finger_N=a.grip_target,grip_gate_each_finger_N=gate_force,grip_gate_duration_s=.2,force_limits_Nm={'thumb':.2,'index':.1},plan=plan['chosen'],contact_policy='two fixed stone-body surface patches; anatomical palmar pad region; simulator stone pose before lift, frozen lifted reference after gate')
+report=dict(max_target_indent_mm=a.max_indent_mm,plan_name=a.plan_name,solver_profile=a.solver_profile,post_gate_seconds=a.post_gate_seconds,maintain_force_N=a.maintain_force,live_hand_stone_friction=sorted(set(active_mu)),gravity_compensation=False,requested_lift_mm=a.lift_mm,lift_duration_s=a.lift_seconds,side=a.side,mode='antipodal',passed=best>=1.,stop=stop,seconds=h.time,wall_s=time.perf_counter()-wall,object_xml=str(xml.relative_to(ROOT)),mass_kg=mass,friction=.9,hand_friction=a.hand_friction,particles=h.model.particle_count,lift_gate_started_s=lift_start,max_unsupported_hold_s=best,max_lift_mm=max(r['lift_mm'] for r in rows),max_lateral_mm=max(r['lateral_mm'] for r in rows),max_thumb_N=max(r['thumb_N'] for r in rows),max_index_N=max(r['index_N'] for r in rows),max_self_contact_N=max(r['self_contact_peak_N'] for r in rows),max_target_overlap_mm=max(r['max_target_overlap_mm'] for r in rows),grip_target_each_finger_N=a.grip_target,grip_gate_each_finger_N=gate_force,grip_gate_duration_s=.2,force_limits_Nm={'thumb':.2,'index':.1},plan=plan['chosen'],contact_policy='two fixed stone-body surface patches; anatomical palmar pad region; simulator stone pose before lift, frozen lifted reference after gate')
 np.savez_compressed(OUT/(tag+'.npz'),time=[r['time_s'] for r in rows],body_q=bframes,joint_q=qframes,target=targets,body_names=h.model.body_label,phase=[r['phase'] for r in rows])
 with (OUT/(tag+'.csv')).open('w') as file:w=csv.DictWriter(file,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
 (OUT/(tag+'_contacts.json')).write_text(json.dumps(contacts));(OUT/(tag+'_result.json')).write_text(json.dumps(report,indent=2));print('RESULT',json.dumps(report),flush=True)

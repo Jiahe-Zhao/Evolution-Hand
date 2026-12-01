@@ -215,3 +215,33 @@ python scripts/rigid_pebble/render_antipodal.py --grip-target .75 --run-label sl
 - https://mujoco.readthedocs.io/en/3.7.0/overview.html （soft-constraint slip）
 
 复现：python scripts/rigid_pebble/audit_slip_solver.py --side left --profile base（或 elliptic、elliptic10）。依赖上一轮 slow_hold NPZ；先按上一节生成。原始记录为 docs/evidence/rigid_pebble/solver_audit_left_*.json/csv。
+
+
+### 抓点下移 2 mm、水平压紧后抬升（2026-12-01）
+
+本轮实际重跑左右手。保持手型、50 g 石子、mu=0.9、力矩上限和自碰撞。抓点位于石子包围盒中心高度下方 2 mm 的两侧表面；规划压紧方向为相反水平向量，控制过程中重新投影到世界水平面。使用独立冻结计划 antipodal_lower2_left/right.json，不覆盖 front_edge 计划或基准手。几何预抓误差左/右 0.599/0.306 mm，最小掌侧方向对齐余弦 0.953/0.960，关键碰撞间隙 0.404/0.334 mm；这些是初始几何指标，不等于运行中实际接触始终位于该点。
+
+采用 elliptic 摩擦锥、impratio=10 的诊断候选设置，每指目标 0.75 N，实际和滤波力达到 0.525 N 连续 0.2 s 才抬手；请求 10 mm/3 s，滤波力低于 0.525 N 暂停抬升。右手原 2 mm 目标压入行程不足以夹稳，因此本轮两手将控制目标的允许闭合行程设为 4 mm。**这是虚拟位置目标行程，不是允许碰撞穿透 4 mm；真实接触穿透停止值仍为 0.8 mm**，自碰撞力停止值仍为 1 N。
+
+| 指标 | 左手 | 右手 |
+|---|---:|---:|
+| 夹稳后启动抬升 | 3.91 s | 4.47 s |
+| 运行终止时间 | 6.11 s | 8.65 s |
+| 石子最大升高 | 0.161 mm | 1.371 mm |
+| 最大横移 | 0.886 mm | 2.861 mm |
+| 外部支撑法向力最低值 | 0.364 N | 0.0225 N |
+| 合格无支撑持握 | 0 s | 0 s |
+| 最大目标接触重叠 | 0.8048 mm | 0.8005 mm |
+| 停止原因 | contact_limit | contact_limit |
+
+两手均未提前抬手，10 ms 采样最大自碰撞力为零；第一次采样发现穿透超过 0.8 mm 即停止。预定夹稳后 8 s 观察被此条件提前截断，不能报告为完成 8 s 持握。右手接近卸掉托盘载荷，但最低支撑仍高于 0.02 N 且最大升高不到 2 mm；左手后段又出现向下压。**本轮未通过，保留原穿透门槛，不将近乎离地报成成功。** 同时改了接触点和候选求解方式，本轮不是两因素的独立消融。
+
+复现最终运行：
+```bash
+python scripts/rigid_pebble/run_antipodal.py --side left --plan-name lower2 --solver-profile elliptic10 --grip-target .75 --lift-seconds 3 --post-gate-seconds 8 --maintain-force .525 --max-indent-mm 4 --run-label lower2_press
+python scripts/rigid_pebble/run_antipodal.py --side right --plan-name lower2 --solver-profile elliptic10 --grip-target .75 --lift-seconds 3 --post-gate-seconds 8 --maintain-force .525 --max-indent-mm 4 --run-label lower2_press
+python scripts/rigid_pebble/summarize_slow_hold.py --run-label lower2_press
+python scripts/rigid_pebble/render_antipodal.py --grip-target .75 --run-label lower2_press
+```
+
+plan_lower_contacts.py 是再规划入口；实际运行优先用已提交的冻结 JSON，优化器参数版本变化不保证再次搜索得到完全同一姿态。各计划包含生成时的位置权重和掌侧角度搜索界限。证据为 lower2_press_summary.json 及对应 CSV/result.json。视频是本轮真实刚体记录，含整手/局部同步、实际接触点/接触力，2 倍慢放，保留停止前全部过程。

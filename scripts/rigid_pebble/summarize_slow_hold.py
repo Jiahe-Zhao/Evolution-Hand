@@ -1,10 +1,11 @@
 """Summarize measured unsupported intervals without substituting commanded lift."""
 from common import ROOT,OUT
-import json,csv,shutil
+import json,csv,shutil,argparse
+ap=argparse.ArgumentParser();ap.add_argument("--run-label",default="slow_hold");args=ap.parse_args()
 summary={}
 ev=ROOT/'docs/evidence/rigid_pebble'
 for side in ['left','right']:
- tag=f'{side}_antipodal_10mm_grip0.75_slow_hold'
+ tag=f'{side}_antipodal_10mm_grip0.75_{args.run_label}'
  r=json.loads((OUT/(tag+'_result.json')).read_text());rows=list(csv.DictReader((OUT/(tag+'.csv')).open()))
  best=current=0.
  for row in rows:
@@ -18,4 +19,4 @@ for side in ['left','right']:
  summary[side]=r
  for suffix in ['.csv','_result.json']:shutil.copy2(OUT/(tag+suffix),ev/(tag+suffix))
  print(side,json.dumps({k:v for k,v in r.items() if k!='plan'}))
-(ev/'slow_hold_summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+(ev/(args.run_label+'_summary.json')).write_text(json.dumps(summary,indent=2)+'\n')
