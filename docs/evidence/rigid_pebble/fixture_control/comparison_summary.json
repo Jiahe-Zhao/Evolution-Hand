@@ -1,0 +1,323 @@
+{
+  "base": {
+    "preload": [
+      {
+        "indent_mm": 0.09,
+        "normal_N": 0.9111602008342743
+      },
+      {
+        "indent_mm": 0.07408137442591964,
+        "normal_N": 0.7475946545600891
+      }
+    ],
+    "calibrated_each_jaw_N": 0.7475946545600891,
+    "indent_mm": 0.07408137442591964,
+    "runs": {
+      "guided": {
+        "mode": "guided",
+        "profile": "base",
+        "indent_mm": 0.07408137442591964,
+        "dt": 0.00025,
+        "iterations": 40,
+        "mu": 0.9,
+        "live_contact_mu": [
+          0.8999999761581421
+        ],
+        "mass_kg": 0.05000000074505806,
+        "stone_ke": 2500.0,
+        "stone_kd": 100.0,
+        "cone": 0,
+        "impratio": 1.0,
+        "stop": "slid_20mm",
+        "seconds": 6.459999999999907,
+        "final_drop_mm": 20.026500701904297,
+        "max_drop_mm": 20.026500701904297,
+        "max_rotation_deg": 0.0,
+        "max_overlap_mm": 0.07408019155263901,
+        "tail_left_N": 0.7475965142250061,
+        "tail_right_N": 0.7475943326950073,
+        "tail_up_N": 0.4904999226331711,
+        "final": {
+          "time_s": 6.459999999999907,
+          "left_N": 0.7475961446762085,
+          "right_N": 0.7475953102111816,
+          "up_N": 0.49049997329711914,
+          "drop_mm": 20.026500701904297,
+          "rotation_deg": 0.0,
+          "overlap_mm": 0.07408019155263901,
+          "finite": true
+        },
+        "jaw_inner_x_m": [
+          -0.008495425744600096,
+          0.00849120261603165
+        ]
+      },
+      "free": {
+        "mode": "free",
+        "profile": "base",
+        "indent_mm": 0.07408137442591964,
+        "dt": 0.00025,
+        "iterations": 40,
+        "mu": 0.9,
+        "live_contact_mu": [
+          0.8999999761581421
+        ],
+        "mass_kg": 0.05000000074505806,
+        "stone_ke": 2500.0,
+        "stone_kd": 100.0,
+        "cone": 0,
+        "impratio": 1.0,
+        "stop": "slid_20mm",
+        "seconds": 0.08,
+        "final_drop_mm": 22.521554946899414,
+        "max_drop_mm": 22.521554946899414,
+        "max_rotation_deg": 10.154110006170738,
+        "max_overlap_mm": 0.041418712586164474,
+        "tail_left_N": 0.0808611623942852,
+        "tail_right_N": 0.08094381541013718,
+        "tail_up_N": 0.07716905139386654,
+        "final": {
+          "time_s": 0.08,
+          "left_N": 0.0,
+          "right_N": 0.0,
+          "up_N": 0.0,
+          "drop_mm": 22.521554946899414,
+          "rotation_deg": 10.154110006170738,
+          "overlap_mm": 0.0,
+          "finite": true
+        },
+        "jaw_inner_x_m": [
+          -0.008495425744600096,
+          0.00849120261603165
+        ]
+      }
+    }
+  },
+  "elliptic10": {
+    "preload": [
+      {
+        "indent_mm": 0.09,
+        "normal_N": 0.6679259538650513
+      },
+      {
+        "indent_mm": 0.10105910634165566,
+        "normal_N": 0.7519573867321014
+      }
+    ],
+    "calibrated_each_jaw_N": 0.7519573867321014,
+    "indent_mm": 0.10105910634165566,
+    "runs": {
+      "guided": {
+        "mode": "guided",
+        "profile": "elliptic10",
+        "indent_mm": 0.10105910634165566,
+        "dt": 0.00025,
+        "iterations": 40,
+        "mu": 0.9,
+        "live_contact_mu": [
+          0.8999999761581421
+        ],
+        "mass_kg": 0.05000000074505806,
+        "stone_ke": 2500.0,
+        "stone_kd": 100.0,
+        "cone": 1,
+        "impratio": 10.0,
+        "stop": "duration",
+        "seconds": 9.999999999999831,
+        "final_drop_mm": 1.704011082649231,
+        "max_drop_mm": 1.704011082649231,
+        "max_rotation_deg": 0.0,
+        "max_overlap_mm": 0.10105874389410019,
+        "tail_left_N": 0.7519538938999176,
+        "tail_right_N": 0.7519610047340393,
+        "tail_up_N": 0.4904998928308487,
+        "final": {
+          "time_s": 9.999999999999831,
+          "left_N": 0.7519539594650269,
+          "right_N": 0.7519609332084656,
+          "up_N": 0.4904998540878296,
+          "drop_mm": 1.704011082649231,
+          "rotation_deg": 0.0,
+          "overlap_mm": 0.10105874389410019,
+          "finite": true
+        },
+        "jaw_inner_x_m": [
+          -0.00846844801268436,
+          0.008464224884115915
+        ]
+      },
+      "free": {
+        "mode": "free",
+        "profile": "elliptic10",
+        "indent_mm": 0.10105910634165566,
+        "dt": 0.00025,
+        "iterations": 40,
+        "mu": 0.9,
+        "live_contact_mu": [
+          0.8999999761581421
+        ],
+        "mass_kg": 0.05000000074505806,
+        "stone_ke": 2500.0,
+        "stone_kd": 100.0,
+        "cone": 1,
+        "impratio": 10.0,
+        "stop": "slid_20mm",
+        "seconds": 0.15,
+        "final_drop_mm": 24.972702026367188,
+        "max_drop_mm": 24.972702026367188,
+        "max_rotation_deg": 8.06176502113379,
+        "max_overlap_mm": 0.09970087558031082,
+        "tail_left_N": 0.09536230452358722,
+        "tail_right_N": 0.09525634665042162,
+        "tail_up_N": 0.1463429845869541,
+        "final": {
+          "time_s": 0.15,
+          "left_N": 0.0,
+          "right_N": 0.0,
+          "up_N": 0.0,
+          "drop_mm": 24.972702026367188,
+          "rotation_deg": 8.06176502113379,
+          "overlap_mm": 0.0,
+          "finite": true
+        },
+        "jaw_inner_x_m": [
+          -0.00846844801268436,
+          0.008464224884115915
+        ]
+      }
+    },
+    "refined": {
+      "mode": "guided",
+      "profile": "elliptic10",
+      "indent_mm": 0.10105910634165566,
+      "dt": 0.000125,
+      "iterations": 160,
+      "mu": 0.9,
+      "live_contact_mu": [
+        0.8999999761581421
+      ],
+      "mass_kg": 0.05000000074505806,
+      "stone_ke": 2500.0,
+      "stone_kd": 100.0,
+      "cone": 1,
+      "impratio": 10.0,
+      "stop": "duration",
+      "seconds": 9.999999999999831,
+      "final_drop_mm": 1.7033517360687256,
+      "max_drop_mm": 1.7033517360687256,
+      "max_rotation_deg": 0.0,
+      "max_overlap_mm": 0.10105874389410019,
+      "tail_left_N": 0.751953786611557,
+      "tail_right_N": 0.7519610524177551,
+      "tail_up_N": 0.49050006866455076,
+      "final": {
+        "time_s": 9.999999999999831,
+        "left_N": 0.7519538402557373,
+        "right_N": 0.7519610524177551,
+        "up_N": 0.4905000925064087,
+        "drop_mm": 1.7033517360687256,
+        "rotation_deg": 0.0,
+        "overlap_mm": 0.10105874389410019,
+        "finite": true
+      },
+      "jaw_inner_x_m": [
+        -0.00846844801268436,
+        0.008464224884115915
+      ]
+    }
+  },
+  "elliptic100": {
+    "preload": [
+      {
+        "indent_mm": 0.09,
+        "normal_N": 0.6679259538650513
+      },
+      {
+        "indent_mm": 0.10105910634165566,
+        "normal_N": 0.7519573867321014
+      }
+    ],
+    "calibrated_each_jaw_N": 0.7519573867321014,
+    "indent_mm": 0.10105910634165566,
+    "runs": {
+      "guided": {
+        "mode": "guided",
+        "profile": "elliptic100",
+        "indent_mm": 0.10105910634165566,
+        "dt": 0.00025,
+        "iterations": 40,
+        "mu": 0.9,
+        "live_contact_mu": [
+          0.8999999761581421
+        ],
+        "mass_kg": 0.05000000074505806,
+        "stone_ke": 2500.0,
+        "stone_kd": 100.0,
+        "cone": 1,
+        "impratio": 100.0,
+        "stop": "duration",
+        "seconds": 9.999999999999831,
+        "final_drop_mm": 0.1704283058643341,
+        "max_drop_mm": 0.1704283058643341,
+        "max_rotation_deg": 0.0,
+        "max_overlap_mm": 0.10105874389410019,
+        "tail_left_N": 0.7519537568092346,
+        "tail_right_N": 0.7519610524177551,
+        "tail_up_N": 0.49049992561340333,
+        "final": {
+          "time_s": 9.999999999999831,
+          "left_N": 0.7519537806510925,
+          "right_N": 0.7519610524177551,
+          "up_N": 0.49049991369247437,
+          "drop_mm": 0.1704283058643341,
+          "rotation_deg": 0.0,
+          "overlap_mm": 0.10105874389410019,
+          "finite": true
+        },
+        "jaw_inner_x_m": [
+          -0.00846844801268436,
+          0.008464224884115915
+        ]
+      },
+      "free": {
+        "mode": "free",
+        "profile": "elliptic100",
+        "indent_mm": 0.10105910634165566,
+        "dt": 0.00025,
+        "iterations": 40,
+        "mu": 0.9,
+        "live_contact_mu": [
+          0.8999999761581421
+        ],
+        "mass_kg": 0.05000000074505806,
+        "stone_ke": 2500.0,
+        "stone_kd": 100.0,
+        "cone": 1,
+        "impratio": 100.0,
+        "stop": "slid_20mm",
+        "seconds": 0.16,
+        "final_drop_mm": 24.819067001342773,
+        "max_drop_mm": 24.819067001342773,
+        "max_rotation_deg": 8.862260287111974,
+        "max_overlap_mm": 0.10028667002916336,
+        "tail_left_N": 0.0962409533560276,
+        "tail_right_N": 0.09602041393518448,
+        "tail_up_N": 0.14751830324530602,
+        "final": {
+          "time_s": 0.16,
+          "left_N": 0.0,
+          "right_N": 0.0,
+          "up_N": 0.0,
+          "drop_mm": 24.819067001342773,
+          "rotation_deg": 8.862260287111974,
+          "overlap_mm": 0.0,
+          "finite": true
+        },
+        "jaw_inner_x_m": [
+          -0.00846844801268436,
+          0.008464224884115915
+        ]
+      }
+    }
+  }
+}

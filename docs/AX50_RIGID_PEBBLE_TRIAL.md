@@ -311,3 +311,19 @@ python scripts/rigid_pebble/render_antipodal.py --grip-target .75 --run-label co
 证据：com_hold10_v2_summary.json、com_hold10_v2_wrist_audit.json、左右手 CSV/result.json。视频计时为停腕后的连续持握，曲线新增连续持握时长，虚线标停腕时刻，点线标夹稳启动时刻，2 倍慢放。没有承诺连续 10 秒成功，每组一次复测。
 
 补充计时：若去掉升高至少 2 mm 的高度条件，仅要求停腕后双指接触且外部支撑低于 0.02 N，左右手最长分别为 1.28 / 0.1 s，仍均未达到 10 s。正式合格持握表沿用原 2 mm 高度判据。
+
+### 固定夹爪接触求解对照（2026-12-01）
+
+未改手型、控制器或默认求解参数。使用原场景实际 50 g 石子网格与惯量（冻结于 assets/rigid_pebble_1130/fixture_stone.npz），mu=0.9；静态平夹爪，无地面或托盘。先在无重力、禁止旋转条件下将每侧法向预载校准到约 0.75 N，再固定夹缝释放。base 与 elliptic 采用匹配预载，夹缝不同；elliptic10/100 的夹缝和预载完全相同。自由石子释放后不保证维持预载。
+
+| 接触设置 | 限制转动、仅竖向自由滑动 | 完全自由石子 |
+|---|---|---|
+| pyramidal / impratio1 | 6.46 s 下滑 20.03 mm，触发停止 | 0.08 s 下滑超过 20 mm |
+| elliptic / impratio10（当前手设置） | 10 s 下滑 1.7040 mm | 0.15 s 下滑超过 20 mm |
+| elliptic / impratio100（候选） | 10 s 下滑 0.17043 mm | 0.16 s 下滑超过 20 mm |
+
+引导条件不提供竖向驱动、摩擦或支撑：撤掉夹爪后 0.1 s 下落 49.17258 mm，与离散重力积分预期 49.172625 mm 一致。它限制转动，因此不能当作自由抓持成功。引导测试末段夹力约 0.752 N/侧，向上力约 0.4905 N，但仍有近匀速滑移。相同夹缝下提高 impratio 将滑移减到约十分之一，说明接触软约束的数值滑移是重要因素。将 elliptic10 时间步从 0.25 ms 减半、迭代从 40 提到 160 后，下滑仍为 1.70335 mm，与原值仅差 0.00066 mm；这组联合加精度没有明显改善。
+
+完全自由石子会旋转约 8–10 度，夹力衰减至失去接触，三组均失败。不能据引导测试宣称整手已能稳定持握，也不能单纯归因于石子摩擦系数太小。所有对照最大接触穿透低于 0.102 mm，保留 0.8 mm 门槛。每组一次诊断试验；尚未把候选参数用于左右整手验证。
+
+复现：`python scripts/rigid_pebble/run_fixture_comparison.py`，整理：`python scripts/rigid_pebble/summarize_fixture_control.py`。原始 CSV、JSON 和曲线位于 [fixture_control](evidence/rigid_pebble/fixture_control/)。下一步应以相同整手轨迹对比 elliptic10/100，同时记录旋转、法向力衰减和实际穿透，不先改变手型或提高夹紧上限。

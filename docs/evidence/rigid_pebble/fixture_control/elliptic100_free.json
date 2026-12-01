@@ -1,0 +1,39 @@
+{
+  "mode": "free",
+  "profile": "elliptic100",
+  "indent_mm": 0.10105910634165566,
+  "dt": 0.00025,
+  "iterations": 40,
+  "mu": 0.9,
+  "live_contact_mu": [
+    0.8999999761581421
+  ],
+  "mass_kg": 0.05000000074505806,
+  "stone_ke": 2500.0,
+  "stone_kd": 100.0,
+  "cone": 1,
+  "impratio": 100.0,
+  "stop": "slid_20mm",
+  "seconds": 0.16,
+  "final_drop_mm": 24.819067001342773,
+  "max_drop_mm": 24.819067001342773,
+  "max_rotation_deg": 8.862260287111974,
+  "max_overlap_mm": 0.10028667002916336,
+  "tail_left_N": 0.0962409533560276,
+  "tail_right_N": 0.09602041393518448,
+  "tail_up_N": 0.14751830324530602,
+  "final": {
+    "time_s": 0.16,
+    "left_N": 0.0,
+    "right_N": 0.0,
+    "up_N": 0.0,
+    "drop_mm": 24.819067001342773,
+    "rotation_deg": 8.862260287111974,
+    "overlap_mm": 0.0,
+    "finite": true
+  },
+  "jaw_inner_x_m": [
+    -0.00846844801268436,
+    0.008464224884115915
+  ]
+}
