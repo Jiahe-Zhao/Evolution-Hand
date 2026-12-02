@@ -1,0 +1,30 @@
+{
+  "tag": "right_transfer_v3",
+  "passed": true,
+  "checks": {
+    "finite_states": true,
+    "all_stages": true,
+    "carry_off_table": true,
+    "carry_two_fingers": true,
+    "penetration_gate": true,
+    "self_collision_gate": true,
+    "hand_environment_gate": true,
+    "goal_center": true,
+    "full_footprint_inside": true,
+    "released_last_second": true,
+    "supported_last_second": true,
+    "withdrawn_last_second": true,
+    "settled_last_second": true,
+    "completed": true
+  },
+  "measured_dx_mm": 49.41157913208008,
+  "goal_error_mm": 1.0795071947789538,
+  "max_penetration_mm": 0.7265388267114758,
+  "max_self_force_N": 0.0,
+  "max_environment_force_N": 0.43355610966682434,
+  "carry_duration_s": 4.12,
+  "min_carry_bottom_gap_mm": 2.1074479922131193,
+  "withdrawal_mm": 25.001048182484123,
+  "sampling_hz": 100,
+  "scope": "one fixed-case physical run per hand; sampled contacts, not a statistical robustness claim"
+}

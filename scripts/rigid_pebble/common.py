@@ -6,10 +6,11 @@ import numpy as np,warp as wp,newton,mujoco
 from scipy.spatial.transform import Rotation as R
 ASSETS=ROOT/'assets/rigid_pebble_1130';OUT=ROOT/'outputs/rigid_pebble_1130';OUT.mkdir(parents=True,exist_ok=True)
 S=np.diag([1.,-1.,1.]);A=np.diag([1.,1.,-1.]);SHIFT=np.array([0.,.006,0.])
-def mirror_xml():
+def mirror_xml(source=None):
  import xml.etree.ElementTree as E
- path=ASSETS/'object_50g_right.xml'
- tree=E.parse(ASSETS/'object_50g.xml');root=tree.getroot()
+ source=Path(source) if source is not None else ASSETS/'object_50g.xml'
+ path=source.with_name(source.stem+'_right.xml')
+ tree=E.parse(source);root=tree.getroot()
  for mesh in root.findall('.//mesh'):
   if mesh.get('vertex'):
    v=np.fromstring(mesh.get('vertex'),sep=' ').reshape(-1,3)@S
@@ -33,10 +34,10 @@ def mirror_xml():
  walk(world,True);tree.write(path,encoding='utf-8',xml_declaration=True)
  return path
 
-def build(side):
+def build(side,object_xml=None):
  c=json.loads((ASSETS/'candidate.json').read_text());position=np.array(c['position'])+[0,0,.05];rotation=R.from_quat(c['orientation']).as_matrix()
- xml=ASSETS/'object_50g.xml'
- if side=='right':position=S@position+SHIFT;rotation=S@rotation@A;xml=mirror_xml()
+ xml=Path(object_xml) if object_xml is not None else ASSETS/'object_50g.xml'
+ if side=='right':position=S@position+SHIFT;rotation=S@rotation@A;xml=mirror_xml(xml)
  h=create('ax50-07',side=side,wrist='six_axis',position=position,orientation=R.from_matrix(rotation).as_quat(),gravity=(0,0,-9.81),object_xml=xml)
  # Same contact friction used in the preceding 50 g trial, for both participants.
  h.model.shape_material_mu.assign(np.full(h.model.shape_count,.9,np.float32))
