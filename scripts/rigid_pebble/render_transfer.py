@@ -6,7 +6,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import argparse
-p=argparse.ArgumentParser();p.add_argument('--lift-mm',type=float,default=10.);p.add_argument('--grip-target',type=float,default=.5);p.add_argument('--run-label',default='');p.add_argument('--side',choices=['left','right','both'],default='both');args=p.parse_args();args.mode='transfer'
+p=argparse.ArgumentParser();p.add_argument('--lift-mm',type=float,default=10.);p.add_argument('--grip-target',type=float,default=.5);p.add_argument('--run-label',default='');p.add_argument('--side',choices=['left','right','both'],default='both');p.add_argument('--curves-only',action='store_true');args=p.parse_args();args.mode='transfer'
 setup_font()
 fig,axes=plt.subplots(5,1,figsize=(10,13),sharex=True)
 for side in (['left','right'] if args.side=='both' else [args.side]):
@@ -19,14 +19,14 @@ for side in (['left','right'] if args.side=='both' else [args.side]):
  skin=VisualSkin(side,names,device='cpu');geoms,fixed=load_object(ROOT/meta['object_xml'])
  points=[]
  for i in np.linspace(0,len(t)-1,12,dtype=int):
-  v,f=skin.update(bq[i]);points.extend(v[::80])
+  v,f=skin.update(bq[i]);points.extend(v)
  center=bq[0,idx['item'],:3];near=np.array([center+np.array([x,y,z]) for x in [-.025,.075] for y in [-.025,.025] for z in [-.015,.045]])
  dirs=[[-.65,-1,.48],[-.65,-1,.48] if args.run_label.startswith(('lower2','com','gentle')) else [1,.08,.16]]
  if side=='right':dirs=[np.array(d)*[1,-1,1] for d in dirs]
- cams=[camera(points,dirs[0]),camera(near,dirs[1])]
+ cams=[camera(points,dirs[0],.75),camera(near,dirs[1])]
  contacts=json.loads((OUT/(tag+'_contacts.json')).read_text())
  frames=[]
- for i in np.unique(np.searchsorted(t,np.r_[np.arange(t[0],t[-1],1/30),t[-1]]).clip(0,len(t)-1)):
+ for i in ([] if args.curves_only else np.unique(np.searchsorted(t,np.r_[np.arange(t[0],t[-1],1/30),t[-1]]).clip(0,len(t)-1))):
   r=rot(bq[i,:,3:]);p=bq[i,:,:3];meshes=list(fixed)
   for g in geoms:
    j=idx[g['body']];meshes.append((g['v']@(r[j]@g['R']).T+p[j]+r[j]@g['p'],g['geom'][1],g['geom'][2],g['geom'][3]))
@@ -49,8 +49,9 @@ for side in (['left','right'] if args.side=='both' else [args.side]):
    ims.append(im)
   foot=[f't={t[i]:.2f}s | {rows[i]["phase"]} | gap {float(rows[i]["bottom_clearance_mm"]):.2f}mm',f'Thumb {vals("thumb_N")[i]:.3f} N | Index {vals("index_N")[i]:.3f} N',f'Goal error {vals("goal_error_mm")[i]:.2f}mm | retract {vals("withdrawal_mm")[i]:.1f}mm']
   frames.append(strip(ims,[side+' whole hand',side+' side / actual contact forces'],[foot,foot],f'AX50 | {side} | pick - carry 50mm - place - release | Normal speed 1x | '+('PASS' if meta['passed'] else 'NOT PASSED')))
- for label,at in [('preview',len(frames)//2),('final',len(frames)-1)]:frames[at].save(OUT/(tag+'_'+label+'.png'))
- encode(OUT/(tag+'.mp4'),30,frames)
+ if frames:
+  for label,at in [('preview',len(frames)//2),('final',len(frames)-1)]:frames[at].save(OUT/(tag+'_'+label+'.png'))
+  encode(OUT/(tag+'.mp4'),30,frames)
  axes[0].plot(t,vals('thumb_N'),label=side+' thumb');axes[0].plot(t,vals('index_N'),'--',label=side+' index')
  axes[1].plot(t,vals('hand_up_N'),label=side+' hand');axes[1].plot(t,vals('support_up_N'),'--',label=side+' support')
  axes[2].plot(t,vals('max_target_overlap_mm'),label=side+' penetration')
@@ -66,7 +67,7 @@ for side in (['left','right'] if args.side=='both' else [args.side]):
  if meta['lift_gate_started_s'] is not None:
   for ax in axes:ax.axvline(meta['lift_gate_started_s'],ls=':',color='tab:blue' if side=='left' else 'tab:orange',alpha=.65)
 for ax in axes:ax.legend();ax.grid(alpha=.25)
-axes[0].set_ylabel('Finger normal force (N)');axes[1].set_ylabel('Vertical force (N)');axes[1].axhline(.4905,color='black',ls=':',label='weight');axes[2].set_ylabel('Penetration (mm)');axes[3].set_ylabel('Lateral displacement (mm)');axes[4].set_xlabel('Physics time (s)');axes[4].set_ylabel('Withdrawal (mm)');axes[0].axhline(max(.35,.7*args.grip_target),color='black',ls=':',label='grip gate')
+axes[0].set_ylabel('Finger normal force (N)');axes[1].set_ylabel('Vertical force (N)');axes[1].axhline(.4905,color='black',ls=':',label='weight');axes[2].set_ylabel('Penetration (mm)');axes[3].set_ylabel('Lateral displacement (mm)');axes[4].set_xlabel('Physics time (s)');axes[4].set_ylabel('Withdrawal (mm)');axes[0].axhline(meta['grip_gate_each_finger_N'],color='black',ls=':',label='grip gate')
 fig.suptitle('Rigid hand pebble trial: '+args.mode)
 for ax in axes:ax.legend()
 fig.tight_layout();fig.savefig(OUT/('force_curves.png' if args.mode=='retarget' else args.mode+'_'+args.side+'_'+args.run_label+'_force_curves.png'),dpi=160)
