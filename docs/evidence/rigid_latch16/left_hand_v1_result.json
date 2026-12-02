@@ -1,0 +1,61 @@
+{
+  "side": "left",
+  "mode": "hand",
+  "passed": false,
+  "stop": "self_contact_limit",
+  "seconds": 7.739999999999879,
+  "max_bolt_mm": 16.839630126953125,
+  "max_lid_deg": 100.59868621826172,
+  "end_lid_deg": 100.59868621826172,
+  "max_depth_mm": 0.6994542200118303,
+  "max_self_N": 1.0738391876220703,
+  "source": "AX50 rigid tactile; object joints passive",
+  "object_xml": "outputs/nov20/ax50_latch16/latch_clean.xml",
+  "wrist_world_jacobian": [
+    [
+      -1.0000169277191162,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0000020265579224
+    ],
+    [
+      0.0,
+      1.0000020265579224,
+      0.0
+    ]
+  ],
+  "slow": 2.0,
+  "action_names": [
+    "diagnostic_wrist_x",
+    "diagnostic_wrist_y",
+    "diagnostic_wrist_z",
+    "wrist_roll",
+    "wrist_pitch",
+    "wrist_yaw",
+    "arch_2",
+    "digit_2_flex_1",
+    "digit_2_flex_2",
+    "digit_2_flex_3",
+    "arch_3",
+    "digit_3_flex_1",
+    "digit_3_flex_2",
+    "digit_3_flex_3",
+    "arch_4",
+    "digit_4_flex_1",
+    "digit_4_flex_2",
+    "digit_4_flex_3",
+    "arch_5",
+    "digit_5_flex_1",
+    "digit_5_flex_2",
+    "digit_5_flex_3",
+    "thumb_sweep",
+    "arch_1",
+    "thumb_axial",
+    "digit_1_flex_1",
+    "digit_1_flex_2"
+  ]
+}

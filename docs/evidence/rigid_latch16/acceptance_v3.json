@@ -1,0 +1,139 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "tag": "left_hand_v3",
+      "passed": true,
+      "checks": {
+        "finite": true,
+        "completed": true,
+        "penetration": true,
+        "self_contact": true,
+        "hold_duration": true,
+        "tactile_response": true,
+        "unlocked": true,
+        "locked_before_unlock": true,
+        "held_open": true,
+        "actual_index_push": true,
+        "actual_index_pull": true,
+        "bolt_within_travel": true
+      },
+      "seconds": 7.349999999999888,
+      "bolt_max_mm": 14.839698791503906,
+      "lid_max_deg": 73.1396255493164,
+      "lid_final_deg": 73.1396255493164,
+      "hold_min_lid_deg": 70.49751281738281,
+      "hold_duration_s": 0.609999999999987,
+      "max_depth_mm": 0.46052501420490444,
+      "self_peak_N": 0.0,
+      "index_bolt_peak_N": 0.036555029451847076,
+      "index_lid_peak_N": 1.2789083123207092,
+      "lock_peak_N": 0.0,
+      "contact_body_peak_N": {
+        "link_2_3|pullbar": 0.5286799073219299,
+        "link_2_2|tab": 0.036555029451847076,
+        "link_2_3|lip": 0.7574107050895691,
+        "link_2_2|lip": 0.1998244822025299
+      }
+    },
+    {
+      "tag": "left_direct_v3",
+      "passed": true,
+      "checks": {
+        "finite": true,
+        "completed": true,
+        "penetration": true,
+        "self_contact": true,
+        "hold_duration": true,
+        "tactile_response": true,
+        "bolt_unchanged": true,
+        "lid_stays_locked": true,
+        "actual_pull": true,
+        "lock_resisted": true
+      },
+      "seconds": 3.3599999999999723,
+      "bolt_max_mm": 0.0,
+      "lid_max_deg": 1.3061472177505493,
+      "lid_final_deg": 1.1741753816604614,
+      "hold_min_lid_deg": 1.1741249561309814,
+      "hold_duration_s": 0.609999999999987,
+      "max_depth_mm": 0.2668595698196441,
+      "self_peak_N": 0.0,
+      "index_bolt_peak_N": 0.0,
+      "index_lid_peak_N": 0.705609917640686,
+      "lock_peak_N": 0.8567637205123901,
+      "contact_body_peak_N": {
+        "link_2_3|pullbar": 0.705609917640686
+      }
+    },
+    {
+      "tag": "right_hand_v3",
+      "passed": true,
+      "checks": {
+        "finite": true,
+        "completed": true,
+        "penetration": true,
+        "self_contact": true,
+        "hold_duration": true,
+        "tactile_response": true,
+        "unlocked": true,
+        "locked_before_unlock": true,
+        "held_open": true,
+        "actual_index_push": true,
+        "actual_index_pull": true,
+        "bolt_within_travel": true
+      },
+      "seconds": 7.349999999999888,
+      "bolt_max_mm": 16.82646369934082,
+      "lid_max_deg": 73.21095275878906,
+      "lid_final_deg": 73.21095275878906,
+      "hold_min_lid_deg": 70.5023422241211,
+      "hold_duration_s": 0.609999999999987,
+      "max_depth_mm": 0.46247232239693403,
+      "self_peak_N": 0.0,
+      "index_bolt_peak_N": 0.06764896959066391,
+      "index_lid_peak_N": 1.2811142206192017,
+      "lock_peak_N": 0.0,
+      "contact_body_peak_N": {
+        "link_2_2|pullbar": 0.4240545928478241,
+        "link_2_2|pullpost1": 0.030883902683854103,
+        "link_2_3|tab": 0.06764896959066391,
+        "link_2_3|pullbar": 0.5224339365959167,
+        "link_2_3|lip": 0.7646389007568359,
+        "link_2_2|lip": 0.19878467917442322
+      }
+    },
+    {
+      "tag": "right_direct_v3",
+      "passed": true,
+      "checks": {
+        "finite": true,
+        "completed": true,
+        "penetration": true,
+        "self_contact": true,
+        "hold_duration": true,
+        "tactile_response": true,
+        "bolt_unchanged": true,
+        "lid_stays_locked": true,
+        "actual_pull": true,
+        "lock_resisted": true
+      },
+      "seconds": 3.3599999999999723,
+      "bolt_max_mm": 0.0,
+      "lid_max_deg": 1.301708459854126,
+      "lid_final_deg": 1.1735730171203613,
+      "hold_min_lid_deg": 1.173514723777771,
+      "hold_duration_s": 0.609999999999987,
+      "max_depth_mm": 0.266485963948071,
+      "self_peak_N": 0.0,
+      "index_bolt_peak_N": 0.0,
+      "index_lid_peak_N": 0.7019188404083252,
+      "lock_peak_N": 0.8574221134185791,
+      "contact_body_peak_N": {
+        "link_2_3|pullbar": 0.7019188404083252
+      }
+    }
+  ],
+  "sampling_hz": 100,
+  "scope": "two fixed initial states, one positive and negative per hand; no randomization or training"
+}
