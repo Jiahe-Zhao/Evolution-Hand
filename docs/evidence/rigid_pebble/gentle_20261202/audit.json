@@ -1,0 +1,42 @@
+{
+  "left": {
+    "passed": true,
+    "hold_s": 10.009999999999831,
+    "max_penetration_mm": 0.7389796664938331,
+    "max_self_contact_N": 0.0,
+    "min_hold_clearance_mm": 1.8154609984009986,
+    "max_hold_support_N": 0.0,
+    "min_thumb_N": 0.6542682647705078,
+    "min_index_N": 0.6450130939483643,
+    "wrist_target_peak_to_peak": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "finite": true,
+    "final_upward_force_N": 0.4904955327510834
+  },
+  "right": {
+    "passed": true,
+    "hold_s": 10.009999999999831,
+    "max_penetration_mm": 0.7248535403050482,
+    "max_self_contact_N": 0.0,
+    "min_hold_clearance_mm": 0.46353782224192386,
+    "max_hold_support_N": 0.0,
+    "min_thumb_N": 0.6508405208587646,
+    "min_index_N": 0.6497222781181335,
+    "wrist_target_peak_to_peak": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "finite": true,
+    "final_upward_force_N": 0.49027368426322937
+  }
+}

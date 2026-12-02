@@ -33,14 +33,18 @@ class StoneClearance:
         return float((vertices[:, 2].min() - self.top) * 1000)
 
 class DepthGuard:
-    """Pause lift and back off closure at .74 mm; release below .70 mm."""
-    def __init__(self):
+    """Hysteretic depth guard; defaults preserve the .74/.70 mm profile."""
+    def __init__(self, trigger_mm=.74, release_mm=.70):
+        if not 0 < release_mm < trigger_mm < .8:
+            raise ValueError("Depth guard requires 0 < release < trigger < 0.8 mm")
+        self.trigger_mm = trigger_mm
+        self.release_mm = release_mm
         self.active = False
 
     def update(self, depth_mm):
-        if depth_mm >= .74:
+        if depth_mm >= self.trigger_mm:
             self.active = True
-        elif depth_mm <= .70:
+        elif depth_mm <= self.release_mm:
             self.active = False
         return self.active
 

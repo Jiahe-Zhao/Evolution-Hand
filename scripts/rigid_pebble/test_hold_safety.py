@@ -22,4 +22,12 @@ class SafetyTests(unittest.TestCase):
             if expected:self.assertTrue(np.all(delta<=-.00001))
             else:self.assertAlmostEqual(delta[0],.00002)
 
+    def test_earlier_guard_profile(self):
+        g=DepthGuard(.72,.68)
+        self.assertFalse(g.update(.719))
+        self.assertTrue(g.update(.72))
+        self.assertTrue(g.update(.69))
+        self.assertFalse(g.update(.68))
+        with self.assertRaises(ValueError):DepthGuard(.81,.68)
+
 if __name__=='__main__':unittest.main()

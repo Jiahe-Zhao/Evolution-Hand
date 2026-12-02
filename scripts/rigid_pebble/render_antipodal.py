@@ -6,10 +6,10 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import argparse
-p=argparse.ArgumentParser();p.add_argument('--lift-mm',type=float,default=10.);p.add_argument('--grip-target',type=float,default=.5);p.add_argument('--run-label',default='');args=p.parse_args();args.mode='antipodal'
+p=argparse.ArgumentParser();p.add_argument('--lift-mm',type=float,default=10.);p.add_argument('--grip-target',type=float,default=.5);p.add_argument('--run-label',default='');p.add_argument('--side',choices=['left','right','both'],default='both');args=p.parse_args();args.mode='antipodal'
 setup_font()
 fig,axes=plt.subplots(5,1,figsize=(10,13),sharex=True)
-for side in ['left','right']:
+for side in (['left','right'] if args.side=='both' else [args.side]):
  tag=side+'_'+args.mode+f'_{args.lift_mm:g}mm'
  if args.grip_target!=.5:tag+=f'_grip{args.grip_target:g}'
  if args.run_label:tag+='_'+args.run_label
@@ -23,7 +23,7 @@ for side in ['left','right']:
  for i in np.linspace(0,len(t)-1,12,dtype=int):
   v,f=skin.update(bq[i]);points.extend(v[::80])
  center=bq[0,idx['item'],:3];near=np.array([center+np.array([x,y,z]) for x in [-.028,.028] for y in [-.028,.028] for z in [-.018,.028]])
- dirs=[[-.65,-1,.48],[-.65,-1,.48] if args.run_label.startswith(('lower2','com')) else [1,.08,.16]]
+ dirs=[[-.65,-1,.48],[-.65,-1,.48] if args.run_label.startswith(('lower2','com','gentle')) else [1,.08,.16]]
  if side=='right':dirs=[np.array(d)*[1,-1,1] for d in dirs]
  cams=[camera(points,dirs[0]),camera(near,dirs[1])]
  contacts=json.loads((OUT/(tag+'_contacts.json')).read_text())
