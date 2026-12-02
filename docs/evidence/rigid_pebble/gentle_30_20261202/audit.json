@@ -1,0 +1,52 @@
+{
+  "left": {
+    "passed": false,
+    "stop": "lift_trial_ended",
+    "requested_hold_seconds": 30.0,
+    "max_stationary_hold_s": 17.369999999999916,
+    "max_target_overlap_mm": 0.7425365620292723,
+    "max_self_contact_N": 0.0,
+    "seconds": 52.65999999999809,
+    "wrist_freeze_time_s": 11.96999999999979,
+    "freeze_actual_clearance_mm": 3.3567476971339794,
+    "first_hold_loss_after_stop_s": 17.380000000002,
+    "first_external_support_after_stop_s": 18.110000000002113,
+    "min_hold_window_clearance_mm": -0.26113897612165327,
+    "final_clearance_mm": -0.2610999715762716,
+    "final_support_N": 0.29597562551498413,
+    "wrist_target_peak_to_peak": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "finite": true
+  },
+  "right": {
+    "passed": false,
+    "stop": "lift_trial_ended",
+    "requested_hold_seconds": 30.0,
+    "max_stationary_hold_s": 10.649999999999817,
+    "max_target_overlap_mm": 0.7241708808578551,
+    "max_self_contact_N": 0.0,
+    "seconds": 51.31999999999836,
+    "wrist_freeze_time_s": 9.989999999999831,
+    "freeze_actual_clearance_mm": 3.248477074441855,
+    "first_hold_loss_after_stop_s": 10.660000000000597,
+    "first_external_support_after_stop_s": 10.81000000000062,
+    "min_hold_window_clearance_mm": -0.2596283305068038,
+    "final_clearance_mm": -0.21373445216973583,
+    "final_support_N": 0.4884647727012634,
+    "wrist_target_peak_to_peak": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "finite": true
+  }
+}
