@@ -15,7 +15,8 @@ def main():
     specs=json.loads((ROOT/'configs/newton_scenes.json').read_text());out=ROOT/'outputs/portable_validation'/a.group;out.mkdir(parents=True,exist_ok=True)
     jobs=[]
     for key,spec in specs.items():
-        soft=spec['backend']=='ax50_soft'
+        soft=spec['backend'] in ('ax50_soft','ax50_rigid')
+        if a.physics=='soft' and spec['backend']=='ax50_rigid' and not spec.get('supports_soft'):continue
         if a.group=='rigid' and soft or a.group=='ax50' and not soft or a.group=='demo' and soft:continue
         for side in ['left','right'] if soft else ['left']:jobs.append((key,side,soft))
     def run(job):

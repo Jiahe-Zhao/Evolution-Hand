@@ -1,0 +1,148 @@
+{
+  "scene": "ax50-15",
+  "side": "left",
+  "device": "cuda:0",
+  "passed": true,
+  "actions": 27,
+  "action_names": [
+    "diagnostic_wrist_x",
+    "diagnostic_wrist_y",
+    "diagnostic_wrist_z",
+    "wrist_roll",
+    "wrist_pitch",
+    "wrist_yaw",
+    "arch_2",
+    "digit_2_flex_1",
+    "digit_2_flex_2",
+    "digit_2_flex_3",
+    "arch_3",
+    "digit_3_flex_1",
+    "digit_3_flex_2",
+    "digit_3_flex_3",
+    "arch_4",
+    "digit_4_flex_1",
+    "digit_4_flex_2",
+    "digit_4_flex_3",
+    "arch_5",
+    "digit_5_flex_1",
+    "digit_5_flex_2",
+    "digit_5_flex_3",
+    "thumb_sweep",
+    "arch_1",
+    "thumb_axial",
+    "digit_1_flex_1",
+    "digit_1_flex_2"
+  ],
+  "hand_asset": "outputs/ax50_visualskin_v3_0_0/ax50_visualskin/assets/left",
+  "hand_bodies": 30,
+  "total_bodies": 32,
+  "object_bodies": [
+    "guide",
+    "nut"
+  ],
+  "particles": 0,
+  "reset_max_error": 0.0,
+  "motion": [
+    {
+      "action": "diagnostic_wrist_x",
+      "target_delta": -0.004,
+      "actual_delta": -0.003960666246712208
+    },
+    {
+      "action": "diagnostic_wrist_x",
+      "target_delta": 0.004,
+      "actual_delta": 0.003960666246712208
+    },
+    {
+      "action": "diagnostic_wrist_y",
+      "target_delta": -0.004,
+      "actual_delta": -0.003989900927990675
+    },
+    {
+      "action": "diagnostic_wrist_y",
+      "target_delta": 0.004,
+      "actual_delta": 0.003989870194345713
+    },
+    {
+      "action": "diagnostic_wrist_z",
+      "target_delta": -0.004,
+      "actual_delta": -0.003995697945356369
+    },
+    {
+      "action": "diagnostic_wrist_z",
+      "target_delta": 0.004,
+      "actual_delta": 0.003995698876678944
+    },
+    {
+      "action": "wrist_roll",
+      "target_delta": -0.04,
+      "actual_delta": -0.038411494344472885
+    },
+    {
+      "action": "wrist_roll",
+      "target_delta": 0.04,
+      "actual_delta": 0.03841143101453781
+    },
+    {
+      "action": "wrist_pitch",
+      "target_delta": -0.04,
+      "actual_delta": -0.03845468536019325
+    },
+    {
+      "action": "wrist_pitch",
+      "target_delta": 0.04,
+      "actual_delta": 0.038454681634902954
+    },
+    {
+      "action": "wrist_yaw",
+      "target_delta": -0.04,
+      "actual_delta": -0.038426775485277176
+    },
+    {
+      "action": "wrist_yaw",
+      "target_delta": 0.04,
+      "actual_delta": 0.03842676058411598
+    }
+  ],
+  "native_equality_count": 1,
+  "asset_audit": {
+    "scene": "15",
+    "source": "outputs/nov20/nut15/nut15.xml",
+    "source_sha256": "96c15fc709e70f2123c2647395e0bacdedd1b530ce723cb6b890ea590480b827",
+    "object_xml": "outputs/ax50_scene_objects/15.xml",
+    "removed": {
+      "actuator": 27,
+      "contact": 1428,
+      "equality": 0
+    },
+    "object_bodies": [
+      "guide",
+      "nut"
+    ],
+    "object_joints": [
+      "feed",
+      "turn"
+    ],
+    "static_geoms": [
+      "floor",
+      "base",
+      "stud"
+    ],
+    "object_meshes": [
+      "sector0",
+      "sector1",
+      "sector10",
+      "sector11",
+      "sector2",
+      "sector3",
+      "sector4",
+      "sector5",
+      "sector6",
+      "sector7",
+      "sector8",
+      "sector9"
+    ],
+    "equality_count": 1
+  },
+  "scope": "loading, finite physics, canonical actions, wrist +/- response, finger response, tactile data and reset; no task success claim"
+}

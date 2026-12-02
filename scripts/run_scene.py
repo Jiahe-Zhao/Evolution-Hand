@@ -17,7 +17,7 @@ def smoke(spec,side,steps,physics="rigid",device="cuda:0",scene=None):
     bootstrap()
     import numpy as np
     import newton
-    if spec['backend']=='ax50_soft' and physics=='rigid':
+    if spec['backend'] in ('ax50_soft','ax50_rigid') and physics=='rigid':
         from ax50_rigid.scenes import create
         kwargs=dict(side=side,wrist='six_axis',device=device,gravity=(0,0,-9.81))
         if scene!='ax50-05':kwargs['position']=(.25,.25,.35)
@@ -39,7 +39,8 @@ def smoke(spec,side,steps,physics="rigid",device="cuda:0",scene=None):
         return dict(physics='rigid_tactile',finite=True,reset_max_error=reset_error,
                     bodies=hand.model.body_count,dofs=hand.model.joint_dof_count,
                     actions=len(hand.action_names),particles=0,side=side,steps=steps,dt=.00025)
-    if spec['backend']=='ax50_soft':
+    if spec['backend']=='ax50_rigid' and not spec.get('supports_soft'):raise ValueError('This scene has only the current rigid AX50 adapter')
+    if spec['backend']=='ax50_soft' or spec.get('supports_soft'):
         sys.path.insert(0,str(ROOT/spec['module_dir']))
         module=importlib.import_module(spec['module'])
         cls=getattr(module,spec['class'])
@@ -81,11 +82,13 @@ def main():
     p.add_argument('--result',type=Path)
     a=p.parse_args();specs=json.loads((ROOT/'configs/newton_scenes.json').read_text())
     if a.list:
-        for key,spec in specs.items():print(key,spec['name'],('ax50_'+a.physics) if spec['backend']=='ax50_soft' else spec['backend'])
+        for key,spec in specs.items():
+            available=spec['backend']!='ax50_rigid' or a.physics=='rigid' or spec.get('supports_soft',False)
+            if available:print(key,spec['name'],('ax50_'+a.physics) if spec['backend'].startswith('ax50_') else spec['backend'])
         return
     if a.scene not in specs:p.error('Select a scene listed by --list')
     spec=specs[a.scene]
-    if a.steps is None:a.steps=(400 if a.physics=='soft' else 2000) if spec['backend']=='ax50_soft' else 24
+    if a.steps is None:a.steps=(400 if a.physics=='soft' else 2000) if spec['backend'] in ('ax50_soft','ax50_rigid') else 24
     if a.steps<1:p.error('--steps must be positive')
     if a.mode=='demo':
         if 'command' not in spec:p.error('This AX50 adapter exposes --mode smoke; task-specific controllers remain research scripts.')

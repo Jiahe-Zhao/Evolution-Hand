@@ -243,58 +243,164 @@
   },
   "ax50-02": {
     "name": "AX50 枝上采果",
-    "backend": "ax50_soft",
+    "backend": "ax50_rigid",
     "module_dir": "scripts/nov20/ax50_fruit02",
     "module": "fruit_runtime",
-    "class": "FruitRuntime"
+    "class": "FruitRuntime",
+    "supports_soft": true
   },
   "ax50-04": {
     "name": "AX50 拨叶翻找",
-    "backend": "ax50_soft",
+    "backend": "ax50_rigid",
     "module_dir": "scripts/nov20/ax50_leaf04",
     "module": "leaf_runtime",
-    "class": "LeafRuntime"
+    "class": "LeafRuntime",
+    "supports_soft": true
   },
   "ax50-05": {
     "name": "AX50 装柄石锤",
-    "backend": "ax50_soft",
+    "backend": "ax50_rigid",
     "module_dir": "scripts/nov20/ax50_strike05",
     "module": "strike_runtime",
-    "class": "StrikeRuntime"
+    "class": "StrikeRuntime",
+    "supports_soft": true
   },
   "ax50-07": {
     "name": "AX50 浅盘捏石",
-    "backend": "ax50_soft",
+    "backend": "ax50_rigid",
     "module_dir": "scripts/nov20/ax50_pebble07",
     "module": "pebble_runtime",
-    "class": "PebbleRuntime"
+    "class": "PebbleRuntime",
+    "supports_soft": true
   },
   "ax50-13": {
     "name": "AX50 活动提梁",
-    "backend": "ax50_soft",
+    "backend": "ax50_rigid",
     "module_dir": "scripts/nov20/ax50_handle13",
     "module": "handle_runtime",
-    "class": "HandleRuntime"
+    "class": "HandleRuntime",
+    "supports_soft": true
   },
   "ax50-14": {
     "name": "AX50 软笔描线",
-    "backend": "ax50_soft",
+    "backend": "ax50_rigid",
     "module_dir": "scripts/nov20/ax50_brush",
     "module": "adapter",
-    "class": "AX50BrushRuntime"
+    "class": "AX50BrushRuntime",
+    "supports_soft": true
   },
   "ax50-16": {
     "name": "AX50 拨闩开盖",
-    "backend": "ax50_soft",
+    "backend": "ax50_rigid",
     "module_dir": "scripts/nov20/ax50_latch16",
     "module": "latch_runtime",
-    "class": "LatchRuntime"
+    "class": "LatchRuntime",
+    "supports_soft": true
   },
   "ax50-17": {
     "name": "AX50 多指按键",
-    "backend": "ax50_soft",
+    "backend": "ax50_rigid",
     "module_dir": "scripts/nov20/ax50_keys17",
     "module": "repair_keys_runtime",
-    "class": "KeysRuntime"
+    "class": "KeysRuntime",
+    "supports_soft": true
+  },
+  "ax50-01": {
+    "name": "AX50 抓枝承重",
+    "backend": "ax50_rigid",
+    "adapter": "generic",
+    "source_scene": "01",
+    "supports_soft": false
+  },
+  "ax50-03": {
+    "name": "AX50 搬运（历史）",
+    "backend": "ax50_rigid",
+    "adapter": "generic",
+    "source_scene": "03",
+    "supports_soft": false
+  },
+  "ax50-06": {
+    "name": "AX50 掌内换面",
+    "backend": "ax50_rigid",
+    "adapter": "generic",
+    "source_scene": "06",
+    "supports_soft": false
+  },
+  "ax50-08": {
+    "name": "AX50 刮削",
+    "backend": "ax50_rigid",
+    "adapter": "generic",
+    "source_scene": "08",
+    "supports_soft": false
+  },
+  "ax50-09": {
+    "name": "AX50 石料堆放",
+    "backend": "ax50_rigid",
+    "adapter": "generic",
+    "source_scene": "09",
+    "supports_soft": false
+  },
+  "ax50-10": {
+    "name": "AX50 骨珠穿杆",
+    "backend": "ax50_rigid",
+    "adapter": "generic",
+    "source_scene": "10",
+    "supports_soft": false
+  },
+  "ax50-11": {
+    "name": "AX50 石片嵌槽",
+    "backend": "ax50_rigid",
+    "adapter": "generic",
+    "source_scene": "11",
+    "supports_soft": false
+  },
+  "ax50-12": {
+    "name": "AX50 往复研磨",
+    "backend": "ax50_rigid",
+    "adapter": "generic",
+    "source_scene": "12",
+    "supports_soft": false
+  },
+  "ax50-15": {
+    "name": "AX50 旋拧螺帽",
+    "backend": "ax50_rigid",
+    "adapter": "generic",
+    "source_scene": "15",
+    "supports_soft": false
+  },
+  "ax50-18": {
+    "name": "AX50 持机点选（历史）",
+    "backend": "ax50_rigid",
+    "adapter": "generic",
+    "source_scene": "18",
+    "supports_soft": false
+  },
+  "ax50-19": {
+    "name": "AX50 薄卡分拣",
+    "backend": "ax50_rigid",
+    "adapter": "generic",
+    "source_scene": "19",
+    "supports_soft": false
+  },
+  "ax50-20": {
+    "name": "AX50 扫描器读码",
+    "backend": "ax50_rigid",
+    "adapter": "generic",
+    "source_scene": "20",
+    "supports_soft": false
+  },
+  "ax50-21": {
+    "name": "AX50 倾倒",
+    "backend": "ax50_rigid",
+    "adapter": "generic",
+    "source_scene": "21",
+    "supports_soft": false
+  },
+  "ax50-22": {
+    "name": "AX50 夹具按压",
+    "backend": "ax50_rigid",
+    "adapter": "generic",
+    "source_scene": "22",
+    "supports_soft": false
   }
 }

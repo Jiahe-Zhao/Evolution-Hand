@@ -1,0 +1,164 @@
+{
+  "scene": "ax50-20",
+  "side": "left",
+  "device": "cuda:0",
+  "passed": true,
+  "actions": 27,
+  "action_names": [
+    "diagnostic_wrist_x",
+    "diagnostic_wrist_y",
+    "diagnostic_wrist_z",
+    "wrist_roll",
+    "wrist_pitch",
+    "wrist_yaw",
+    "arch_2",
+    "digit_2_flex_1",
+    "digit_2_flex_2",
+    "digit_2_flex_3",
+    "arch_3",
+    "digit_3_flex_1",
+    "digit_3_flex_2",
+    "digit_3_flex_3",
+    "arch_4",
+    "digit_4_flex_1",
+    "digit_4_flex_2",
+    "digit_4_flex_3",
+    "arch_5",
+    "digit_5_flex_1",
+    "digit_5_flex_2",
+    "digit_5_flex_3",
+    "thumb_sweep",
+    "arch_1",
+    "thumb_axial",
+    "digit_1_flex_1",
+    "digit_1_flex_2"
+  ],
+  "hand_asset": "outputs/ax50_visualskin_v3_0_0/ax50_visualskin/assets/left",
+  "hand_bodies": 30,
+  "total_bodies": 32,
+  "object_bodies": [
+    "scanner",
+    "trigger"
+  ],
+  "particles": 0,
+  "reset_max_error": 0.0,
+  "motion": [
+    {
+      "action": "diagnostic_wrist_x",
+      "target_delta": -0.004,
+      "actual_delta": -0.003960666246712208
+    },
+    {
+      "action": "diagnostic_wrist_x",
+      "target_delta": 0.004,
+      "actual_delta": 0.003960666246712208
+    },
+    {
+      "action": "diagnostic_wrist_y",
+      "target_delta": -0.004,
+      "actual_delta": -0.003989900927990675
+    },
+    {
+      "action": "diagnostic_wrist_y",
+      "target_delta": 0.004,
+      "actual_delta": 0.003989870194345713
+    },
+    {
+      "action": "diagnostic_wrist_z",
+      "target_delta": -0.004,
+      "actual_delta": -0.003995697945356369
+    },
+    {
+      "action": "diagnostic_wrist_z",
+      "target_delta": 0.004,
+      "actual_delta": 0.003995698876678944
+    },
+    {
+      "action": "wrist_roll",
+      "target_delta": -0.04,
+      "actual_delta": -0.038411494344472885
+    },
+    {
+      "action": "wrist_roll",
+      "target_delta": 0.04,
+      "actual_delta": 0.03841143101453781
+    },
+    {
+      "action": "wrist_pitch",
+      "target_delta": -0.04,
+      "actual_delta": -0.03845468536019325
+    },
+    {
+      "action": "wrist_pitch",
+      "target_delta": 0.04,
+      "actual_delta": 0.038454681634902954
+    },
+    {
+      "action": "wrist_yaw",
+      "target_delta": -0.04,
+      "actual_delta": -0.038426775485277176
+    },
+    {
+      "action": "wrist_yaw",
+      "target_delta": 0.04,
+      "actual_delta": 0.03842676058411598
+    }
+  ],
+  "native_equality_count": 0,
+  "asset_audit": {
+    "scene": "20",
+    "source": "outputs/nov20/scan20/hand.xml",
+    "source_sha256": "8e2205c3ae12b850fab41a1402332bf700ca9494413c3f5bbf6193c269b0cb9d",
+    "object_xml": "outputs/ax50_scene_objects/20.xml",
+    "removed": {
+      "actuator": 27,
+      "contact": 816
+    },
+    "object_bodies": [
+      "scanner",
+      "trigger"
+    ],
+    "object_joints": [
+      "pull"
+    ],
+    "static_geoms": [
+      "floor",
+      "label",
+      "bar0",
+      "bar2",
+      "bar4",
+      "bar5",
+      "bar6",
+      "bar8",
+      "bar9",
+      "bar11",
+      "bar12",
+      "bar13",
+      "bar14",
+      "bar16",
+      "bar18",
+      "bar19",
+      "bar23",
+      "bar26",
+      "bar27",
+      "bar30",
+      "bar32",
+      "bar34",
+      "bar36",
+      "bar41",
+      "bar43",
+      "bar46",
+      "bar47",
+      "bar48",
+      "bar50",
+      "bar55",
+      "bar57",
+      "bar61",
+      "bar64",
+      "bar66"
+    ],
+    "object_meshes": [],
+    "equality_count": 0
+  },
+  "scope": "loading, finite physics, canonical actions, wrist +/- response, finger response, tactile data and reset; no task success claim"
+}

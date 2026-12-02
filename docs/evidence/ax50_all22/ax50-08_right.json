@@ -1,0 +1,155 @@
+{
+  "scene": "ax50-08",
+  "side": "right",
+  "device": "cuda:0",
+  "passed": true,
+  "actions": 27,
+  "action_names": [
+    "diagnostic_wrist_x",
+    "diagnostic_wrist_y",
+    "diagnostic_wrist_z",
+    "wrist_roll",
+    "wrist_pitch",
+    "wrist_yaw",
+    "arch_2",
+    "digit_2_flex_1",
+    "digit_2_flex_2",
+    "digit_2_flex_3",
+    "arch_3",
+    "digit_3_flex_1",
+    "digit_3_flex_2",
+    "digit_3_flex_3",
+    "arch_4",
+    "digit_4_flex_1",
+    "digit_4_flex_2",
+    "digit_4_flex_3",
+    "arch_5",
+    "digit_5_flex_1",
+    "digit_5_flex_2",
+    "digit_5_flex_3",
+    "thumb_sweep",
+    "arch_1",
+    "thumb_axial",
+    "digit_1_flex_1",
+    "digit_1_flex_2"
+  ],
+  "hand_asset": "outputs/ax50_visualskin_v3_0_0/ax50_visualskin/assets/right",
+  "hand_bodies": 30,
+  "total_bodies": 31,
+  "object_bodies": [
+    "item"
+  ],
+  "particles": 0,
+  "reset_max_error": 0.0,
+  "motion": [
+    {
+      "action": "diagnostic_wrist_x",
+      "target_delta": -0.004,
+      "actual_delta": -0.003960666246712208
+    },
+    {
+      "action": "diagnostic_wrist_x",
+      "target_delta": 0.004,
+      "actual_delta": 0.003960666246712208
+    },
+    {
+      "action": "diagnostic_wrist_y",
+      "target_delta": -0.004,
+      "actual_delta": -0.003989900927990675
+    },
+    {
+      "action": "diagnostic_wrist_y",
+      "target_delta": 0.004,
+      "actual_delta": 0.003989870194345713
+    },
+    {
+      "action": "diagnostic_wrist_z",
+      "target_delta": -0.004,
+      "actual_delta": -0.003995697945356369
+    },
+    {
+      "action": "diagnostic_wrist_z",
+      "target_delta": 0.004,
+      "actual_delta": 0.003995698876678944
+    },
+    {
+      "action": "wrist_roll",
+      "target_delta": -0.04,
+      "actual_delta": -0.038411494344472885
+    },
+    {
+      "action": "wrist_roll",
+      "target_delta": 0.04,
+      "actual_delta": 0.03841143101453781
+    },
+    {
+      "action": "wrist_pitch",
+      "target_delta": -0.04,
+      "actual_delta": -0.03845468536019325
+    },
+    {
+      "action": "wrist_pitch",
+      "target_delta": 0.04,
+      "actual_delta": 0.038454681634902954
+    },
+    {
+      "action": "wrist_yaw",
+      "target_delta": -0.04,
+      "actual_delta": -0.038426775485277176
+    },
+    {
+      "action": "wrist_yaw",
+      "target_delta": 0.04,
+      "actual_delta": 0.03842676058411598
+    }
+  ],
+  "native_equality_count": 0,
+  "asset_audit": {
+    "scene": "08",
+    "source": "outputs/nov20/scrape.xml",
+    "source_sha256": "a627a7de79d9351ff0bdff1468630c2c9414603e5c918bcb1c989b92579266b2",
+    "object_xml": "outputs/ax50_scene_objects/08.xml",
+    "removed": {
+      "actuator": 27,
+      "contact": 306
+    },
+    "object_bodies": [
+      "item"
+    ],
+    "object_joints": [],
+    "static_geoms": [
+      "floor",
+      "workpiece",
+      "coat_0_0",
+      "coat_0_1",
+      "coat_0_2",
+      "coat_0_3",
+      "coat_0_4",
+      "coat_0_5",
+      "coat_0_6",
+      "coat_0_7",
+      "coat_1_0",
+      "coat_1_1",
+      "coat_1_2",
+      "coat_1_3",
+      "coat_1_4",
+      "coat_1_5",
+      "coat_1_6",
+      "coat_1_7",
+      "coat_2_0",
+      "coat_2_1",
+      "coat_2_2",
+      "coat_2_3",
+      "coat_2_4",
+      "coat_2_5",
+      "coat_2_6",
+      "coat_2_7",
+      "rest"
+    ],
+    "object_meshes": [
+      "shoulder_mesh"
+    ],
+    "equality_count": 0
+  },
+  "scope": "loading, finite physics, canonical actions, wrist +/- response, finger response, tactile data and reset; no task success claim"
+}

@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "scene": "01",
+      "hand_object_collision_pairs_enabled": 19,
+      "static_branch_observed": true,
+      "passed": true
+    },
+    {
+      "scene": "15",
+      "hand_object_collision_pairs_enabled": 285,
+      "screw_equality_data": [
+        [
+          0.0,
+          3590.3916015625,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "scene": "20",
+      "hand_object_collision_pairs_enabled": 798,
+      "initial_displacement_m": 0.002,
+      "restoring_force_N": [
+        -0.2600000202655792
+      ],
+      "after_10ms_m": [
+        0.0004468082042876631
+      ],
+      "spring_reset": true,
+      "passed": true
+    },
+    {
+      "scene": "22",
+      "hand_object_collision_pairs_enabled": 513,
+      "initial_displacement_m": 0.002,
+      "restoring_force_N": [
+        -0.18000000715255737,
+        -0.18000000715255737
+      ],
+      "after_10ms_m": [
+        0.0009276381460949779,
+        0.000927638029679656
+      ],
+      "spring_reset": true,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "passed": true,
+  "complete": true,
+  "cases": [
+    {
+      "scene": "ax50-01",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 6.63
+    },
+    {
+      "scene": "ax50-01",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 6.64
+    },
+    {
+      "scene": "ax50-02",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.18
+    },
+    {
+      "scene": "ax50-02",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.17
+    },
+    {
+      "scene": "ax50-03",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.02
+    },
+    {
+      "scene": "ax50-03",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 6.97
+    },
+    {
+      "scene": "ax50-04",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.17
+    },
+    {
+      "scene": "ax50-04",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.27
+    },
+    {
+      "scene": "ax50-05",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.27
+    },
+    {
+      "scene": "ax50-05",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.42
+    },
+    {
+      "scene": "ax50-06",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 6.87
+    },
+    {
+      "scene": "ax50-06",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 6.88
+    },
+    {
+      "scene": "ax50-07",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.43
+    },
+    {
+      "scene": "ax50-07",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.37
+    },
+    {
+      "scene": "ax50-08",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.52
+    },
+    {
+      "scene": "ax50-08",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.47
+    },
+    {
+      "scene": "ax50-09",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.29
+    },
+    {
+      "scene": "ax50-09",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.23
+    },
+    {
+      "scene": "ax50-10",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.18
+    },
+    {
+      "scene": "ax50-10",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.18
+    },
+    {
+      "scene": "ax50-11",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.17
+    },
+    {
+      "scene": "ax50-11",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.17
+    },
+    {
+      "scene": "ax50-12",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.73
+    },
+    {
+      "scene": "ax50-12",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.72
+    },
+    {
+      "scene": "ax50-13",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.08
+    },
+    {
+      "scene": "ax50-13",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.02
+    },
+    {
+      "scene": "ax50-14",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 14.14
+    },
+    {
+      "scene": "ax50-14",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 14.2
+    },
+    {
+      "scene": "ax50-15",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.34
+    },
+    {
+      "scene": "ax50-15",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.34
+    },
+    {
+      "scene": "ax50-16",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.08
+    },
+    {
+      "scene": "ax50-16",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.12
+    },
+    {
+      "scene": "ax50-17",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.27
+    },
+    {
+      "scene": "ax50-17",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 6.78
+    },
+    {
+      "scene": "ax50-18",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 6.97
+    },
+    {
+      "scene": "ax50-18",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.02
+    },
+    {
+      "scene": "ax50-19",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 9.63
+    },
+    {
+      "scene": "ax50-19",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.58
+    },
+    {
+      "scene": "ax50-20",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.48
+    },
+    {
+      "scene": "ax50-20",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.49
+    },
+    {
+      "scene": "ax50-21",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 25.25
+    },
+    {
+      "scene": "ax50-21",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 10.33
+    },
+    {
+      "scene": "ax50-22",
+      "side": "left",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.32
+    },
+    {
+      "scene": "ax50-22",
+      "side": "right",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 7.37
+    }
+  ]
+}

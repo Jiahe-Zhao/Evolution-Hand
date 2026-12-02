@@ -1,0 +1,181 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "scene": "01",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "3ad9256841fee496fcaf7c90f9933da0769851059611386b897feb566ee77305",
+      "equality_count": 0
+    },
+    {
+      "scene": "02",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "73f20c073bfaba64014b82d892ad33b543980fe4e78c643bfabff46f27a46d28",
+      "equality_count": 0
+    },
+    {
+      "scene": "03",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "0907ce59a45651cf842465634fd24a4d2bbfc4437f517e1fd988e9b07b7f1cd7",
+      "equality_count": 0
+    },
+    {
+      "scene": "04",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "1a0a2deb712d99bab96fc6861f3878222df20ba2019d29d06089667caa06b7e8",
+      "equality_count": 0
+    },
+    {
+      "scene": "05",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "b094e81948e9d3233c660f2e7a7a17a252317f9563e3d8cc276c410d575594c3",
+      "equality_count": 0
+    },
+    {
+      "scene": "06",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "16e6dd0c0cc95e824de737642a201c7bbd3da93852a29086af892aa5f7d06587",
+      "equality_count": 0
+    },
+    {
+      "scene": "07",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "3080e84600a87a4b637a3248dc521d02b5904b67d7af34dd088f6ebc0cfc3f26",
+      "equality_count": 0
+    },
+    {
+      "scene": "08",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "a627a7de79d9351ff0bdff1468630c2c9414603e5c918bcb1c989b92579266b2",
+      "equality_count": 0
+    },
+    {
+      "scene": "09",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "065eb68b48bf2466ee6239e6a98de8b11e50e8223869af896f1cb57b7ebb55e6",
+      "equality_count": 0
+    },
+    {
+      "scene": "10",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "353ae4fca254f7cc2031d78320adf1be53fcdf64965ee0bd35fbf65b0e8f71cb",
+      "equality_count": 0
+    },
+    {
+      "scene": "11",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "76449b343f32bb9df5b62c1e3b261d09293988c7010e29358db0c900eeb079e6",
+      "equality_count": 0
+    },
+    {
+      "scene": "12",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "aca995c75dc61bb5b83d523bfa9043a0b96323fcb0fc22adc3236248bf23963f",
+      "equality_count": 0
+    },
+    {
+      "scene": "13",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "f4881603225994a658bdae54b3b0774720a83d1731e452c45376621abc7798af",
+      "equality_count": 0
+    },
+    {
+      "scene": "14",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "ccefbb7a899c178056ef607dfdffaa448cd064312448cf8c7e1ea671aa048a52",
+      "equality_count": 0
+    },
+    {
+      "scene": "15",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "96c15fc709e70f2123c2647395e0bacdedd1b530ce723cb6b890ea590480b827",
+      "equality_count": 1
+    },
+    {
+      "scene": "16",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "8f24d6da014cc668c11fb4f4c50faa921ad9bb845abc209f2068312a99187ea9",
+      "equality_count": 0
+    },
+    {
+      "scene": "17",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "bf8907d54e2948155f4ca55b449418da4c2647ef6d8ff406ea784446b52055f9",
+      "equality_count": 0
+    },
+    {
+      "scene": "18",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "337bb51d175ff3cd67f0037e7d9f418da50f098aedabb4581cc3d26c61ece96c",
+      "equality_count": 0
+    },
+    {
+      "scene": "19",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "8939ee3579f5383f3b37095d34f5379a55557bc38301726a2a9aa5b542576858",
+      "equality_count": 0
+    },
+    {
+      "scene": "20",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "8e2205c3ae12b850fab41a1402332bf700ca9494413c3f5bbf6193c269b0cb9d",
+      "equality_count": 0
+    },
+    {
+      "scene": "21",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "3f8719325ed4b358a7d1176b773bd6e33ac9e380178b2e9824526484d6fa88f6",
+      "equality_count": 0
+    },
+    {
+      "scene": "22",
+      "passed": true,
+      "object_world_unchanged": true,
+      "object_meshes_unchanged": true,
+      "source_sha256": "4ad23be3cecbbcfd4a6751e3e5db7a765933773281cacdfce454c545e3cf45fb",
+      "equality_count": 0
+    }
+  ]
+}
