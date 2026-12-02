@@ -37,7 +37,20 @@ class PinchPlanner:
    self.pad.append(origin+direction*min(ts[pick]))
   self.pad=np.array(self.pad);self.normal=np.array(self.normal)
   tray=int(np.flatnonzero(mapping==next(i for i,n in enumerate(h.model.shape_label) if str(n).rsplit('/',1)[-1]=='tray'))[0])
-  self.clear_pairs=[(self.skins['link_2_0'],self.skins['link_1_1']),tuple(self.fg)]+[(g,tray) for g in self.skins.values()]
+  # Mirror existing physics exclusions; add constraints, never disable collisions.
+  excluded={tuple(sorted(pair)) for pair in h.model.shape_collision_filter_pairs}
+  rows=h.skin_manifest;self.self_clear_pairs=[];self.self_clear_names=[]
+  for i,left in enumerate(rows):
+   for right in rows[i+1:]:
+    if tuple(sorted((left['shape'],right['shape']))) in excluded:continue
+    x,y=self.skins[left['body']],self.skins[right['body']]
+    bx,by=int(m.geom_bodyid[x]),int(m.geom_bodyid[y]);wx,wy=int(m.body_weldid[bx]),int(m.body_weldid[by])
+    if wx==wy:continue
+    if not (m.opt.disableflags & int(mujoco.mjtDisableBit.mjDSBL_FILTERPARENT)):
+     if int(m.body_weldid[m.body_parentid[wx]])==wy or int(m.body_weldid[m.body_parentid[wy]])==wx:continue
+    if not ((m.geom_contype[x]&m.geom_conaffinity[y]) or (m.geom_contype[y]&m.geom_conaffinity[x])):continue
+    self.self_clear_pairs.append((x,y));self.self_clear_names.append((left['body'],right['body']))
+  self.clear_pairs=self.self_clear_pairs+[(g,tray) for g in self.skins.values()]
   self.finger_names=['thumb_sweep','arch_1','thumb_axial','digit_1_flex_1','digit_1_flex_2','arch_2','digit_2_flex_1','digit_2_flex_2','digit_2_flex_3']
   self.finger=np.array([h.action_names.index(n) for n in self.finger_names])
   self.selected=np.r_[np.arange(6),self.finger]
@@ -55,7 +68,7 @@ class PinchPlanner:
   normals=np.array([self.d.xmat[b].reshape(3,3)@n for b,n in zip(self.fb,self.normal)])
   return points,normals
  def gaps(self):
-  return np.array([mujoco.mj_geomDistance(self.m,self.d,x,y,.1,np.zeros(6)) for x,y in self.clear_pairs])
+  return np.array([mujoco.mj_geomDistance(self.m,self.d,x,y,.005,np.zeros(6)) for x,y in self.clear_pairs])
  def stone_gaps(self):
   return np.array([mujoco.mj_geomDistance(self.m,self.d,g,self.sg,.1,np.zeros(6)) for g in self.fg])
  def set_pad(self,parameters):

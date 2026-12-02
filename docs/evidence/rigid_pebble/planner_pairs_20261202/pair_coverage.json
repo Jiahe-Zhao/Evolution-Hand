@@ -1,0 +1,13 @@
+{
+  "left": {
+    "self_pairs": 153,
+    "initial_min_gap_mm": 0.49139750538937366,
+    "physics_filters_preserved": true,
+    "archived_bad_target_pair_gap_mm": -0.4550757748397388
+  },
+  "right": {
+    "self_pairs": 153,
+    "initial_min_gap_mm": 0.4922887125319193,
+    "physics_filters_preserved": true
+  }
+}

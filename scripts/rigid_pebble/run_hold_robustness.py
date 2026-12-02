@@ -1,14 +1,15 @@
 """Fixed, predeclared bilateral perturbations; long hold only if all ten pass."""
 from pathlib import Path
-import sys,subprocess,json,csv,shutil
+import sys,subprocess,json,csv,shutil,argparse
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
-ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'outputs/rigid_pebble_1130';EV=ROOT/'docs/evidence/rigid_pebble/robustness_20261201';EV.mkdir(parents=True,exist_ok=True)
+ap=argparse.ArgumentParser();ap.add_argument('--label-prefix',default='robust');ap.add_argument('--evidence-name',default='robustness_20261201');args=ap.parse_args()
+ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'outputs/rigid_pebble_1130';EV=ROOT/'docs/evidence/rigid_pebble'/args.evidence_name;EV.mkdir(parents=True,exist_ok=True)
 CASES=[('nominal',0,0,0),('xp',.5,0,3),('xm',-.5,0,-3),('yp',0,.5,-3),('ym',0,-.5,3)]
 manifest={'cases':CASES,'controller':'clearance_depth_v1','solver':'elliptic100','concurrent_runs':2,'gate':'all 10 short trials must pass before bilateral 30-second trials','results':[]}
 (EV/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 def run(side,case,seconds=10):
- name,dx,dy,yaw=case;label=f'robust_{name}_{seconds}s';tag=f'{side}_antipodal_10mm_grip0.75_{label}'
+ name,dx,dy,yaw=case;label=f'{args.label_prefix}_{name}_{seconds}s';tag=f'{side}_antipodal_10mm_grip0.75_{label}'
  command=[sys.executable,str(ROOT/'scripts/rigid_pebble/run_antipodal.py'),'--side',side,'--plan-name','com0','--solver-profile','elliptic100','--grip-target','.75','--lift-seconds','3','--post-gate-seconds',str(seconds+12),'--maintain-force','.525','--max-indent-mm','4','--stationary-hold','--hold-seconds',str(seconds),'--stone-dx-mm',str(dx),'--stone-dy-mm',str(dy),'--stone-yaw-deg',str(yaw),'--run-label',label]
  with (OUT/(tag+'.log')).open('w') as f:proc=subprocess.run(command,cwd=ROOT,stdout=f,stderr=subprocess.STDOUT)
  result={'side':side,'case':name,'hold_seconds':seconds,'command':command,'exit_code':proc.returncode}
