@@ -1,12 +1,4 @@
 """Render AX50 latch-16 dual-view video (left: full scene with AX50 skin, right: mechanism only) and curves."""
-
-# Resolve this checkout, not the original experiment machine.
-from pathlib import Path as _EvoPath
-import sys as _evo_sys
-_EVOLUTION_ROOT = next(p for p in _EvoPath(__file__).resolve().parents if (p / 'scripts/unpack_ax50.py').is_file())
-_evo_sys.path.insert(0, str(_EVOLUTION_ROOT))
-from portable_runtime import bootstrap as _evo_bootstrap
-_evo_bootstrap()
 from pathlib import Path
 import csv
 import json
@@ -15,7 +7,7 @@ import numpy as np
 import mujoco as mj
 import trimesh
 
-ROOT = Path((str(_EVOLUTION_ROOT)))
+ROOT = Path('/home/zjh/Evolution_PC')
 pkg = ROOT / 'outputs/ax50_visualskin_v3_0_0'
 sys.path[:0] = [str(pkg), str(pkg / 'tools')]
 import ax50_visualskin  # noqa: F401

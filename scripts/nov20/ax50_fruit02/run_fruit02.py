@@ -1,12 +1,4 @@
 """Run AX50 fruit-02 (pick positive & tap negative) with side-pinch opposed thumb/index."""
-
-# Resolve this checkout, not the original experiment machine.
-from pathlib import Path as _EvoPath
-import sys as _evo_sys
-_EVOLUTION_ROOT = next(p for p in _EvoPath(__file__).resolve().parents if (p / 'scripts/unpack_ax50.py').is_file())
-_evo_sys.path.insert(0, str(_EVOLUTION_ROOT))
-from portable_runtime import bootstrap as _evo_bootstrap
-_evo_bootstrap()
 import csv
 import json
 import os
@@ -45,8 +37,8 @@ h = FruitRuntime(
     gravity=(0, 0, -9.81),
     iterations=50,
 )
-h.vbd.prop_contact_ke = 450.0
-h.vbd.prop_contact_kd = 0.60
+h.vbd.prop_contact_ke = 300.0
+h.vbd.prop_contact_kd = 0.50
 
 i_palm = h.body_names.index("link_palm")
 n_dof = len(h.action_names)
@@ -62,8 +54,8 @@ pose_open[22] = 0.85; pose_open[23] = 0.70; pose_open[24] = 0.45; pose_open[25] 
 
 # Closed opposed pinch: index flexes down (-Z), thumb sweeps up (+Z) to clamp fruit tightly
 pose_close = pose_open.copy()
-pose_close[7] = 0.98; pose_close[8] = 0.95; pose_close[9] = 0.85
-pose_close[22] = 0.25; pose_close[23] = 0.30; pose_close[24] = 0.20; pose_close[25] = 0.45; pose_close[26] = 0.75
+pose_close[7] = 1.05; pose_close[8] = 0.95; pose_close[9] = 0.55
+pose_close[22] = 0.25; pose_close[23] = 0.30; pose_close[24] = 0.20; pose_close[25] = 0.25; pose_close[26] = 0.20
 
 def smooth(u):
     u = np.clip(u, 0.0, 1.0)
@@ -105,13 +97,13 @@ for step_i in range(n_steps):
             phase = "pinch"
     elif mode == "pick" and t < 1.65:
         u = smooth((t - 1.15) / 0.50)
-        s_now = pinch_scale + 0.08 * u
+        s_now = pinch_scale + 0.04 * u
         target = pose_open + (pose_close - pose_open) * s_now
-        d_world = np.array([-0.035 - 0.004 * u, 0.0, -0.038 * u])
+        d_world = np.array([-0.035 + 0.008 * u, 0.0, -0.030 * u])
         phase = "pull_down"
     else:
-        target = (pose_open + (pose_close - pose_open) * (pinch_scale + 0.08)) if mode == "pick" else pose_open.copy()
-        d_world = np.array([-0.039 if mode == "pick" else -0.035, 0.0, -0.038 if mode == "pick" else 0.0])
+        target = (pose_open + (pose_close - pose_open) * (pinch_scale + 0.04)) if mode == "pick" else pose_open.copy()
+        d_world = np.array([-0.027 if mode == "pick" else -0.035, 0.0, -0.030 if mode == "pick" else 0.0])
         phase = "hold" if mode == "pick" else "retreat"
 
     target[0:3] = R_MOUNT.T @ d_world

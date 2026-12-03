@@ -1,12 +1,4 @@
 """Render AX50 fruit-02 video (with breakable stem capsule) and force curves."""
-
-# Resolve this checkout, not the original experiment machine.
-from pathlib import Path as _EvoPath
-import sys as _evo_sys
-_EVOLUTION_ROOT = next(p for p in _EvoPath(__file__).resolve().parents if (p / 'scripts/unpack_ax50.py').is_file())
-_evo_sys.path.insert(0, str(_EVOLUTION_ROOT))
-from portable_runtime import bootstrap as _evo_bootstrap
-_evo_bootstrap()
 from pathlib import Path
 import csv
 import subprocess
@@ -16,7 +8,7 @@ import mujoco as mj
 import trimesh
 from scipy.spatial.transform import Rotation as R
 
-ROOT = Path((str(_EVOLUTION_ROOT)))
+ROOT = Path("/home/zjh/Evolution_PC")
 pkg = ROOT / "outputs/ax50_visualskin_v3_0_0"
 sys.path[:0] = [str(pkg), str(pkg / "tools")]
 import ax50_visualskin  # noqa: F401
@@ -34,6 +26,7 @@ thumb_N = z["thumb_N"]
 index_N = z["index_N"]
 names = list(z["body_names"])
 i_fr = names.index("fruit")
+i_stem = names.index("stem") if "stem" in names else None
 skin = VisualSkin("left", names, device="cpu")
 m = mj.MjModel.from_xml_path(str(OUT / "fruit_clean.xml"))
 soft_tri = z["tri"]
@@ -81,7 +74,11 @@ for i in range(0, len(times), 2):
     fq = poses[i, i_fr, 3:]
     rmat = R.from_quat(fq).as_matrix()
     fv = fv0 @ rmat.T + fp
-    end_pt = fp + rmat @ np.array([0.0, 0.0, 0.014]) if attached[i] else ANCHOR + np.array([0.0, 0.0, -0.025])
+    if i_stem is not None:
+        sp = poses[i, i_stem, :3]; sq = poses[i, i_stem, 3:]
+        end_pt = sp + R.from_quat(sq).apply(np.array([0.0, 0.0, -0.028]))
+    else:
+        end_pt = fp + rmat @ np.array([0.0, 0.0, 0.014]) if attached[i] else ANCHOR + np.array([0.0, 0.0, -0.025])
     sv, sf = make_stem_mesh(end_pt)
     v_skin, f_skin = skin.update(poses[i])
     meshes = [

@@ -2,20 +2,12 @@
 
 from __future__ import annotations
 
-# Resolve this checkout, not the original experiment machine.
-from pathlib import Path as _EvoPath
-import sys as _evo_sys
-_EVOLUTION_ROOT = next(p for p in _EvoPath(__file__).resolve().parents if (p / 'scripts/unpack_ax50.py').is_file())
-_evo_sys.path.insert(0, str(_EVOLUTION_ROOT))
-from portable_runtime import bootstrap as _evo_bootstrap, parse_scene_xml as _evo_parse_xml
-_evo_bootstrap()
-
 import os
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-ROOT = Path((str(_EVOLUTION_ROOT)))
+ROOT = Path('/home/zjh/Evolution_PC')
 sys.path.insert(0, str(ROOT / 'outputs/ax50_visualskin_v3_0_0'))
 sys.path.insert(0, str(ROOT / 'scripts/nov20/ax50_keys17'))
 
@@ -128,7 +120,7 @@ def clean_latch_xml(src=SRC_XML, dst=CLEAN_XML):
     """Strip legacy hand_111 subtree/actuators/contact pairs, keep box/lid/bolt."""
     src = Path(src)
     dst = Path(dst)
-    tree = _evo_parse_xml(src)
+    tree = ET.parse(src)
     root = tree.getroot()
 
     removed = {}

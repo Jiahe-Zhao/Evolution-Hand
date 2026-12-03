@@ -1,5 +1,3 @@
-2026-12-03 最新刚体触觉手左右手结果见 [本轮正反例验收](TASK16_AX50_RIGID_20261203.md)。下文保留旧软体结果。
-
 # 16 拨闩开盖：AX50固定初态通过
 更新：2026-11-25。当前结果：完整 4.10 s 物理轨迹通过；未验证随机初态或实机。
 
@@ -13,4 +11,4 @@
 |手先拨闩再开盖（`hand` 正例）|食指拨动滑闩，1.44 s 退过 8 mm（解锁前最大开角 0.19° <3°），终态滑闩 15.69 mm；随后食指勾住拉环配合屈指与腕部缩回补偿上拉，3.13 s 首次达到 60°；最大开角 98.10°，末帧 98.03°，全程有限。**通过**|
 
 - 证据：`outputs/nov20/ax50_latch16/` 下 `hand.mp4`、`direct.mp4`（左：AX50 完整场景；右：同帧隐藏手显示机构）、`hand_curves.png`、`direct_curves.png`、`verify_result.json`、`object_probe.json`、`hand_trace.csv`、`direct_trace.csv`、`hand_contacts.csv`、`direct_contacts.csv`、`hand.npz`、`direct.npz`。
-- 脚本：`scripts/nov20/ax50_latch16/` 下 `latch_runtime.py`、`object_probe.py`、`run_latch16.py`、`render_latch16.py`；使用 `.venv/bin/python` 运行。
+- 脚本：`scripts/nov20/ax50_latch16/` 下 `latch_runtime.py`、`object_probe.py`、`run_latch16.py`、`render_latch16.py`；使用 `/home/zjh/Evolution_PC_flip/IsaacLab3/.venv/bin/python` 运行。
