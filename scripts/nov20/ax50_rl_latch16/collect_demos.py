@@ -1,12 +1,18 @@
 """Parallel auto-collector for diverse, physics-verified AX50 RigidTactile Latch16 demos."""
+import argparse
 import json
 import multiprocessing as mp
-import os
+import sys
 import time
 from pathlib import Path
 import numpy as np
 
-OUT_DIR = Path('/home/zjh/Evolution_PC/outputs/nov20/ax50_rl_latch16')
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+ROOT = SCRIPT_DIR.parents[2]
+DEFAULT_OUT_DIR = ROOT / 'outputs' / 'nov20' / 'ax50_rl_latch16_fixed_20261204'
 
 
 def smooth(u):
@@ -41,7 +47,7 @@ def build_waypoints(init_tip, rng):
 
 
 def worker_collect(args):
-    worker_id, n_target, seed_base = args
+    worker_id, n_target, seed_base, max_steps = args
     from latch16_env import Latch16TactileEnv
 
     env = Latch16TactileEnv(
@@ -49,7 +55,7 @@ def worker_collect(args):
         device='cuda:0',
         control_dt=0.02,
         sim_dt=0.00025,
-        max_steps=280,
+        max_steps=max_steps,
         use_tactile=True,
         randomize=True,
         rand_xyz_m=0.015,
@@ -149,19 +155,33 @@ def worker_collect(args):
 
 
 def main():
+    parser = argparse.ArgumentParser(description='Collect physics-verified latch16 demos.')
+    parser.add_argument('--out-dir', default=str(DEFAULT_OUT_DIR))
+    parser.add_argument('--workers', type=int, default=6)
+    parser.add_argument('--per-worker', type=int, default=6)
+    parser.add_argument('--seed', type=int, default=42)
+    parser.add_argument('--max-steps', type=int, default=280)
+    args = parser.parse_args()
+
+    out_dir = Path(args.out_dir)
     t0 = time.perf_counter()
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    n_workers = int(os.environ.get('N_WORKERS', '6'))
-    per_worker = int(os.environ.get('PER_WORKER', '6'))  # 6 * 6 = 36 diverse passing demos!
+    out_dir.mkdir(parents=True, exist_ok=True)
     ctx = mp.get_context('spawn')
-    with ctx.Pool(processes=n_workers) as pool:
-        results = pool.map(worker_collect, [(w, per_worker, 42) for w in range(n_workers)])
+    with ctx.Pool(processes=args.workers) as pool:
+        results = pool.map(
+            worker_collect,
+            [(w, args.per_worker, args.seed, args.max_steps) for w in range(args.workers)],
+        )
 
     all_eps = []
     total_attempts = 0
     for eps, att in results:
         all_eps.extend(eps)
         total_attempts += att
+
+    if not all_eps:
+        print('No demos passed physical acceptance; nothing written.', flush=True)
+        return 1
 
     obs_cat = np.concatenate([e['obs'] for e in all_eps], axis=0)
     act_cat = np.concatenate([e['act'] for e in all_eps], axis=0)
@@ -170,7 +190,7 @@ def main():
     done_cat = np.concatenate([e['done'] for e in all_eps], axis=0)
     ep_lens = np.asarray([len(e['obs']) for e in all_eps], dtype=np.int32)
 
-    out_npz = OUT_DIR / 'demos_latch16.npz'
+    out_npz = out_dir / 'demos_latch16.npz'
     np.savez_compressed(
         out_npz,
         obs=obs_cat,
@@ -191,11 +211,14 @@ def main():
         'wall_s': round(time.perf_counter() - t0, 1),
         'mu_range': [min(e['mu'] for e in all_eps), max(e['mu'] for e in all_eps)],
         'min_max_lid_deg': min(e['max_lid_deg'] for e in all_eps),
+        'max_steps': args.max_steps,
+        'seed': args.seed,
     }
-    (OUT_DIR / 'demos_summary.json').write_text(json.dumps(summary, indent=2))
+    (out_dir / 'demos_summary.json').write_text(json.dumps(summary, indent=2))
     print('=== DEMO COLLECTION COMPLETE ===')
     print(json.dumps(summary, indent=2), flush=True)
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

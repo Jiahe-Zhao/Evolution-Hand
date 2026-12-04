@@ -1,0 +1,38 @@
+{
+  "episodes": 1,
+  "success_rate": 0.0,
+  "task_success_rate": 0.0,
+  "physical_fail_rate": 1.0,
+  "unlock_rate": 0.0,
+  "timeout_rate": 0.0,
+  "mean_return": -20.105762751328164,
+  "mean_steps": 19.0,
+  "n": 1,
+  "results": [
+    {
+      "success": false,
+      "task_success": false,
+      "physical_ok": false,
+      "unlocked_ever": false,
+      "lid_deg": 0.0,
+      "bolt_mm": 0.0,
+      "return": -20.105762751328164,
+      "max_penetration_mm": 0.4329935610294342,
+      "max_self_contact_N": 1.2709712982177734,
+      "max_hand_contact_N": 1.2709712982177734,
+      "hold_duration_s": 0.0,
+      "steps": 19,
+      "timeout": false,
+      "reasons": [
+        "self_contact",
+        "not_unlocked",
+        "hold",
+        "lid_angle"
+      ]
+    }
+  ],
+  "checkpoint": "/home/zjh/Evolution_PC/outputs/nov20/ax50_rl_latch16/tactile_dapg_v2/best_policy.pt",
+  "seed": 12345,
+  "rand_xyz_mm": 15.0,
+  "acceptance": null
+}

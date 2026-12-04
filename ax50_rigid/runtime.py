@@ -198,21 +198,45 @@ class HandRuntime(SoftHandRuntime):
         c.rigid_contact_shape0.assign(s0);c.rigid_contact_shape1.assign(s1);c.force.assign(force)
         c.rigid_contact_point0.assign(p0);c.rigid_contact_point1.assign(p1);c.rigid_contact_normal.assign(normals)
 
-    def advance(self,duration=.01,dt=.00025):
+    def advance(self,duration=.01,dt=.00025,substep_hook=None):
         count=round(duration/dt)
         if count<1 or abs(count*dt-duration)>1e-9:raise ValueError('duration must be a positive integer multiple of dt')
         self.peak_rigid_load.zero_();self.force_impulse.zero_();self.load_impulse.zero_();self._tactile_window_duration=0.;start=self.time
+        # A hook may launch extra kernels after every physics substep (auditing).
+        # It must not synchronise the device, otherwise CUDA graph capture fails.
+        hook_key=None
+        if substep_hook is not None:
+            hook_key=(getattr(substep_hook,'__func__',substep_hook),getattr(substep_hook,'__self__',None))
         if str(self.device)=='cpu':
-            for _ in range(count):self.step(dt)
+            for _ in range(count):
+                self.step(dt)
+                if substep_hook is not None:substep_hook()
         else:
             remaining=count
-            if self._advance_graph is None or getattr(self,'_advance_dt',None)!=dt:
-                if count<2:self.step(dt);return
-                self.step(dt);self.step(dt);remaining-=2
-                with wp.ScopedCapture(device=self.device) as cap:self.step(dt);self.step(dt)
-                self._advance_graph=cap.graph;self._advance_dt=dt
+            cached=(self._advance_graph is not None and getattr(self,'_advance_dt',None)==dt
+                    and getattr(self,'_advance_hook_key',None)==hook_key)
+            if not cached:
+                if count<2:
+                    self.step(dt)
+                    if substep_hook is not None:substep_hook()
+                    self.time=start+duration;self._tactile_window_duration=duration
+                    return
+                self.step(dt)
+                if substep_hook is not None:substep_hook()
+                self.step(dt)
+                if substep_hook is not None:substep_hook()
+                remaining-=2
+                with wp.ScopedCapture(device=self.device) as cap:
+                    self.step(dt)
+                    if substep_hook is not None:substep_hook()
+                    self.step(dt)
+                    if substep_hook is not None:substep_hook()
+                self._advance_graph=cap.graph;self._advance_dt=dt;self._advance_hook_key=hook_key
             for _ in range(remaining//2):wp.capture_launch(self._advance_graph)
-            if remaining%2:self.step(dt);self._advance_graph=None
+            if remaining%2:
+                self.step(dt)
+                if substep_hook is not None:substep_hook()
+                self._advance_graph=None
         self.time=start+duration;self._tactile_window_duration=duration
 
     def rigid_tactile(self):

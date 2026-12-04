@@ -1,0 +1,19 @@
+{
+  "side": "left",
+  "stats": [
+    0.4607745110988617,
+    0.0,
+    1.0260058641433716,
+    0.0,
+    14.839698791503906,
+    1.1339634656906128
+  ],
+  "verdict": {
+    "passed": true,
+    "physical_ok": true,
+    "task_success": true,
+    "reasons": [],
+    "physical_reasons": [],
+    "task_reasons": []
+  }
+}
