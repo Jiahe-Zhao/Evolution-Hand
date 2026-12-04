@@ -1,0 +1,27 @@
+# 历史 MD 归档
+
+保留完整正文、原路径占位和逐文件 SHA256。活动接口说明、十二月更新及代码/模型/checkpoint未动。
+
+- `BC_PPO_REUSE_20261022.md`
+- `DERL方法与参数参考_20261024.md`
+- `docs/AX50_SYNC_20261125.md`
+- `docs/TASK07_AX50_CLOSE_BOTH_20261127.md`
+- `docs/TASK07_AX50_CONTACT_CONTROL_20261127.md`
+- `docs/TASK07_AX50_CONTACT_FIX_20261128.md`
+- `docs/TASK07_AX50_COORDINATED_20261127.md`
+- `docs/TASK07_AX50_EARLY_LIFT_20261127.md`
+- `docs/TASK07_AX50_FIXED_CONTACT_GRASP_20261128.md`
+- `docs/TASK07_AX50_FRICTION_MONITOR_20261127.md`
+- `docs/TASK07_AX50_INDEX_CURL_20261127.md`
+- `docs/TASK07_AX50_INWARD_20261127.md`
+- `docs/TASK07_AX50_LIFT_COMPENSATED_20261127.md`
+- `docs/TASK07_AX50_MASS_20261127.md`
+- `docs/TASK07_AX50_PAD_CALIBRATION_20261127.md`
+- `docs/TASK07_AX50_REPOSITION_20261127.md`
+- `docs/TASK07_AX50_VECTOR_LOWER_20261127.md`
+- `docs/paired_wrist6_validation_20261114.md`
+- `parallel_worker_update_20261001.md`
+- `training_recovery_plan_20261007.md`
+- `机械手进化搜索与算力规划_20261024.md`
+
+原正文 119575 字节；压缩包 64067 字节；正文占位及归档合计 79117 字节（不含此索引）。

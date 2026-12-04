@@ -1,0 +1,107 @@
+[
+  {
+    "path": "BC_PPO_REUSE_20261022.md",
+    "bytes": 1861,
+    "sha256": "7e5c568d1210ba6ccb320a08b31ed67e06bf405f10d87d19f701e2259c862534"
+  },
+  {
+    "path": "DERL方法与参数参考_20261024.md",
+    "bytes": 5122,
+    "sha256": "b4f6f73dba3b95e4e515dadea8d8da8abf876a62194fd098fcf12133b4f06d0d"
+  },
+  {
+    "path": "docs/AX50_SYNC_20261125.md",
+    "bytes": 926,
+    "sha256": "eff77c43a70d84ba79503ed22af31e704a1dafbc11fee78ab83b209c95f25130"
+  },
+  {
+    "path": "docs/TASK07_AX50_CLOSE_BOTH_20261127.md",
+    "bytes": 1437,
+    "sha256": "8bb5407acc9fe41fa8aa86c76bc4da38b93b12705580b1b7a5c8ad1ed1b0e2b4"
+  },
+  {
+    "path": "docs/TASK07_AX50_CONTACT_CONTROL_20261127.md",
+    "bytes": 8464,
+    "sha256": "31d99f750aa40ddc4dd0a4602d864f0f37ff8ef5c4a317b59d221bfbfe51f61b"
+  },
+  {
+    "path": "docs/TASK07_AX50_CONTACT_FIX_20261128.md",
+    "bytes": 6670,
+    "sha256": "08d384b87b8d621703ca52cfbc5d6ba36370c59a71a53e269a0625d9a755377e"
+  },
+  {
+    "path": "docs/TASK07_AX50_COORDINATED_20261127.md",
+    "bytes": 2385,
+    "sha256": "d1269f514e621efb14327035d1ddf344f50f0224e2a8bc22a5c59f40f9f68598"
+  },
+  {
+    "path": "docs/TASK07_AX50_EARLY_LIFT_20261127.md",
+    "bytes": 2760,
+    "sha256": "69390430e2079df91bc4692f94afcba306047e9c7a86134c39ee673d7d046b89"
+  },
+  {
+    "path": "docs/TASK07_AX50_FIXED_CONTACT_GRASP_20261128.md",
+    "bytes": 5482,
+    "sha256": "51dfa90ee9e15fe4f51543b30dffe96d0c52c3c9cf7be1a5438694d59d6458d2"
+  },
+  {
+    "path": "docs/TASK07_AX50_FRICTION_MONITOR_20261127.md",
+    "bytes": 3069,
+    "sha256": "2f867dcaa159fabc615d119fa30c0549d6de35d9306fb0f95aabffbd5d287225"
+  },
+  {
+    "path": "docs/TASK07_AX50_INDEX_CURL_20261127.md",
+    "bytes": 1235,
+    "sha256": "4a9e04be358b56890eb98d3f2bfad80e418e77762d35b99dc47c5ea06fe500cd"
+  },
+  {
+    "path": "docs/TASK07_AX50_INWARD_20261127.md",
+    "bytes": 4080,
+    "sha256": "2e42b26cbc987f9fa317ee780c5bb25cede2a45c3aeac9a76b2768d3c935aa32"
+  },
+  {
+    "path": "docs/TASK07_AX50_LIFT_COMPENSATED_20261127.md",
+    "bytes": 1704,
+    "sha256": "f572807a70eb3a0321fb45982f466e39a835affb84e3eaaece692a4bd8af0b20"
+  },
+  {
+    "path": "docs/TASK07_AX50_MASS_20261127.md",
+    "bytes": 2584,
+    "sha256": "7e45ad789b5de78ca68633ed942c1f8244a752d1453f24b200624fd9712f3053"
+  },
+  {
+    "path": "docs/TASK07_AX50_PAD_CALIBRATION_20261127.md",
+    "bytes": 4910,
+    "sha256": "3763d9983ee7677d172bc1dd0a3f0d2e3cb3ea45f72d146d62db7db8c4f6153f"
+  },
+  {
+    "path": "docs/TASK07_AX50_REPOSITION_20261127.md",
+    "bytes": 887,
+    "sha256": "dfa8012a3a1940b3a80b30a3b3c521255065c043983cbd08a6ca18d98962232e"
+  },
+  {
+    "path": "docs/TASK07_AX50_VECTOR_LOWER_20261127.md",
+    "bytes": 1468,
+    "sha256": "4756b517570142b93e30111e9ad099b03bb9bf8a959de9ec191c832a11ebeef6"
+  },
+  {
+    "path": "docs/paired_wrist6_validation_20261114.md",
+    "bytes": 1001,
+    "sha256": "88e2f1cfdd70e68e594b0e9ab6df51e51948bb46270cf49b743ccf71f21e6d5f"
+  },
+  {
+    "path": "parallel_worker_update_20261001.md",
+    "bytes": 23087,
+    "sha256": "cee87b02c9a5e1992f3ab9554efd0c89131b3b84391c8a4b3357dda07339f0a7"
+  },
+  {
+    "path": "training_recovery_plan_20261007.md",
+    "bytes": 29311,
+    "sha256": "bd0afd39af64b4517cb39c67e34d75ab463f38d21ace5708eb00764ba6347b00"
+  },
+  {
+    "path": "机械手进化搜索与算力规划_20261024.md",
+    "bytes": 11132,
+    "sha256": "ed2edfe7aafe44da0186e6282c5f9eb62205f48ce15a8a3ad83f7ca9e63950fe"
+  }
+]

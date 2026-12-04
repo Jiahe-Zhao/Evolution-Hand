@@ -1,5 +1,7 @@
 # Evolution Hand
 
+当前状态与阅读入口：[项目简报](docs/CURRENT_STATUS.md)。历史正文按需查看压缩归档。
+
 Evolution Hand is the baseline repository for hand morphology evolution, multi-task evaluation, and Isaac Lab task integration. This repo keeps the reusable source code, robot descriptions, and slot overrides that should be shared across different compute nodes.
 
 ## 刚体＋触觉版本（2026-11-30）
