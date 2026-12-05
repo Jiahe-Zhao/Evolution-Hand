@@ -1,0 +1,92 @@
+{
+  "left_transfer_collisionfix_result": {
+    "passed": false,
+    "stop": "time_limit",
+    "seconds": 11.999999999999789,
+    "max_stationary_hold_s": 0.060000000000000005,
+    "substep_max_penetration_mm": 0.715233896459895,
+    "actual_final_dx_mm": -1.3397634029388428,
+    "goal_error_mm": 51.35457311119413
+  },
+  "right_transfer_collisionfix_result": {
+    "passed": false,
+    "stop": "time_limit",
+    "seconds": 11.999999999999789,
+    "max_stationary_hold_s": 0.4000000000000002,
+    "substep_max_penetration_mm": 0.7089342545911087,
+    "actual_final_dx_mm": 4.353612899780273,
+    "goal_error_mm": 45.648273458206326
+  },
+  "left_transfer_collisionfix_hold10_result": {
+    "passed": false,
+    "stop": "lift_trial_ended",
+    "seconds": 39.25000000000076,
+    "max_stationary_hold_s": 0.20000000000000004,
+    "substep_max_penetration_mm": 0.7201705423711163,
+    "actual_final_dx_mm": -3.0773282051086426,
+    "goal_error_mm": 53.10484014850271
+  },
+  "right_transfer_collisionfix_hold10_result": {
+    "passed": false,
+    "stop": "carry_contact_lost",
+    "seconds": 24.710000000001063,
+    "max_stationary_hold_s": 10.009999999999831,
+    "substep_max_penetration_mm": 0.7233384889629947,
+    "actual_final_dx_mm": 40.180267333984375,
+    "goal_error_mm": 9.833838613119916
+  },
+  "left_transfer_collisionfix_hold10_v2_result": {
+    "passed": false,
+    "stop": "lift_trial_ended",
+    "seconds": 39.25000000000076,
+    "max_stationary_hold_s": 0.20000000000000004,
+    "substep_max_penetration_mm": 0.7215796166623492,
+    "actual_final_dx_mm": -3.0821785926818848,
+    "goal_error_mm": 53.11050897330163
+  },
+  "right_transfer_collisionfix_hold10_v2_result": {
+    "passed": true,
+    "stop": "transfer_complete",
+    "seconds": 32.950000000002014,
+    "max_stationary_hold_s": 10.009999999999831,
+    "substep_max_penetration_mm": 0.7226909519291481,
+    "actual_final_dx_mm": 50.598941802978516,
+    "goal_error_mm": 0.6799005834747446
+  },
+  "left_transfer_collisionfix_hold10_v3_result": {
+    "passed": false,
+    "stop": "lift_trial_ended",
+    "seconds": 39.25000000000076,
+    "max_stationary_hold_s": 0.10999999999999999,
+    "substep_max_penetration_mm": 0.7202603757666356,
+    "actual_final_dx_mm": -3.902606725692749,
+    "goal_error_mm": 53.989049219027805
+  },
+  "right_transfer_collisionfix_hold10_v3_result": {
+    "passed": false,
+    "stop": "lift_trial_ended",
+    "seconds": 39.51000000000071,
+    "max_stationary_hold_s": 0.11999999999999998,
+    "substep_max_penetration_mm": 0.7202528755276666,
+    "actual_final_dx_mm": -3.7195310592651367,
+    "goal_error_mm": 53.78812120789499
+  },
+  "left_transfer_collisionfix_mirrorright_result": {
+    "passed": false,
+    "stop": "lift_trial_ended",
+    "seconds": 39.39000000000073,
+    "max_stationary_hold_s": 0.13999999999999999,
+    "substep_max_penetration_mm": 0.7207816383942764,
+    "actual_final_dx_mm": -3.7821383476257324,
+    "goal_error_mm": 53.85698383526776
+  },
+  "left_transfer_collisionfix_gate060_result": {
+    "passed": true,
+    "stop": "transfer_complete",
+    "seconds": 36.5500000000013,
+    "max_stationary_hold_s": 10.009999999999831,
+    "substep_max_penetration_mm": 0.7219915066347072,
+    "actual_final_dx_mm": 49.640811920166016,
+    "goal_error_mm": 0.4323827092648462
+  }
+}

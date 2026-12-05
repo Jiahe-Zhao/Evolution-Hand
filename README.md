@@ -97,3 +97,7 @@ bash scripts/push_main_to_github.sh Jiahe-Zhao Evolution-Hand
 - The current imported baseline came from `/home/zjh/Evolution_PC` on `100.81.86.51`.
 - The original remote directory contained large experiment logs under `evolution_tasks/logs`, which are intentionally excluded from version control.
 - For multi-node collaboration details, see `docs/WORKER_WORKFLOW.md`.
+
+## Mineral v3 独立样机：抓石子复测
+
+左右手完成夹紧、抬升、10 秒保持、50 mm 搬运、放下与撤离，自碰撞和 0.8 mm 穿透门槛保留；不替换基准手。[结果、正常速度视频、原始记录及复现命令](docs/MINERAL_V3_PEBBLE_COLLISIONFIX_20261205.md)。

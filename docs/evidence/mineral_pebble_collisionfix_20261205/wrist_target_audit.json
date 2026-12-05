@@ -1,0 +1,26 @@
+{
+  "left": {
+    "wrist_target_range": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrist_target_constant": true,
+    "hold_frames": 1001
+  },
+  "right": {
+    "wrist_target_range": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrist_target_constant": true,
+    "hold_frames": 1001
+  }
+}
