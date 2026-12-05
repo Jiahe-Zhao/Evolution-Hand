@@ -61,15 +61,16 @@ for side in (['left','right'] if args.side=='both' else [args.side]):
  axes[3].plot(t,vals('lateral_mm'),label=side+' displacement')
  axes[3].plot(t,vals('goal_error_mm'),'--',label=side+' goal error')
  axes[4].plot(t,vals('withdrawal_mm'),label=side+' finger withdrawal')
+ axes[0].axhline(meta["grip_gate_each_finger_N"], color="tab:blue" if side=="left" else "tab:orange", ls=":", label=side+" lift gate")
  for event in meta['phase_events']:
   for ax in axes:ax.axvline(event['time_s'],color='gray',alpha=.3)
-  axes[0].text(event['time_s'],.95,event['phase'],rotation=90,va='top',fontsize=7,transform=axes[0].get_xaxis_transform())
+  axes[0].text(event['time_s'],.95 if side=='left' else .72,side+' '+event['phase'],rotation=90,va='top',fontsize=7,transform=axes[0].get_xaxis_transform())
  if meta.get('wrist_freeze_time_s') is not None:
   for ax in axes:ax.axvline(meta['wrist_freeze_time_s'],ls='--',color='tab:blue' if side=='left' else 'tab:orange',alpha=.55)
  if meta['lift_gate_started_s'] is not None:
   for ax in axes:ax.axvline(meta['lift_gate_started_s'],ls=':',color='tab:blue' if side=='left' else 'tab:orange',alpha=.65)
 for ax in axes:ax.legend();ax.grid(alpha=.25)
-axes[0].set_ylabel('Finger normal force (N)');axes[1].set_ylabel('Vertical force (N)');axes[1].axhline(.4905,color='black',ls=':',label='weight');axes[2].set_ylabel('Penetration (mm)');axes[3].set_ylabel('Lateral displacement (mm)');axes[4].set_xlabel('Physics time (s)');axes[4].set_ylabel('Withdrawal (mm)');axes[0].axhline(meta['grip_gate_each_finger_N'],color='black',ls=':',label='grip gate')
+axes[0].set_ylabel('Finger normal force (N)');axes[1].set_ylabel('Vertical force (N)');axes[1].axhline(.4905,color='black',ls=':',label='weight');axes[2].set_ylabel('Penetration (mm)');axes[3].set_ylabel('Lateral displacement (mm)');axes[4].set_xlabel('Physics time (s)');axes[4].set_ylabel('Withdrawal (mm)')
 fig.suptitle('Mineral v3 actual Newton pebble trial: '+args.mode)
 for ax in axes:ax.legend()
 fig.tight_layout();fig.savefig(OUT/('force_curves.png' if args.mode=='retarget' else args.mode+'_'+args.side+'_'+args.run_label+'_force_curves.png'),dpi=160)
