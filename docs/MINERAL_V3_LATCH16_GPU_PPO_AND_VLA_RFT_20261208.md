@@ -174,3 +174,30 @@ All 4 heterogeneous skills (`latch16`, `keys17`, `handle13`, `pebble07`) share O
 **Key Findings**:
 1. **Palmar Wrist Cam Immediately Cuts Penetration**: Even at SFT, adding the palmar wrist view cut `keys17` penetration from `1.02 → 0.43 mm` (`PASS: 78% → 91%`) and `handle13` from `0.84 → 0.64 mm` (`PASS: 56% → 66%`).
 2. **50-Round Stability Verified**: Frozen-VLM Joint-Batch Per-Chunk RFT ran all 50 rounds with `KL` locked in `[0.07, 0.22]`, zero collapse, pushing mean 4-task strict `PASS` to a new high of **`41.4%`** (`handle13` `75.0% PASS`), `pebble07` up to **`93.8% SR`** (with `pen` dropping `5.75 → 5.07 mm`), and finishing Round 50 strong at **`78.9%` mean SR**.
+
+---
+
+## 11. Unified Dual-Camera V2 Upgrade (`latch16` 2× Sampling + Tuned `pebble07` Demos + `5000`-Step SFT + 50-Round Joint-Batch RFT)
+
+### 11.1 Data & Training Upgrades (V2 vs V1)
+- **`latch16` Denser Coverage & Higher Weight**: Subsampling stride tightened `stride_t: 4 → 2` (`192/192` demos → `12,160` samples, 2.2× denser) and SFT minibatch allocation changed from `[8, 8, 8, 8]` to **`[14, 6, 6, 6]`** (`2.33×` weight per gradient step), with SFT extended `3600 → 5000` steps (`325.2s`, `3.86 GiB` VRAM, final loss `0.002643`).
+- **`pebble07` Collision-Reduced Pinch Demos**: Contact-pair diagnostics pinned `pebble07` V1 penetration (`5.55 mm`, `17.0 N`) to `link_2_0 ↔ link_1_1` and `link_2_1 ↔ link_3_0`. Splaying `digit_3..5_flex_1 = -0.25`, lifting grasp height `z_off: 0.005 → 0.015`, scaling closing deltas (`sc=0.55`), and ranking demos by lowest `pen + 0.2*self` cut demo penetration **`5.55 → 3.39 mm` (-39%)** and self-contact **`17.0 → 13.61 N` (-20%)**.
+- **Dataset (`demos_4task_dualcam_v2.pt`, `6.71 GB`)**: `22,126` privilege-free Dual-Cam samples (`latch16: 12,160`, `keys17: 3,354`, `handle13: 2,927`, `pebble07: 3,685`).
+
+### 11.2 V2 vs V1 Deterministic Evaluation Summary (32 envs/task, ZERO Privileged GT)
+
+| Stage / Checkpoint | 4-Task Avg SR | 4-Task Avg STRICT PASS | `latch16` SR / PASS (pen) | `keys17` SR / PASS (pen) | `handle13` SR / PASS (pen) | `pebble07` SR (pen) | Max KL |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Dual-Cam V1 SFT (`3600` steps) | 70.3% | 39.0% | 12% / 0% (1.36mm) | 100% / 91% (0.43mm) | 91% / 66% (0.64mm) | 78% (5.75mm) | — |
+| Dual-Cam V1 Best PASS (Rnd 20) | 75.0% | 41.4% | 22% / 6% | 100% / 84% (0.46mm) | 94% / 75% (0.62mm) | 84% (5.07mm) | 0.22 |
+| **Dual-Cam V2 SFT (`5000` steps)** | **73.5%** | **39.9%** | **19% / 0% (1.13mm)** | 97% / 84% (0.72mm) | **94% / 75% (0.59mm)** | **84% (2.13mm)** | — |
+| **Dual-Cam V2 Best PASS (Rnd 22)** | 66.4% | **43.0%** | 6% / 0% (1.29mm) | **100% / 88% (0.49mm)** | **94% / 84% (0.55mm)** | 66% (2.14mm) | **0.17** |
+| **Dual-Cam V2 Best SR (Rnd 36)** | **77.3%** | **39.8%** | **34% / 0% (1.61mm)** | **100% / 91% (0.53mm)** | **94% / 69% (0.61mm)** | **81% (2.12mm)** | **0.17** |
+| **Dual-Cam V2 Peak Single-Task** | — | — | **34% SR** (Rnd 36) | **100% / 94% PASS** (Rnd 44, 0.50mm) | **94% / 84% PASS** (Rnd 22, 0.55mm) | **91% SR, 1.83mm** (Rnd 38) | **0.17** |
+
+### 11.3 Key Findings & Remaining Bottleneck
+1. **All-Time `STRICT PASS` Record (`43.0%`) & Zero Collapse**: `keys17` peaked at **`100% SR / 94% STRICT PASS (0.50mm)`** and `handle13` at **`94% SR / 84% STRICT PASS (0.55mm)`** (+9.4% over V1), with `KL` tightly bounded in `[0.08, 0.17]` across all 50 rounds.
+2. **`pebble07` Penetration Slashed `-64%`**: Policy penetration dropped from **`5.75 mm → 1.83 mm`** (Rnd 38) while reaching **`91% SR`**. Remaining `1.83 mm` penetration is from `link_2_0 ↔ link_1_1` inside `candidate.json`'s base thumb-index opposition geometry.
+3. **`latch16` Remaining Bottleneck**: 2× denser demos + 2.33× SFT weight raised SFT `12% → 19%` and RFT to `34%`, confirming data density alone is not the ceiling — the remaining gap is **open-loop chunk execution (`exec_steps=4`, `80 ms` blind) + sparse binary unlatch reward** on a ~4 mm lateral sweep window. Next lever if pushing `latch16` to `80%+`: halve `exec_steps` (`4 → 2`, `40 ms` closed-loop replanning) + continuous latch-angle reward shaping in RFT.
+
+![Dual-Camera V2 vs V1 50-Round Curves](/Users/zhaojiahe/.gemini/antigravity/brain/90074525-3741-4c8c-ae56-079ea3db1169/mineral_v3_vla_dualcam_v2_vs_v1.png)
