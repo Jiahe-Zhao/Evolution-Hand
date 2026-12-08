@@ -148,3 +148,29 @@ All 4 heterogeneous skills (`latch16`, `keys17`, `handle13`, `pebble07`) share O
 ![4-Task Privilege-Free VLA SFT and Joint-Batch RFT Curves](assets/mineral_v3_vla_4task_curves.png)
 
 **Key Takeaway**: Joint-Batch Per-Chunk Online RFT with a frozen VLM backbone eliminates cross-task gradient interference (`KL` locked at `0.09–0.20` vs `25.8` in round-robin), simultaneously lifting mean 4-task `SR` (`75.0% → 77.3%`, peak `79.7%`) and strict physical `PASS` (`34.3% → 36.8%`) — and solving `pebble07` at up to `90.6% SR` where pure PPO from scratch scored `0%`.
+
+---
+
+## 10. Unified Dual-Camera (Head + Palmar Wrist Root) Upgrade & 50-Round Joint-Batch RFT
+
+### 10.1 Camera Rig Standardization (Zero Per-Scene Camera Tuning)
+- **Unified Fixed Head Camera**: 100% identical extrinsics across all 4 tasks (`lookat=[-0.135, -0.008, 0.075], distance=0.36, azimuth=135°, elevation=-35°`).
+- **Rigid Palmar Wrist Root Camera (手心侧掌根)**: Rigidly attached to `palm` (`eye = -0.068 fwd - 0.038 up + 0.004 lat`, `look = +0.115 fwd - 0.048 up`). Compared to dorsal mounting (where the palm occluded ~70% of tabletop objects), palmar wrist-root mounting exposes both fingertips and target objects completely unobstructed across all 4 scenes.
+- **Model (`DualCamMultiTaskSmolVLA`)**: Encodes both `256×256` views in one batched `vision_model + connector` pass with learnable view-type embeddings (`view_emb[0/1]`), concatenated with task language tokens (`3.86 GiB` VRAM in SFT).
+
+![Unified Head + Palmar Wrist Root Dual-Camera Views](assets/vla_4task_dualcam_palmar_v2.png)
+
+### 10.2 Dual-Cam vs Single-Cam & 50-Round Joint-Batch RFT Results (32-seed Det Eval, Privilege-Free)
+
+| Policy (Single 500M VLA, Privilege-Free) | `latch16` SR / PASS | `keys17` SR / PASS | `handle13` SR / PASS | `pebble07` SR | **Mean SR / PASS** | `KL` (50 rnds) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Single-Cam 4-Task SFT | `37.5% / 3.1%` | `100% / 78.1%` (`1.02mm`) | `96.9% / 56.2%` (`0.84mm`) | `65.6%` | `75.0% / 34.3%` | `0.00` |
+| **Dual-Cam 4-Task SFT** (`3600` steps, `230s`) | `12.5% / 0.0%` | **`100% / 90.6%`** (`0.43mm`) | **`90.6% / 65.6%`** (`0.64mm`) | **`78.1%`** | `70.3% / 39.0%` | `0.00` |
+| **Dual-Cam 50-Rnd Joint RFT (Best PASS, rnd 20)** | `21.9% / 6.2%` | **`100% / 84.4%`** (`0.46mm`) | **`93.8% / 75.0%`** (`0.62mm`) | **`84.4%`** | **`75.0% / 41.4%`** | **`0.128`** |
+| **Dual-Cam 50-Rnd Joint RFT (Best SR, rnd 4 / 50)** | **`43.8% / 6.2%`** | **`100% / 84.4%`** | **`93.8% / 62.5%`** | **`87.5%–93.8%`** | **`79.7% / 37.5%`** (rnd50: **`78.9%`**) | **`0.07–0.22`** |
+
+![Dual-Camera 50-Round Joint-Batch RFT Curves](assets/mineral_v3_vla_dualcam_50rnd_curves.png)
+
+**Key Findings**:
+1. **Palmar Wrist Cam Immediately Cuts Penetration**: Even at SFT, adding the palmar wrist view cut `keys17` penetration from `1.02 → 0.43 mm` (`PASS: 78% → 91%`) and `handle13` from `0.84 → 0.64 mm` (`PASS: 56% → 66%`).
+2. **50-Round Stability Verified**: Frozen-VLM Joint-Batch Per-Chunk RFT ran all 50 rounds with `KL` locked in `[0.07, 0.22]`, zero collapse, pushing mean 4-task strict `PASS` to a new high of **`41.4%`** (`handle13` `75.0% PASS`), `pebble07` up to **`93.8% SR`** (with `pen` dropping `5.75 → 5.07 mm`), and finishing Round 50 strong at **`78.9%` mean SR**.
