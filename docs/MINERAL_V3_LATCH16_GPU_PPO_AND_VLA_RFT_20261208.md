@@ -85,3 +85,30 @@ Open-loop vs closed-loop per-dimension attribution on `vla_sft.pt` (v5) revealed
   - Cached frozen VLM features; assigned penetration penalty (`> 0.60 mm`) strictly to the offending chunk and its preceding chunk (`c-1`), while retaining terminal `+SR / +PASS` credit.
   - **`KL` remained locked at `0.11–0.15`** across all 40 rounds (zero collapse).
   - **Best Checkpoint (`round 30`, `vla_rft_best.pt`)**: **`unl = 100.0%`, `SR = 100.0%` (32/32)**, `PASS = 6.2%` (up from `0.0%` baseline), `pen = 1.214 mm` (down to `1.022 mm` at rnd 15, best rollout `0.82 mm / 0.00 N` self-contact).
+
+---
+
+## 8. VLA Input Modality Audit, Visual Inspection & Sim2Real Roadmap
+
+### 8.1 Complete Input Specification (v6 `SmolVLM2-500M` Policy)
+
+| Modality | Shape / Dim | Details |
+| :--- | :--- | :--- |
+| **Vision (RGB)** | `224×224×3` (`uint8`) | Real-time MuJoCo GPU EGL single-view RGB → `SmolVLM2` (`vision_model → connector → text_model`) |
+| **Language** | Text tokens | Fixed task prompt tokenized via `AutoTokenizer`, concatenated with visual tokens |
+| **Proprioception** | `46D × 4 frames` (`stride=4`, `0.24 s`) | `q_can` (`31D`: 6-DOF wrist + 5-finger joints) + `tips` (`15D`: 5 fingertip positions via FK). Noisy `qd_can`, `time_left`, and `cur_target_can` removed |
+| **Tactile** | `32D × 4 frames` (`tanh`-bounded) | 8 hand contact bodies × `[fx, fy, fz, \|f\|]` from zero-copy GPU tactile kernel |
+| **Object Geometry (Privileged)** | `16D × 4 frames` | `bolt_pos` / `lid_pos` & index-tip offsets (`12D`) + `bolt_mm`, `lid_rad`, `unlocked_now`, `unlocked_ever` (`4D`) |
+
+*(Total state vector: `94D × 4 = 376D`, normalized with `obs_std.clamp(min=0.05)`.)*
+
+### 8.2 Visual Input Inspection & Training Curves
+
+![SmolVLM2-500M VLA RGB Input Strip](assets/vla_rgb_input_strip.png)
+
+![VLA v1-v6 SFT and Per-Chunk RFT Comparison](assets/mineral_v3_vla_rft_v6_curves.png)
+
+### 8.3 Key Findings & Next Steps for Sim2Real
+1. **Visual Contrast Bottleneck**: Framing is well-centered (hand, bolt, lid clearly visible at `224×224`), but default MuJoCo EGL rendering is dark monochrome grey-on-navy. Adding studio lighting and distinct hand/box/bolt/lid colors in `FastLatchEGLRenderer` will significantly improve pretrained SigLIP visual grounding.
+2. **Removing Privileged Object State (`16D`)**: Current v6 includes `16D` ground-truth object state. For pure Sim2Real observability, drop those `16D` to keep only `RGB + Language + q_can (31D) + tips (15D) + tanh(tactile) (32D)` (`78D × 4 = 312D`).
+3. **Pushing Strict Physical `PASS` (`< 0.8 mm`) from `6.2% → >80%`**: Either add `+2 mm` lid-lift clearance to natural waypoint demos before 2-min SFT + Per-Chunk RFT, or run extended Per-Chunk RFT (~150 rounds) with localized higher exploration `std` strictly inside the contact windows (`step 28–48`, `116–136`).
