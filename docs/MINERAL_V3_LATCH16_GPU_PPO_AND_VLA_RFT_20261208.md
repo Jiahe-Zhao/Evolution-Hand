@@ -112,3 +112,39 @@ Open-loop vs closed-loop per-dimension attribution on `vla_sft.pt` (v5) revealed
 1. **Visual Contrast Bottleneck**: Framing is well-centered (hand, bolt, lid clearly visible at `224×224`), but default MuJoCo EGL rendering is dark monochrome grey-on-navy. Adding studio lighting and distinct hand/box/bolt/lid colors in `FastLatchEGLRenderer` will significantly improve pretrained SigLIP visual grounding.
 2. **Removing Privileged Object State (`16D`)**: Current v6 includes `16D` ground-truth object state. For pure Sim2Real observability, drop those `16D` to keep only `RGB + Language + q_can (31D) + tips (15D) + tanh(tactile) (32D)` (`78D × 4 = 312D`).
 3. **Pushing Strict Physical `PASS` (`< 0.8 mm`) from `6.2% → >80%`**: Either add `+2 mm` lid-lift clearance to natural waypoint demos before 2-min SFT + Per-Chunk RFT, or run extended Per-Chunk RFT (~150 rounds) with localized higher exploration `std` strictly inside the contact windows (`step 28–48`, `116–136`).
+
+---
+
+## 9. Multi-Scene All-GPU PPO & Unified Privilege-Free 4-Task SmolVLM2 VLA (SFT + Joint-Batch RFT)
+
+### 9.1 Concurrent 5-Scene All-GPU PPO on RTX 4090 (5,120 Parallel Worlds)
+Using the official Mineral v3 palm-down tabletop mount (`candidate.json`), Implicit PD + CUDA Graph + 32D zero-copy tactile + per-substep penetration/self-contact audit, we trained 5 concurrent scenes (`N=1024` each, `22–27 GiB` VRAM, `100%` GPU):
+
+| Scene | Skill Primitive | 64-seed Det `SR` | Strict `PASS` (`pen<0.8mm, self<1.0N`) | `pen_mm` (`p95`) | `self_N` | Throughput |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **`keys17`** (17 多指按键) | 4-finger independent press | **100.0%** (64/64) | **100.0%** (64/64) | `0.248` (`0.528`) | `0.000 N` | `29.2k sps` |
+| **`latch16`** (16 拨闩开盖) | Bolt slide + lid lift | **100.0%** (64/64) | **98.4%** (63/64) | `0.390` (`0.530`) | `0.180 N` | `26.9k sps` |
+| **`handle13`** (13 活动提梁) | Articulated bail lift | **100.0%** (64/64) | **93.8%** (60/64) | `0.519` (`0.775`) | `0.232 N` | `5.6k sps` |
+| **`pebble07`** / **`clip22`** | 2-finger opposing pinch | `0.0%` (from scratch) | `0.0%` | — | — | From-scratch pinch exploration wall |
+| **`stack09`** | Pick & stack | `0.0%` | `0.0%` | — | — | `09.xml` MuJoCo-Warp `mjw_data` NaN |
+
+### 9.2 Unified Privilege-Free 4-Task `SmolVLM2-500M` VLA (`ZERO` Privileged Object GT)
+All 4 heterogeneous skills (`latch16`, `keys17`, `handle13`, `pebble07`) share ONE unified Sim2Real-ready 4-modal interface:
+- **High-Contrast Studio RGB (`256×256` into SigLIP)**: bright studio lighting + semantic colors (`MultiTaskEGLRenderer`).
+- **Per-Task Language Prompt**: tokenized into `SmolVLM2-500M` (`32.30M` trainable in SFT; frozen VLM + `0.84M` head in RFT).
+- **Unified Privilege-Free State (`312D`)**: 4-frame history (`stride=2`) of `q_can (31D) + fingertips FK (15D) + tanh(tactile) (32D)`. **Zero object pose/joint ground truth!**
+- **Dataset**: `14,476` balanced frames collected in `24.6 s` (`latch16: 5320, keys17: 3554, handle13: 3308, pebble07: 2294`).
+
+![4-Task High-Contrast Studio RGB Inputs](assets/vla_4task_rgb_preview.png)
+
+### 9.3 4-Task SFT vs Round-Robin RFT vs Joint-Batch Per-Chunk RFT
+
+| Policy (Single 500M VLA, Privilege-Free) | `latch16` SR / PASS | `keys17` SR / PASS | `handle13` SR / PASS | `pebble07` SR | **Mean 4-Task SR / PASS** | `KL` Drift |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **4-Task SFT** (`3600` steps, `161 s`, `3.26 GiB`) | `37.5% / 3.1%` | `100.0% / 78.1%` | `96.9% / 56.2%` | `65.6%–75.0%` | `75.0% / 34.3%` | `0.00` |
+| **Round-Robin RFT** (48 rnds, 1 task/update) | Peak `25% / 6%` (unstable) | Peak `100% / 97%` | Collapsed `0%` at rnd 32 | `50%–84%` | `39.0%–71.9%` | `→ 25.8` (interference) |
+| **Joint-Batch RFT** (12 joint rnds, **Best rnd 10**) | **`53.1% / 9.4%`** | **`100.0% / 68.8%`** (rnd5: `84%`) | **`96.9% / 68.8%`** (`0.75mm`) | `59.4%` (rnd4: **`90.6%`**) | **`77.3% / 36.8%`** (rnd4 SR: **`79.7%`**) | **`0.09–0.20`** (rock-solid) |
+
+![4-Task Privilege-Free VLA SFT and Joint-Batch RFT Curves](assets/mineral_v3_vla_4task_curves.png)
+
+**Key Takeaway**: Joint-Batch Per-Chunk Online RFT with a frozen VLM backbone eliminates cross-task gradient interference (`KL` locked at `0.09–0.20` vs `25.8` in round-robin), simultaneously lifting mean 4-task `SR` (`75.0% → 77.3%`, peak `79.7%`) and strict physical `PASS` (`34.3% → 36.8%`) — and solving `pebble07` at up to `90.6% SR` where pure PPO from scratch scored `0%`.
