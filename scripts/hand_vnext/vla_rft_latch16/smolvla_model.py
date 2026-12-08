@@ -109,7 +109,7 @@ class SmolVLAChunkPolicy(nn.Module):
         o_feat = self.obs_enc(obs_norm)
         h = torch.cat([v_feat, o_feat], dim=-1)
         mean = self.action_head(h).view(-1, self.chunk_size, self.act_dim)
-        std = torch.exp(torch.clamp(self.log_std, -3.5, -0.3)).view(1, self.chunk_size, self.act_dim).expand_as(mean)
+        std = torch.exp(torch.clamp(self.log_std, -6.5, -0.3)).view(1, self.chunk_size, self.act_dim).expand_as(mean)
         return mean, std
 
     def sample_chunk(self, rgb_u8: torch.Tensor, obs_norm: torch.Tensor, deterministic: bool = False):

@@ -61,3 +61,27 @@
 1. **消除单帧状态歧义（最关键）**：给 VLA 加入 **4 帧历史本体/动作堆叠**（或轻量化时序状态 / 子阶段语言指令切换：“先推插销” → “再勾箱盖”），先把自然轨迹 SFT 基准拉到 **`60%–90% SR`**；
 2. **Flow Matching / Diffusion Action Head + ReinFlow**：替换单峰高斯头以更好拟合多模态自然轨迹，再接入 ReinFlow / Chunk-GRPO；
 3. **验证 SFT → RFT 正向增益**：一旦 SFT 基准具备 `>40%` 自然成功率，每个 GRPO 组内将同时包含成功与失败样本，即可在保持 3.4 s 优雅动作的前提下将严格物理 `PASS` 率推向 `90%+`。
+
+---
+
+## 7. VLA v5 → v6 Breakthrough & Per-Chunk Online RFT (2026-12-08 Update)
+
+### 7.1 Root Cause of v1–v5 Closed-Loop Divergence ()
+Open-loop vs closed-loop per-dimension attribution on  (v5) revealed:
+- Open-loop demo error was only **** ().
+- At closed-loop contact (), instantaneous joint velocity spikes (, indices 31–61), raw tactile impulses (, indices 121–152), and near-constant finger joints were divided by , exploding to ** OOD** and corrupting the MLP hidden state. Replacing only  with demo  immediately restored  accuracy.
+
+### 7.2 VLA v6 Clean Observation + Noise-Injected SFT ()
+- **Clean 94D/frame × 4-frame history ()**: dropped noisy  (4-frame  history already encodes smooth velocity), bounded tactile via , and floored .
+- **Data & Augmentation**: 192/192 randomized natural demos collected in  ( samples) + DART  Gaussian observation noise during SFT (1200 steps, ,  VRAM).
+- **Deterministic 32-seed Eval ()**:
+  - , ** (31/32)**, , ,  graceful motion.
+  - Only remaining gap:  (), inherited from the natural waypoint demos ().
+
+### 7.3 Online RFT Comparison: Episode GRPO (Unfrozen LLM) vs Per-Chunk Credit Assignment (Frozen VLM)
+- **Bug Fix**:  previously clamped  (), causing 25 Hz jitter during RFT rollouts. Relaxed to  with surgical exploration .
+- **Unfrozen LLM + Episode-Level GRPO ( params, 30 rounds)**: Episode scalar smeared local  contact penetration across all 40 chunks;  drifted to , eroding  from .
+- **Frozen VLM + Per-Chunk Credit Assignment GRPO ( head params, 40 rounds, ~9.8 s/round)**:
+  - Cached frozen VLM features; assigned penetration penalty () strictly to the offending chunk and its preceding chunk (), while retaining terminal  credit.
+  - ** remained locked at ** across all 40 rounds (zero collapse).
+  - **Best Checkpoint (, )**: **,  (32/32)**,  (up from  baseline),  (down to  at rnd 15, best rollout  self-contact).
