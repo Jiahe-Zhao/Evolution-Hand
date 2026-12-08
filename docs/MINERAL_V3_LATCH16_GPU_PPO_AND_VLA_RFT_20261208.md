@@ -66,22 +66,22 @@
 
 ## 7. VLA v5 → v6 Breakthrough & Per-Chunk Online RFT (2026-12-08 Update)
 
-### 7.1 Root Cause of v1–v5 Closed-Loop Divergence ()
-Open-loop vs closed-loop per-dimension attribution on  (v5) revealed:
-- Open-loop demo error was only **** ().
-- At closed-loop contact (), instantaneous joint velocity spikes (, indices 31–61), raw tactile impulses (, indices 121–152), and near-constant finger joints were divided by , exploding to ** OOD** and corrupting the MLP hidden state. Replacing only  with demo  immediately restored  accuracy.
+### 7.1 Root Cause of v1–v5 Closed-Loop Divergence (`SR = 0%`)
+Open-loop vs closed-loop per-dimension attribution on `vla_sft.pt` (v5) revealed:
+- Open-loop demo error was only **`0.283 mm`** (`MSE = 0.000044`).
+- At closed-loop contact (`step=32`), instantaneous joint velocity spikes (`qd_can`, indices 31–61), raw tactile impulses (`last_tactile_obs`, indices 121–152), and near-constant finger joints were divided by `obs_std.clamp(min=1e-4)`, exploding to **`±10.2σ` OOD** and corrupting the MLP hidden state. Replacing only `obs` with demo `obs` immediately restored `0.05 mm` accuracy.
 
-### 7.2 VLA v6 Clean Observation + Noise-Injected SFT ()
-- **Clean 94D/frame × 4-frame history ()**: dropped noisy  (4-frame  history already encodes smooth velocity), bounded tactile via , and floored .
-- **Data & Augmentation**: 192/192 randomized natural demos collected in  ( samples) + DART  Gaussian observation noise during SFT (1200 steps, ,  VRAM).
-- **Deterministic 32-seed Eval ()**:
-  - , ** (31/32)**, , ,  graceful motion.
-  - Only remaining gap:  (), inherited from the natural waypoint demos ().
+### 7.2 VLA v6 Clean Observation + Noise-Injected SFT (`SR: 0% → 96.9%`)
+- **Clean 94D/frame × 4-frame history (`376D`)**: dropped noisy `qd_can` (4-frame `q_can` history already encodes smooth velocity), bounded tactile via `tanh(tactile)`, and floored `obs_std >= 0.05`.
+- **Data & Augmentation**: 192/192 randomized natural demos collected in `8.6 s` (`M = 9,792` samples) + DART `0.03σ` Gaussian observation noise during SFT (1200 steps, `138.7 s`, `4.80 GiB` VRAM).
+- **Deterministic 32-seed Eval (`vla_sft.pt`)**:
+  - `unl = 100.0%`, **`SR = 96.9%` (31/32)**, `self = 0.008 N`, `lid = 68.4°`, `len = 161.8 steps (3.24 s)` graceful motion.
+  - Only remaining gap: `pen = 1.24–1.27 mm` (`PASS = 0–3.1%`), inherited from the natural waypoint demos (`mean_pen = 1.37 mm`).
 
 ### 7.3 Online RFT Comparison: Episode GRPO (Unfrozen LLM) vs Per-Chunk Credit Assignment (Frozen VLM)
-- **Bug Fix**:  previously clamped  (), causing 25 Hz jitter during RFT rollouts. Relaxed to  with surgical exploration .
-- **Unfrozen LLM + Episode-Level GRPO ( params, 30 rounds)**: Episode scalar smeared local  contact penetration across all 40 chunks;  drifted to , eroding  from .
-- **Frozen VLM + Per-Chunk Credit Assignment GRPO ( head params, 40 rounds, ~9.8 s/round)**:
-  - Cached frozen VLM features; assigned penetration penalty () strictly to the offending chunk and its preceding chunk (), while retaining terminal  credit.
-  - ** remained locked at ** across all 40 rounds (zero collapse).
-  - **Best Checkpoint (, )**: **,  (32/32)**,  (up from  baseline),  (down to  at rnd 15, best rollout  self-contact).
+- **Bug Fix**: `smolvla_model.py` previously clamped `log_std >= -3.5` (`std >= 0.0302`), causing 25 Hz jitter during RFT rollouts. Relaxed to `[-6.5, -0.3]` with surgical exploration `std = 0.006`.
+- **Unfrozen LLM + Episode-Level GRPO (`32.26M` params, 30 rounds)**: Episode scalar smeared local `0.2 s` contact penetration across all 40 chunks; `KL` drifted to `1.00`, eroding `SR` from `96.9% → 21.9%`.
+- **Frozen VLM + Per-Chunk Credit Assignment GRPO (`0.86M` head params, 40 rounds, ~9.8 s/round)**:
+  - Cached frozen VLM features; assigned penetration penalty (`> 0.60 mm`) strictly to the offending chunk and its preceding chunk (`c-1`), while retaining terminal `+SR / +PASS` credit.
+  - **`KL` remained locked at `0.11–0.15`** across all 40 rounds (zero collapse).
+  - **Best Checkpoint (`round 30`, `vla_rft_best.pt`)**: **`unl = 100.0%`, `SR = 100.0%` (32/32)**, `PASS = 6.2%` (up from `0.0%` baseline), `pen = 1.214 mm` (down to `1.022 mm` at rnd 15, best rollout `0.82 mm / 0.00 N` self-contact).
