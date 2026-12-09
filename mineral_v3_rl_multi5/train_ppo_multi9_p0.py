@@ -97,7 +97,7 @@ def main():
     p.add_argument("--seed", type=int, default=42)
     args = p.parse_args()
 
-    out_dir = Path(f"/home/zjh/mineral_v3_rl_multi5/runs_p0/{args.scene}")
+    out_dir = Path(f"/home/zjh/mineral_v3_rl_multi5/runs_p0_v2/{args.scene}")
     out_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda:0")
 

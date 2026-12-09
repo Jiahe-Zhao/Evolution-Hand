@@ -84,7 +84,7 @@ SCENE_CONFIGS = {
     "leaf04": dict(
         title="04 翻页掀叶",
         xml=str(ROOT / "outputs/nov20/ax50_leaf04/leaf_clean.xml"),
-        init_tip=np.array([-0.067, 0.010, 0.130], dtype=np.float64),
+        init_tip=np.array([-0.067, 0.010, 0.155], dtype=np.float64),
         max_steps=160,
         key_bodies=["leaf0", "leaf1"],
         key_joints=["hinge0", "hinge1"],
@@ -94,7 +94,7 @@ SCENE_CONFIGS = {
     "nut15": dict(
         title="15 拧螺母",
         xml=str(ROOT / "outputs/ax50_scene_objects/15.xml"),
-        init_tip=np.array([-0.080, -0.009, 0.125], dtype=np.float64),
+        init_tip=np.array([-0.080, -0.009, 0.145], dtype=np.float64),
         max_steps=180,
         key_bodies=["nut", "guide"],
         key_joints=["turn", "feed"],
@@ -104,7 +104,7 @@ SCENE_CONFIGS = {
     "card19": dict(
         title="19 抽牌滑牌",
         xml=str(ROOT / "outputs/ax50_scene_objects/19.xml"),
-        init_tip=np.array([-0.123, 0.021, 0.120], dtype=np.float64),
+        init_tip=np.array([-0.123, 0.021, 0.145], dtype=np.float64),
         max_steps=160,
         key_bodies=["card5", "card4", "card1"],
         key_joints=[],
