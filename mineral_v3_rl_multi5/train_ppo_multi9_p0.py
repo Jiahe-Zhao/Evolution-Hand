@@ -95,16 +95,24 @@ def main():
     p.add_argument("--iters", type=int, default=1000)
     p.add_argument("--steps-per-env", type=int, default=32)
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--pen-coef", type=float, default=0.0)
+    p.add_argument("--lr", type=float, default=3e-4)
+    p.add_argument("--resume", type=str, default="")
+    p.add_argument("--out-dir", type=str, default="")
     args = p.parse_args()
 
-    out_dir = Path(f"/home/zjh/mineral_v3_rl_multi5/runs_p0_v3/{args.scene}")
+    out_dir = Path(args.out_dir) if args.out_dir else Path(f"/home/zjh/mineral_v3_rl_multi5/runs_p0_v3/{args.scene}")
     out_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda:0")
 
     torch.manual_seed(args.seed)
-    env = MineralV3Multi5GPUEnv(args.scene, num_envs=args.num_envs, seed=args.seed)
-    ac = ActorCritic(env.obs_dim, env.act_dim, init_std=0.6).to(device)
-    lr = 3e-4
+    env = MineralV3Multi5GPUEnv(args.scene, num_envs=args.num_envs, seed=args.seed, pen_coef=args.pen_coef)
+    ac = ActorCritic(env.obs_dim, env.act_dim, init_std=0.5).to(device)
+    if args.resume:
+        ck = torch.load(args.resume, map_location=device, weights_only=False)
+        ac.load_state_dict(ck["model"])
+        print(f"[RESUME] Loaded {args.resume}", flush=True)
+    lr = float(args.lr)
     opt = torch.optim.Adam(ac.parameters(), lr=lr)
 
     N, T = args.num_envs, args.steps_per_env

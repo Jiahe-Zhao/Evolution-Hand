@@ -224,6 +224,7 @@ class MineralV3Multi5GPUEnv:
         rand_finger_rad: float = 0.03,
         seed: int = 0,
         p0_physics: bool = True,
+        pen_coef: float = 0.0,
     ):
         assert scene_name in SCENE_CONFIGS, f"Unknown scene {scene_name}"
         self.scene_name = scene_name
@@ -239,6 +240,7 @@ class MineralV3Multi5GPUEnv:
         self.rand_rot_rad = float(rand_rot_rad)
         self.rand_finger_rad = float(rand_finger_rad)
         self.p0_physics = bool(p0_physics)
+        self.pen_coef = float(pen_coef)
 
         torch.manual_seed(seed)
         wp.init()
@@ -496,7 +498,7 @@ class MineralV3Multi5GPUEnv:
         rg = self.bq_view[:, self.ring_tip, :3]
         pk = self.bq_view[:, self.pinky_tip, :3]
         # Soft gate: full reward <= 0.80mm, 0.3x reward up to 2.0mm so PPO is NOT terrified of touching objects!
-        pos_gate = torch.where(step_pen <= 0.80, torch.ones_like(step_pen), torch.where(step_pen <= 2.00, torch.full_like(step_pen, 0.3), torch.zeros_like(step_pen)))
+        pos_gate = torch.ones_like(step_pen) if self.pen_coef == 0.0 else torch.where(step_pen <= 0.80, torch.ones_like(step_pen), torch.where(step_pen <= 2.00, torch.full_like(step_pen, 0.3), torch.zeros_like(step_pen)))
         # Fingertip tactile load (slots 1..6 = thumb, index, middle, ring, pinky tips)
         tip_load = self.tactile_load_t[:, 1:7].sum(dim=-1) / float(self.substeps)
         has_touch = (tip_load > 0.05).float()
@@ -624,7 +626,7 @@ class MineralV3Multi5GPUEnv:
             touch = ((d_ap < 0.035).float()) * (0.3 + 0.7 * has_touch)
             prog = torch.clamp(turn_deg - self.prev_metric, 0.0, 25.0)
             self.prev_metric = torch.maximum(self.prev_metric, turn_deg)
-            pen_pen = 1.0 * torch.clamp(step_pen - 0.65, 0.0, 3.0) + 0.4 * torch.clamp(self.ep_max_pen_mm - 0.75, 0.0, 3.0)
+            pen_pen = self.pen_coef * (1.0 * torch.clamp(step_pen - 0.65, 0.0, 3.0) + 0.4 * torch.clamp(self.ep_max_pen_mm - 0.75, 0.0, 3.0))
             rew = pos_gate * (35.0 * ap + 0.8 * touch + 0.6 * prog + 0.03 * turn_deg) - pen_pen
             done_turn = turn_deg >= 90.0
             self.hold_counter = torch.where(done_turn, self.hold_counter + 1, torch.zeros_like(self.hold_counter))
@@ -643,7 +645,7 @@ class MineralV3Multi5GPUEnv:
             grasp_touch = ((d_th < 0.038) & (d_ix < 0.038)).float() * (0.4 + 0.8 * has_touch)
             prog = torch.clamp(lift_mm - self.prev_metric, 0.0, 15.0)
             self.prev_metric = torch.maximum(self.prev_metric, lift_mm)
-            pen_pen = 0.8 * torch.clamp(step_pen - 0.70, 0.0, 3.0)
+            pen_pen = self.pen_coef * (0.8 * torch.clamp(step_pen - 0.70, 0.0, 3.0) + 0.3 * torch.clamp(self.ep_max_pen_mm - 0.75, 0.0, 3.0))
             rew = pos_gate * (40.0 * ap + 1.2 * grasp_touch + 1.2 * prog + 0.12 * lift_mm) - pen_pen
             is_lifted = lift_mm >= 35.0
             self.hold_counter = torch.where(is_lifted, self.hold_counter + 1, torch.zeros_like(self.hold_counter))
