@@ -111,6 +111,16 @@ SCENE_CONFIGS = {
         default_ke=0.0,
         default_kd=0.0,
     ),
+    "fruit02": dict(
+        title="02 摘果",
+        xml=str(ROOT / "outputs/nov20/ax50_fruit02/fruit_clean.xml"),
+        init_tip=np.array([-0.093, 0.003, 0.175], dtype=np.float64),
+        max_steps=160,
+        key_bodies=["fruit"],
+        key_joints=[],
+        default_ke=0.0,
+        default_kd=0.0,
+    ),
 }
 
 
@@ -607,17 +617,38 @@ class MineralV3Multi5GPUEnv:
 
         elif sc == "nut15":
             nut = self.bq_view[:, self.body_ids["nut"], :3]
-            turn_deg = torch.abs(self.q_view[:, self.joint_q["turn"]]) * 57.29578
+            # Unidirectional positive threading (feed advances along +turn per screw_lead equality)
+            turn_deg = torch.clamp(self.q_view[:, self.joint_q["turn"]] * 57.29578, 0.0, 360.0)
             d_ap = 0.5 * (torch.norm(th - nut, dim=-1) + torch.norm(ix - nut, dim=-1))
             ap = approach_delta(d_ap)
             touch = ((d_ap < 0.035).float()) * (0.3 + 0.7 * has_touch)
-            prog = torch.clamp(turn_deg - self.prev_metric, 0.0, 20.0)
+            prog = torch.clamp(turn_deg - self.prev_metric, 0.0, 25.0)
             self.prev_metric = torch.maximum(self.prev_metric, turn_deg)
-            rew = pos_gate * (35.0 * ap + 0.8 * touch + 0.4 * prog + 0.02 * turn_deg)
+            pen_pen = 1.0 * torch.clamp(step_pen - 0.65, 0.0, 3.0) + 0.4 * torch.clamp(self.ep_max_pen_mm - 0.75, 0.0, 3.0)
+            rew = pos_gate * (35.0 * ap + 0.8 * touch + 0.6 * prog + 0.03 * turn_deg) - pen_pen
             done_turn = turn_deg >= 90.0
             self.hold_counter = torch.where(done_turn, self.hold_counter + 1, torch.zeros_like(self.hold_counter))
             success = self.hold_counter >= 2
             metric = turn_deg
+
+        elif sc == "fruit02":
+            fr = torch.clamp(torch.nan_to_num(self.bq_view[:, self.body_ids["fruit"], :3], 0.0), -2.0, 2.0)
+            z0 = self.init_key_pos[0, 2]
+            lift_mm = torch.clamp((fr[:, 2] - z0) * 1000.0, 0.0, 80.0)
+            d_th = torch.norm(th - fr, dim=-1)
+            d_ix = torch.norm(ix - fr, dim=-1)
+            d_md = torch.norm(md - fr, dim=-1)
+            d_ap = (d_th + d_ix + d_md) / 3.0
+            ap = approach_delta(d_ap)
+            grasp_touch = ((d_th < 0.038) & (d_ix < 0.038)).float() * (0.4 + 0.8 * has_touch)
+            prog = torch.clamp(lift_mm - self.prev_metric, 0.0, 15.0)
+            self.prev_metric = torch.maximum(self.prev_metric, lift_mm)
+            pen_pen = 0.8 * torch.clamp(step_pen - 0.70, 0.0, 3.0)
+            rew = pos_gate * (40.0 * ap + 1.2 * grasp_touch + 1.2 * prog + 0.12 * lift_mm) - pen_pen
+            is_lifted = lift_mm >= 35.0
+            self.hold_counter = torch.where(is_lifted, self.hold_counter + 1, torch.zeros_like(self.hold_counter))
+            success = self.hold_counter >= 3
+            metric = lift_mm
 
         elif sc == "card19":
             c5 = torch.clamp(torch.nan_to_num(self.bq_view[:, self.body_ids["card5"], :3], 0.0), -2.0, 2.0)
