@@ -201,3 +201,35 @@ All 4 heterogeneous skills (`latch16`, `keys17`, `handle13`, `pebble07`) share O
 3. **`latch16` Remaining Bottleneck**: 2× denser demos + 2.33× SFT weight raised SFT `12% → 19%` and RFT to `34%`, confirming data density alone is not the ceiling — the remaining gap is **open-loop chunk execution (`exec_steps=4`, `80 ms` blind) + sparse binary unlatch reward** on a ~4 mm lateral sweep window. Next lever if pushing `latch16` to `80%+`: halve `exec_steps` (`4 → 2`, `40 ms` closed-loop replanning) + continuous latch-angle reward shaping in RFT.
 
 ![Dual-Camera V2 vs V1 50-Round Curves](/Users/zhaojiahe/.gemini/antigravity/brain/90074525-3741-4c8c-ae56-079ea3db1169/mineral_v3_vla_dualcam_v2_vs_v1.png)
+
+---
+
+## 12. P0-Verified Physics Integration + Dual-Camera V3 (`64.8%` 4-Task STRICT PASS) & Concurrent P0-PPO (`clip22`, `stack09`)
+
+### 12.1 P0-Verified MJCF Physics Patch (`p0_mjcf_patch.py`, `p0_physics=True`)
+- Non-invasive shared patch enabled by default in `env_multi5_gpu_v4.py`, `env_multi5_gpu.py`, and `env_gpu_v2.py` (official `ax50_hand_vnext_20261205` untouched, rollback via `p0_physics=False`):
+  - **P0-1**: Critically damped hand skin contact `solref=[0.008, 1.0]`, `solimp=[0.95, 0.99, 0.001, 0.5, 2.0]`.
+  - **P0-3**: Realistic finger joint `dof_damping=0.03`, `dof_armature=0.0005`; `SolverMuJoCo` `iterations=20, ls_iterations=30, impratio=5.0`.
+  - **P0-4**: 5 static proximal palm-base overlap exclusions (`link_2_0 ↔ link_1_0/1_1/3_0`, `link_2_1 ↔ link_3_0`, `link_3_0 ↔ link_1_0`); all fingertip contacts remain fully active.
+  - **Ablation catch**: Post-build `condim: 3 → 4` mutation in MuJoCo-Warp silently skips contacts and was excluded.
+- **Upstream Demo Quality under P0 (`demos_4task_dualcam_v3.pt`, `27,174` samples)**:
+  - `pebble07`: **`192/192` SR & `192/192` STRICT PASS** (`pen=0.66 mm`, `self=0.14 N` — down from `3.39 mm / 13.61 N`).
+  - `keys17`: `192/192` STRICT PASS (`0.214 mm`); `handle13`: `187/192` STRICT PASS (`0.416 mm`); `latch16`: `192/192` SR (`0.000 N` self).
+
+### 12.2 Dual-Camera V1 → V2 → V3 (P0) Evolution (4-Task Privilege-Free `SmolVLM2-500M`, 32 envs/task)
+
+| Generation / Checkpoint | 4-Task Avg SR | **4-Task Avg STRICT PASS** | `latch16` SR/PASS (pen) | `keys17` SR/PASS (pen) | `handle13` SR/PASS (pen) | `pebble07` SR/PASS (pen) | Max KL |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Single-Cam 4-Task Joint RFT | 77.3% | 36.8% | 44% / 0% | 100% / 91% | 94% / 56% | 72% / 0% | 0.20 |
+| Dual-Cam V1 Best PASS (Rnd 20) | 75.0% | 41.4% | 22% / 6% | 100% / 84% (0.46mm) | 94% / 75% (0.62mm) | 84% / 0% (5.07mm) | 0.22 |
+| Dual-Cam V2 Best PASS (Rnd 22) | 66.4% | 43.0% | 6% / 0% (1.29mm) | 100% / 88% (0.49mm) | 94% / 84% (0.55mm) | 66% / 0% (2.14mm) | 0.17 |
+| **Dual-Cam V3 SFT (`5000` steps)** | 68.0% | **60.1%** | 3% / 3% (0.89mm) | 94% / 84% (0.64mm) | 100% / 78% (0.64mm) | **75% / 75% (0.43mm)** | — |
+| **Dual-Cam V3 Best PASS (Rnd 42)** | **73.5%** | **64.8%** | **16% / 12% (0.68mm)** | 97% / 78% (0.61mm) | **97% / 84% (0.55mm)** | **84% / 84% (0.38mm)** | **0.25** |
+| **Dual-Cam V3 Final (Rnd 50)** | 70.3% | **60.9%** | 9% / 6% (0.65mm) | **100% / 91% (0.57mm)** | **100% / 78% (0.61mm)** | 72% / 69% (0.40mm) | **0.25** |
+| **Dual-Cam V3 Peak Single-Task** | — | — | **16% / 12% PASS** (0.68mm) | **100% / 97% PASS** (Rnd 48, 0.36mm) | **97% / 88% PASS** (Rnd 26, 0.57mm) | **84% / 84% PASS** (Rnd 42, 0.38mm; min pen **0.29mm**) | **0.25** |
+
+### 12.3 Concurrent P0-Physics GPU PPO on `clip22` & `stack09` (`256 envs × 350 iters`)
+- **`stack09` (`09 石料堆放`)**: Previously hit persistent `mjw_data` NaN; under `P0` physics ran all 350 iters cleanly at `6700 sps` with **zero NaN** (`pen=0.05 mm, self=0.04 N`), confirming numerical stability is solved, while pure from-scratch PPO hits the 27-DOF pick-and-stack exploration wall (`0.2% SR`, needs demo warm-start).
+- **`clip22` (`22 夹具按压`)**: Ran all 350 iters cleanly (`6856 sps`, `self: 7.3 → 1.7 N`), hitting the same opposing-pinch exploration wall (`0.8% SR`) from scratch — ready for structured pinch-demo + BC/VLA pipeline just like `pebble07`.
+
+![Dual-Camera V1 -> V2 -> V3 (P0) Evolution](/Users/zhaojiahe/.gemini/antigravity/brain/90074525-3741-4c8c-ae56-079ea3db1169/mineral_v3_vla_dualcam_v3_evolution.png)
