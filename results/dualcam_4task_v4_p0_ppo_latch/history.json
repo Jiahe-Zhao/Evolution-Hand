@@ -1,0 +1,1000 @@
+[
+  {
+    "phase": "dual_sft_eval",
+    "round": 0,
+    "avg_sr": 80.5,
+    "avg_pass": 67.2,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 59.4,
+        "pass_pct": 43.8,
+        "pen_mm": 0.97,
+        "self_n": 1.773
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 93.8,
+        "pen_mm": 0.408,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 90.6,
+        "pass_pct": 62.5,
+        "pen_mm": 0.737,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 71.9,
+        "pass_pct": 68.8,
+        "pen_mm": 0.556,
+        "self_n": 0.215
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_1",
+    "round": 1,
+    "kl": 0.0827,
+    "avg_sr": 78.9,
+    "avg_pass": 69.6,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 50.0,
+        "pass_pct": 37.5,
+        "pen_mm": 1.055,
+        "self_n": 2.468
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 96.9,
+        "pass_pct": 96.9,
+        "pen_mm": 0.434,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 90.6,
+        "pass_pct": 71.9,
+        "pen_mm": 0.588,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 78.1,
+        "pass_pct": 71.9,
+        "pen_mm": 0.61,
+        "self_n": 0.126
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_2",
+    "round": 2,
+    "kl": 0.1297,
+    "avg_sr": 81.2,
+    "avg_pass": 67.2,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 71.9,
+        "pass_pct": 46.9,
+        "pen_mm": 0.834,
+        "self_n": 1.479
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 100.0,
+        "pen_mm": 0.29,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 90.6,
+        "pass_pct": 59.4,
+        "pen_mm": 0.636,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 62.5,
+        "pass_pct": 62.5,
+        "pen_mm": 0.555,
+        "self_n": 0.134
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_4",
+    "round": 4,
+    "kl": 0.1084,
+    "avg_sr": 82.0,
+    "avg_pass": 64.8,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 65.6,
+        "pass_pct": 43.8,
+        "pen_mm": 0.927,
+        "self_n": 1.603
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 90.6,
+        "pen_mm": 0.446,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 90.6,
+        "pass_pct": 59.4,
+        "pen_mm": 0.763,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 71.9,
+        "pass_pct": 65.6,
+        "pen_mm": 0.607,
+        "self_n": 0.185
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_6",
+    "round": 6,
+    "kl": 0.1247,
+    "avg_sr": 75.8,
+    "avg_pass": 62.5,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 40.6,
+        "pass_pct": 25.0,
+        "pen_mm": 1.125,
+        "self_n": 2.639
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 93.8,
+        "pen_mm": 0.371,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 87.5,
+        "pass_pct": 56.2,
+        "pen_mm": 0.723,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 75.0,
+        "pass_pct": 75.0,
+        "pen_mm": 0.555,
+        "self_n": 0.238
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_8",
+    "round": 8,
+    "kl": 0.126,
+    "avg_sr": 79.7,
+    "avg_pass": 61.7,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 59.4,
+        "pass_pct": 40.6,
+        "pen_mm": 1.059,
+        "self_n": 1.812
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 96.9,
+        "pass_pct": 81.2,
+        "pen_mm": 0.782,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 90.6,
+        "pass_pct": 53.1,
+        "pen_mm": 0.746,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 71.9,
+        "pass_pct": 71.9,
+        "pen_mm": 0.482,
+        "self_n": 0.1
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_10",
+    "round": 10,
+    "kl": 0.1472,
+    "avg_sr": 74.2,
+    "avg_pass": 62.5,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 43.8,
+        "pass_pct": 34.4,
+        "pen_mm": 0.925,
+        "self_n": 2.136
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 96.9,
+        "pass_pct": 90.6,
+        "pen_mm": 0.446,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 87.5,
+        "pass_pct": 59.4,
+        "pen_mm": 0.728,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 68.8,
+        "pass_pct": 65.6,
+        "pen_mm": 0.555,
+        "self_n": 0.216
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_12",
+    "round": 12,
+    "kl": 0.1066,
+    "avg_sr": 82.8,
+    "avg_pass": 64.8,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 81.2,
+        "pass_pct": 43.8,
+        "pen_mm": 0.923,
+        "self_n": 1.285
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 96.9,
+        "pen_mm": 0.485,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 90.6,
+        "pass_pct": 62.5,
+        "pen_mm": 0.653,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 59.4,
+        "pass_pct": 56.2,
+        "pen_mm": 0.57,
+        "self_n": 0.184
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_14",
+    "round": 14,
+    "kl": 0.1338,
+    "avg_sr": 85.2,
+    "avg_pass": 71.9,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 59.4,
+        "pass_pct": 43.8,
+        "pen_mm": 1.04,
+        "self_n": 1.613
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 93.8,
+        "pen_mm": 0.38,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 90.6,
+        "pass_pct": 65.6,
+        "pen_mm": 0.646,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 90.6,
+        "pass_pct": 84.4,
+        "pen_mm": 0.638,
+        "self_n": 0.23
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_16",
+    "round": 16,
+    "kl": 0.1365,
+    "avg_sr": 82.0,
+    "avg_pass": 70.3,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 59.4,
+        "pass_pct": 43.8,
+        "pen_mm": 0.82,
+        "self_n": 2.09
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 93.8,
+        "pen_mm": 0.412,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 87.5,
+        "pass_pct": 62.5,
+        "pen_mm": 0.582,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 81.2,
+        "pass_pct": 81.2,
+        "pen_mm": 0.484,
+        "self_n": 0.058
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_18",
+    "round": 18,
+    "kl": 0.1704,
+    "avg_sr": 86.7,
+    "avg_pass": 73.5,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 75.0,
+        "pass_pct": 59.4,
+        "pen_mm": 0.963,
+        "self_n": 0.931
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 100.0,
+        "pen_mm": 0.317,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 93.8,
+        "pass_pct": 65.6,
+        "pen_mm": 0.666,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 78.1,
+        "pass_pct": 68.8,
+        "pen_mm": 0.604,
+        "self_n": 0.174
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_20",
+    "round": 20,
+    "kl": 0.1609,
+    "avg_sr": 78.9,
+    "avg_pass": 65.6,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 43.8,
+        "pass_pct": 25.0,
+        "pen_mm": 1.025,
+        "self_n": 3.115
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 100.0,
+        "pen_mm": 0.338,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 93.8,
+        "pass_pct": 62.5,
+        "pen_mm": 0.665,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 78.1,
+        "pass_pct": 75.0,
+        "pen_mm": 0.583,
+        "self_n": 0.06
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_22",
+    "round": 22,
+    "kl": 0.1267,
+    "avg_sr": 81.2,
+    "avg_pass": 64.8,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 62.5,
+        "pass_pct": 40.6,
+        "pen_mm": 0.997,
+        "self_n": 1.982
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 93.8,
+        "pass_pct": 90.6,
+        "pen_mm": 0.507,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 90.6,
+        "pass_pct": 59.4,
+        "pen_mm": 0.753,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 78.1,
+        "pass_pct": 68.8,
+        "pen_mm": 0.614,
+        "self_n": 0.217
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_24",
+    "round": 24,
+    "kl": 0.1893,
+    "avg_sr": 85.9,
+    "avg_pass": 72.7,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 65.6,
+        "pass_pct": 50.0,
+        "pen_mm": 0.858,
+        "self_n": 1.794
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 96.9,
+        "pen_mm": 0.397,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 90.6,
+        "pass_pct": 65.6,
+        "pen_mm": 0.659,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 87.5,
+        "pass_pct": 78.1,
+        "pen_mm": 0.58,
+        "self_n": 0.264
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_26",
+    "round": 26,
+    "kl": 0.1714,
+    "avg_sr": 85.9,
+    "avg_pass": 68.8,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 71.9,
+        "pass_pct": 62.5,
+        "pen_mm": 0.951,
+        "self_n": 0.874
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 93.8,
+        "pen_mm": 0.464,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 93.8,
+        "pass_pct": 62.5,
+        "pen_mm": 0.812,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 78.1,
+        "pass_pct": 56.2,
+        "pen_mm": 0.64,
+        "self_n": 0.151
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_28",
+    "round": 28,
+    "kl": 0.1347,
+    "avg_sr": 80.5,
+    "avg_pass": 67.2,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 62.5,
+        "pass_pct": 50.0,
+        "pen_mm": 1.082,
+        "self_n": 1.288
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 96.9,
+        "pass_pct": 87.5,
+        "pen_mm": 0.548,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 90.6,
+        "pass_pct": 65.6,
+        "pen_mm": 0.724,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 71.9,
+        "pass_pct": 65.6,
+        "pen_mm": 0.552,
+        "self_n": 0.128
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_30",
+    "round": 30,
+    "kl": 0.1294,
+    "avg_sr": 79.7,
+    "avg_pass": 63.3,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 56.2,
+        "pass_pct": 37.5,
+        "pen_mm": 0.94,
+        "self_n": 2.199
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 93.8,
+        "pen_mm": 0.404,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 90.6,
+        "pass_pct": 53.1,
+        "pen_mm": 0.651,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 71.9,
+        "pass_pct": 68.8,
+        "pen_mm": 0.502,
+        "self_n": 0.092
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_32",
+    "round": 32,
+    "kl": 0.188,
+    "avg_sr": 78.9,
+    "avg_pass": 63.3,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 50.0,
+        "pass_pct": 40.6,
+        "pen_mm": 1.132,
+        "self_n": 2.016
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 96.9,
+        "pass_pct": 90.6,
+        "pen_mm": 0.382,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 93.8,
+        "pass_pct": 62.5,
+        "pen_mm": 0.74,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 75.0,
+        "pass_pct": 59.4,
+        "pen_mm": 0.65,
+        "self_n": 0.155
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_34",
+    "round": 34,
+    "kl": 0.1736,
+    "avg_sr": 78.9,
+    "avg_pass": 68.0,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 53.1,
+        "pass_pct": 37.5,
+        "pen_mm": 1.05,
+        "self_n": 1.992
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 100.0,
+        "pen_mm": 0.331,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 90.6,
+        "pass_pct": 62.5,
+        "pen_mm": 0.675,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 71.9,
+        "pass_pct": 71.9,
+        "pen_mm": 0.547,
+        "self_n": 0.057
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_36",
+    "round": 36,
+    "kl": 0.1362,
+    "avg_sr": 85.9,
+    "avg_pass": 71.1,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 62.5,
+        "pass_pct": 40.6,
+        "pen_mm": 0.973,
+        "self_n": 1.261
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 96.9,
+        "pen_mm": 0.29,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 90.6,
+        "pass_pct": 68.8,
+        "pen_mm": 0.628,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 90.6,
+        "pass_pct": 78.1,
+        "pen_mm": 0.51,
+        "self_n": 0.164
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_38",
+    "round": 38,
+    "kl": 0.1761,
+    "avg_sr": 82.8,
+    "avg_pass": 70.3,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 56.2,
+        "pass_pct": 43.8,
+        "pen_mm": 0.926,
+        "self_n": 2.035
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 90.6,
+        "pen_mm": 0.459,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 93.8,
+        "pass_pct": 65.6,
+        "pen_mm": 0.714,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 81.2,
+        "pass_pct": 81.2,
+        "pen_mm": 0.521,
+        "self_n": 0.22
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_40",
+    "round": 40,
+    "kl": 0.1968,
+    "avg_sr": 81.3,
+    "avg_pass": 63.3,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 65.6,
+        "pass_pct": 37.5,
+        "pen_mm": 0.986,
+        "self_n": 1.783
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 96.9,
+        "pass_pct": 87.5,
+        "pen_mm": 0.434,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 93.8,
+        "pass_pct": 65.6,
+        "pen_mm": 0.634,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 68.8,
+        "pass_pct": 62.5,
+        "pen_mm": 0.502,
+        "self_n": 0.137
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_42",
+    "round": 42,
+    "kl": 0.1378,
+    "avg_sr": 84.4,
+    "avg_pass": 67.2,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 62.5,
+        "pass_pct": 43.8,
+        "pen_mm": 0.949,
+        "self_n": 1.835
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 93.8,
+        "pen_mm": 0.337,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 90.6,
+        "pass_pct": 59.4,
+        "pen_mm": 0.752,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 84.4,
+        "pass_pct": 71.9,
+        "pen_mm": 0.608,
+        "self_n": 0.067
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_44",
+    "round": 44,
+    "kl": 0.1425,
+    "avg_sr": 84.4,
+    "avg_pass": 70.3,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 68.8,
+        "pass_pct": 40.6,
+        "pen_mm": 1.048,
+        "self_n": 1.511
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 93.8,
+        "pen_mm": 0.337,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 90.6,
+        "pass_pct": 75.0,
+        "pen_mm": 0.553,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 78.1,
+        "pass_pct": 71.9,
+        "pen_mm": 0.614,
+        "self_n": 0.043
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_46",
+    "round": 46,
+    "kl": 0.1216,
+    "avg_sr": 81.2,
+    "avg_pass": 68.0,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 62.5,
+        "pass_pct": 53.1,
+        "pen_mm": 1.184,
+        "self_n": 1.057
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 90.6,
+        "pen_mm": 0.439,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 90.6,
+        "pass_pct": 59.4,
+        "pen_mm": 0.654,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 71.9,
+        "pass_pct": 68.8,
+        "pen_mm": 0.609,
+        "self_n": 0.174
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_48",
+    "round": 48,
+    "kl": 0.1828,
+    "avg_sr": 88.3,
+    "avg_pass": 68.0,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 75.0,
+        "pass_pct": 46.9,
+        "pen_mm": 1.01,
+        "self_n": 0.754
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 96.9,
+        "pen_mm": 0.327,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 93.8,
+        "pass_pct": 62.5,
+        "pen_mm": 0.719,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 84.4,
+        "pass_pct": 65.6,
+        "pen_mm": 0.599,
+        "self_n": 0.169
+      }
+    ]
+  },
+  {
+    "phase": "dual_rft_50",
+    "round": 50,
+    "kl": 0.1767,
+    "avg_sr": 80.5,
+    "avg_pass": 65.6,
+    "tasks": [
+      {
+        "task": "latch16",
+        "sr_pct": 50.0,
+        "pass_pct": 34.4,
+        "pen_mm": 1.124,
+        "self_n": 2.059
+      },
+      {
+        "task": "keys17",
+        "sr_pct": 100.0,
+        "pass_pct": 87.5,
+        "pen_mm": 0.517,
+        "self_n": 0.0
+      },
+      {
+        "task": "handle13",
+        "sr_pct": 93.8,
+        "pass_pct": 65.6,
+        "pen_mm": 0.669,
+        "self_n": 0.0
+      },
+      {
+        "task": "pebble07",
+        "sr_pct": 78.1,
+        "pass_pct": 75.0,
+        "pen_mm": 0.423,
+        "self_n": 0.025
+      }
+    ]
+  }
+]
