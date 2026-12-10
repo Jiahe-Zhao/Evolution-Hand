@@ -261,3 +261,23 @@ All 4 heterogeneous skills (`latch16`, `keys17`, `handle13`, `pebble07`) share O
 - **`card19` (`19 抽牌滑牌`)**: Spawned too close to the deck (`len=1.0`, `card5` ejected on step 1); needs `+25 mm` higher `init_tip.z` before re-running PPO.
 
 ![Dual-Camera V1 -> V2 -> V3 -> V4 Evolution](/Users/zhaojiahe/.gemini/antigravity/brain/90074525-3741-4c8c-ae56-079ea3db1169/mineral_v3_vla_dualcam_v1_to_v4.png)
+
+---
+
+## 14. 6-Task Unified Privilege-Free Dual-Camera V5 (`latch16`, `keys17`, `handle13`, `pebble07`, `fruit02`, `nut15`)
+
+### 14.1 6-Task Dataset & Training Setup (`demos_6task_dualcam_v5.pt`, `22,723` samples, `6.89 GB`)
+- Added `fruit02` (`192/192` SR, `161/192` PASS → kept `150` `100% STRICT PASS` demos, `pen=0.39 mm`, `1,740` samples) and `nut15` (`175/256` SR → kept `150` cleanest demos, `pen=1.30 mm`, `735` samples) to the V4 4-task dataset under identical Unified Head + Palmar Wrist Dual-Cam & `312D` privilege-free state (`ZERO` object GT).
+- **Stage 1 (SFT)**: `6000` steps (`416s`, `3.94 GiB` VRAM, balanced `bs=36 = [8, 5, 6, 7, 5, 5]`).
+- **Stage 2 (50-Round 6-Task Joint-Batch RFT)**: Frozen VLM (`0.84M` action head), all 6 GPU environments resident simultaneously (`192` parallel hands, `5.47 GiB` VRAM), `KL ∈ [0.08, 0.20]` (zero collapse across all 50 rounds).
+
+### 14.2 6-Task Deterministic Evaluation Summary (32 envs/task, ZERO Privileged GT)
+
+| Stage / Checkpoint | 6-Task Mean SR | **6-Task Mean STRICT PASS** | `latch16` | `keys17` | `handle13` | `pebble07` | `fruit02` (New) | `nut15` (New) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **V5 6-Task SFT (`6000` steps)** | 77.6% | 52.1% | 50 / 31 (1.52mm) | 100 / 91 (0.57mm) | 97 / 84 (0.49mm) | 59 / 59 (0.32mm) | 100 / 44 (1.27mm) | 59 / 3 (1.32mm) |
+| **V5 6-Task Best (Rnd 34)** | **82.3%** | **55.2%** | 62 / 34 (1.33mm) | **100 / 91 (0.47mm)** | **97 / 88 (0.52mm)** | **75 / 75 (0.27mm)** | **100 / 41 (1.39mm)** | **59 / 3 (1.33mm)** |
+| **V5 6-Task Final (Rnd 50)** | 80.7% | 52.6% | 62 / 22 (1.47mm) | **100 / 94 (0.37mm)** | **100 / 94 (0.55mm)** | 62 / 62 (0.29mm) | **100 / 41 (1.33mm)** | 59 / 3 (1.29mm) |
+| **V5 Peak Single-Task** | — | — | **72 / 47** (Rnd 30) | **100 / 97** (0.32mm) | **100 / 94** (All-Time!) | **75 / 75** (**0.26mm!**) | **100% SR (50/50 rnds!), 47% PASS** | **59 / 9** (Rnd 42) |
+
+![6-Task Dual-Camera V5 50-Round Curves](/Users/zhaojiahe/.gemini/antigravity/brain/90074525-3741-4c8c-ae56-079ea3db1169/mineral_v3_vla_dualcam_6task_v5.png)
