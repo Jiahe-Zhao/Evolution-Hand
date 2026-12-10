@@ -281,3 +281,16 @@ All 4 heterogeneous skills (`latch16`, `keys17`, `handle13`, `pebble07`) share O
 | **V5 Peak Single-Task** | — | — | **72 / 47** (Rnd 30) | **100 / 97** (0.32mm) | **100 / 94** (All-Time!) | **75 / 75** (**0.26mm!**) | **100% SR (50/50 rnds!), 47% PASS** | **59 / 9** (Rnd 42) |
 
 ![6-Task Dual-Camera V5 50-Round Curves](/Users/zhaojiahe/.gemini/antigravity/brain/90074525-3741-4c8c-ae56-079ea3db1169/mineral_v3_vla_dualcam_6task_v5.png)
+
+---
+
+## 15. 6-Task Dual-Camera V5.1 Polish (`exec_steps=2` on `fruit02 / nut15 / latch16` → `61.0%` 6-Task STRICT PASS)
+
+- **Change**: Resumed from V5 `best_pass` checkpoint (zero SFT rerun) and ran 30 rounds of 6-task Joint-Batch Per-Chunk RFT with **`exec_steps=2` (`40 ms` closed-loop replanning)** on the short-horizon / tight-contact tasks (`latch16`, `fruit02`, `nut15`) and `exec_steps=4` on `keys17`, `handle13`, `pebble07` (`KL ∈ [0.09, 0.17]`, zero collapse).
+- **V5 → V5.1 Gains (32 envs/task, ZERO Privileged GT)**:
+
+| Version / Checkpoint | 6-Task Mean SR | **6-Task Mean STRICT PASS** | `latch16` | `keys17` | `handle13` | `pebble07` | `fruit02` | `nut15` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| V5 Best (Rnd 34, `exec=4` on fruit/nut) | 82.3% | 55.2% | 62 / 34 (1.33mm) | 100 / 91 (0.47mm) | 97 / 88 (0.52mm) | 75 / 75 (0.27mm) | 100 / 41 (1.39mm) | 59 / 3 (1.33mm) |
+| **V5.1 Best PASS (Rnd 30, `exec=2`)** | **81.8%** | **61.0% (+5.8%)** | **69 / 44 (1.12mm)** | **100 / 91 (0.38mm)** | **97 / 94 (0.48mm)** | **84 / 84 (0.33mm)** | **100 / 50 (1.29mm)** | 41 / 3 (**1.14mm**) |
+| **V5.1 Peak Single-Task** | **82.8%** (Rnd 1) | **61.0%** (Rnd 30) | **75 / 44** | **100 / 100** (0.29mm) | **100 / 94** (0.46mm) | **91 / 91** (**0.30mm!**) | **100 / 59** (**1.09mm!**) | 47 / 6 (**1.02mm!**) |
