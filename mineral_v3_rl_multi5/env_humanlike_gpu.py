@@ -506,6 +506,8 @@ class MineralV3Multi5GPUEnv:
         # Fingertip tactile load (slots 1..6 = thumb, index, middle, ring, pinky tips)
         tip_load = self.tactile_load_t[:, 1:7].sum(dim=-1) / float(self.substeps)
         has_touch = (tip_load > 0.05).float()
+        hand_load = self.tactile_load_t.sum(dim=-1) / float(self.substeps)
+        has_hand_touch = (hand_load > 0.01).float()
 
         def approach_delta(cur_d):
             first = self.prev_dist < 0.0
@@ -574,18 +576,23 @@ class MineralV3Multi5GPUEnv:
             obj_speed = torch.where(self.has_prev_obj, torch.norm(item - self.prev_obj_pos, dim=-1) / 0.02, torch.zeros_like(step_pen))
             self.prev_obj_pos = item.clone(); self.has_prev_obj[:] = True
             z0 = self.init_key_pos[0, 2]
-            lift_mm = torch.clamp((item[:, 2] - z0) * 1000.0, 0.0, 80.0)
+            lift_mm = torch.clamp((item[:, 2] - z0) * 1000.0, 0.0, 100.0)
+            lift_c = torch.clamp(lift_mm, 0.0, 65.0)
             d_bail = 0.5 * (torch.norm(ix - bail, dim=-1) + torch.norm(md - bail, dim=-1))
             ap = approach_delta(d_bail)
-            hook_ok = (d_bail < 0.055) & (has_touch > 0.5)
-            stable_lift = (lift_mm >= 38.0) & hook_ok & (obj_speed < 0.15)
-            prog = torch.clamp(lift_mm - self.prev_metric, 0.0, 8.0) * (hook_ok.float() * 0.8 + 0.2)
-            self.prev_metric = torch.maximum(self.prev_metric, lift_mm * hook_ok.float())
-            toss_pen = 2.0 * torch.clamp(obj_speed - 0.15, 0.0, 1.5) * (lift_mm > 8.0).float()
+            hook_ok = (d_bail < 0.055) & (has_hand_touch > 0.5)
+            stable_lift = (lift_mm >= 38.0) & (lift_mm <= 90.0) & hook_ok & (obj_speed < 0.15)
+            prog = torch.clamp(lift_c - self.prev_metric, 0.0, 8.0) * hook_ok.float()
+            self.prev_metric = torch.maximum(self.prev_metric, lift_c * hook_ok.float())
+            toss_pen = 2.5 * torch.clamp(obj_speed - 0.15, 0.0, 1.5) * (lift_mm > 8.0).float() + 0.05 * torch.clamp(lift_mm - 80.0, 0.0, 60.0)
             q_can_cur = self.q_view[:, self.action_indices] * self.signs
             posture_pen = 0.08 * (q_can_cur[:, 3:6] ** 2).sum(dim=-1) + 0.012 * (q_can_cur[:, 6:] ** 2).sum(dim=-1) + 0.06 * act_diff_sq
-            pen_pen = self.pen_coef * (0.8 * torch.clamp(step_pen - 0.70, 0.0, 3.0) + 0.3 * torch.clamp(self.ep_max_pen_mm - 0.75, 0.0, 3.0))
-            rew = pos_gate * (35.0 * ap + 0.8 * hook_ok.float() + 0.7 * prog + 0.05 * lift_mm * hook_ok.float() + 1.8 * stable_lift.float()) - toss_pen - posture_pen - pen_pen
+            pen_pen = self.pen_coef * (
+                1.2 * torch.clamp(step_pen - 0.55, 0.0, 3.0)
+                + 0.5 * torch.clamp(self.ep_max_pen_mm - 0.65, 0.0, 3.0)
+                + 0.8 * torch.clamp(step_self - 0.40, 0.0, 4.0)
+            )
+            rew = pos_gate * (35.0 * ap + 1.0 * hook_ok.float() + 0.8 * prog + 0.05 * lift_c * hook_ok.float() + 2.2 * stable_lift.float()) - toss_pen - posture_pen - pen_pen
             self.hold_counter = torch.where(stable_lift, self.hold_counter + 1, torch.zeros_like(self.hold_counter))
             success = self.hold_counter >= 20
             metric = lift_mm
@@ -649,21 +656,32 @@ class MineralV3Multi5GPUEnv:
             obj_speed = torch.where(self.has_prev_obj, torch.norm(fr - self.prev_obj_pos, dim=-1) / 0.02, torch.zeros_like(step_pen))
             self.prev_obj_pos = fr.clone(); self.has_prev_obj[:] = True
             z0 = self.init_key_pos[0, 2]
-            lift_mm = torch.clamp((fr[:, 2] - z0) * 1000.0, 0.0, 80.0)
-            d_th = torch.norm(th - fr, dim=-1)
-            d_ix = torch.norm(ix - fr, dim=-1)
+            lift_mm = torch.clamp((fr[:, 2] - z0) * 1000.0, 0.0, 150.0)
+            lift_c = torch.clamp(lift_mm, 0.0, 50.0)
+            v_th = th - fr
+            v_ix = ix - fr
+            d_th = torch.norm(v_th, dim=-1)
+            d_ix = torch.norm(v_ix, dim=-1)
             d_md = torch.norm(md - fr, dim=-1)
-            d_ap = (d_th + d_ix + d_md) / 3.0
+            opp_cos = (v_th * v_ix).sum(dim=-1) / (d_th * d_ix + 1e-6)
+            d_ap = 0.5 * (d_th + d_ix)
             ap = approach_delta(d_ap)
-            enclose = (d_th < 0.048) & (d_ix < 0.048) & (has_touch > 0.5)
-            stable_lift = (lift_mm >= 32.0) & enclose & (obj_speed < 0.15)
-            prog = torch.clamp(lift_mm - self.prev_metric, 0.0, 8.0) * (enclose.float() * 0.8 + 0.2)
-            self.prev_metric = torch.maximum(self.prev_metric, lift_mm * enclose.float())
-            toss_pen = 2.5 * torch.clamp(obj_speed - 0.15, 0.0, 1.5) * (lift_mm > 6.0).float()
+            # True opposing pinch: thumb & index on opposite sides of fruit + hand contact
+            opp_bonus = torch.clamp(-opp_cos, 0.0, 1.0) * ((d_th < 0.045) & (d_ix < 0.045)).float()
+            enclose = (d_th < 0.042) & (d_ix < 0.042) & (opp_cos < 0.2) & (has_hand_touch > 0.5)
+            stable_lift = (lift_mm >= 25.0) & (lift_mm <= 65.0) & enclose & (obj_speed < 0.12)
+            # STRICTLY ZERO lift progress unless enclosed in opposing pinch!
+            prog = torch.clamp(lift_c - self.prev_metric, 0.0, 6.0) * enclose.float()
+            self.prev_metric = torch.maximum(self.prev_metric, lift_c * enclose.float())
+            toss_pen = 3.0 * torch.clamp(obj_speed - 0.12, 0.0, 1.5) * (lift_mm > 5.0).float() + 0.08 * torch.clamp(lift_mm - 65.0, 0.0, 100.0)
             q_can_cur = self.q_view[:, self.action_indices] * self.signs
             posture_pen = 0.08 * (q_can_cur[:, 3:6] ** 2).sum(dim=-1) + 0.012 * (q_can_cur[:, 6:] ** 2).sum(dim=-1) + 0.06 * act_diff_sq
-            pen_pen = self.pen_coef * (0.8 * torch.clamp(step_pen - 0.70, 0.0, 3.0) + 0.3 * torch.clamp(self.ep_max_pen_mm - 0.75, 0.0, 3.0))
-            rew = pos_gate * (40.0 * ap + 1.2 * enclose.float() + 0.9 * prog + 0.06 * lift_mm * enclose.float() + 2.0 * stable_lift.float()) - toss_pen - posture_pen - pen_pen
+            pen_pen = self.pen_coef * (
+                1.0 * torch.clamp(step_pen - 0.60, 0.0, 3.0)
+                + 0.4 * torch.clamp(self.ep_max_pen_mm - 0.70, 0.0, 3.0)
+                + 0.6 * torch.clamp(step_self - 0.40, 0.0, 4.0)
+            )
+            rew = pos_gate * (40.0 * ap + 1.2 * opp_bonus + 1.5 * enclose.float() + 1.0 * prog + 0.06 * lift_c * enclose.float() + 2.5 * stable_lift.float()) - toss_pen - posture_pen - pen_pen
             self.hold_counter = torch.where(stable_lift, self.hold_counter + 1, torch.zeros_like(self.hold_counter))
             success = self.hold_counter >= 20
             metric = lift_mm
