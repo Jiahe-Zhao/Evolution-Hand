@@ -26,14 +26,14 @@ DEFAULT_PARAMS = dict(
     wp=-0.2286,
     wy=-0.2782,
     f_open=0.1485,
-    f_close=0.5672,
-    t_close=0.9243,
-    t_arch=0.9108,
-    dx=-0.0183,
-    dy=-0.0060,
-    dz=-0.0066,
-    ax=0.0519,
-    ay=-0.0823,
+    f_close=0.4277,
+    t_close=0.9111,
+    t_arch=1.0200,
+    dx=-0.0190,
+    dy=-0.0101,
+    dz=-0.0087,
+    ax=0.0465,
+    ay=-0.0685,
 )
 
 
@@ -61,8 +61,8 @@ def build_fruit02_pinch_plan(env, params=None):
     for d in [2, 3]:
         c[name2i[f"digit_{d}_flex_1"]] = pm["f_close"]
         c[name2i[f"digit_{d}_flex_2"]] = pm["f_close"] * 1.05
-    c[name2i["digit_4_flex_1"]] = pm["f_close"] * 0.75
-    c[name2i["digit_4_flex_2"]] = pm["f_close"] * 0.75
+    c[name2i["digit_4_flex_1"]] = pm["f_close"] * 0.78
+    c[name2i["digit_4_flex_2"]] = pm["f_close"] * 0.78
     c[name2i["digit_1_flex_1"]] = pm["t_close"]
     c[name2i["digit_1_flex_2"]] = pm["t_close"] * 0.90
     c[name2i["arch_1"]] = pm["t_arch"]
@@ -93,7 +93,7 @@ def build_fruit02_pinch_plan(env, params=None):
     w_high  = (B_inv @ (d_o + np.array([pm["ax"], pm["ay"], +0.070]))).astype(np.float32)
     w_ready = (B_inv @ (d_o + np.array([pm["ax"], pm["ay"], -0.010]))).astype(np.float32)
     w_gr    = (B_inv @ d_o).astype(np.float32)
-    w_lift  = (B_inv @ (d_o + np.array([pm["ax"] * 0.75, pm["ay"] * 0.5, +0.058]))).astype(np.float32)
+    w_lift  = (B_inv @ (d_o + np.array([pm["ax"] * 0.70, pm["ay"] * 0.45, +0.052]))).astype(np.float32)
 
     return dict(
         preshape=p,

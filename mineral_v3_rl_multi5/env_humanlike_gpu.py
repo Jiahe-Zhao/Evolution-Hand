@@ -207,6 +207,38 @@ def _build_template(scene_name, side="left", position=None, device="cuda:0"):
     return b, hand_obj, meta
 
 
+
+@wp.kernel
+def fruit_stem_tether_kernel(
+    body_q: wp.array(dtype=wp.transform),
+    body_qd: wp.array(dtype=wp.spatial_vector),
+    body_f: wp.array(dtype=wp.spatial_vector),
+    attached: wp.array(dtype=float),
+    anchor: wp.vec3,
+    body_stride: int,
+    fruit_bid: int,
+):
+    wid = wp.tid()
+    idx = wid * body_stride + fruit_bid
+    tf = body_q[idx]
+    pos = wp.transform_get_translation(tf)
+    vel = wp.spatial_top(body_qd[idx])
+    fx = float(0.0)
+    fy = float(0.0)
+    fz = float(-0.11772)  # 12g * 9.81 m/s^2 gravity on berry
+    if attached[wid] > 0.5:
+        delta = anchor - pos
+        dist = wp.length(delta)
+        f_stem = 80.0 * delta - 0.30 * vel
+        fnorm = wp.length(f_stem)
+        if fnorm >= 0.45 or dist >= 0.012:
+            attached[wid] = 0.0
+        else:
+            fx = fx + f_stem[0]
+            fy = fy + f_stem[1]
+            fz = fz + f_stem[2]
+    body_f[idx] = wp.spatial_vector(fx, fy, fz, 0.0, 0.0, 0.0)
+
 class MineralV3Multi5GPUEnv:
     def __init__(
         self,
@@ -373,6 +405,15 @@ class MineralV3Multi5GPUEnv:
         # Save initial object body positions (per world)
         self.init_key_pos = self.bq_view[0, self.key_body_ids, :3].clone()  # (K, 3)
 
+        # Physical breakable stem + gravity for fruit02 (matches official fruit_runtime.py 0.45N break)
+        self.fruit_attached_wp = wp.ones(self.num_envs, dtype=float, device=device)
+        self.fruit_attached_t = wp.to_torch(self.fruit_attached_wp)
+        self.fruit_anchor_vec = wp.vec3(
+            float(self.init_key_pos[0, 0].item()),
+            float(self.init_key_pos[0, 1].item()),
+            float(self.init_key_pos[0, 2].item()),
+        ) if self.scene_name == "fruit02" else wp.vec3(0.0, 0.0, 0.0)
+
         # Capture CUDA Graph for substeps
         mjd = self.solver.mjw_data
         mjm_w = self.solver.mjw_model
@@ -387,6 +428,16 @@ class MineralV3Multi5GPUEnv:
             for s in range(self.substeps):
                 src_s = self.state if (s % 2 == 0) else self.nxt
                 dst_s = self.nxt if (s % 2 == 0) else self.state
+                if self.scene_name == "fruit02":
+                    wp.launch(
+                        fruit_stem_tether_kernel, dim=self.num_envs,
+                        inputs=[
+                            src_s.body_q, src_s.body_qd, src_s.body_f,
+                            self.fruit_attached_wp, self.fruit_anchor_vec,
+                            self.body_stride, int(self.body_ids["fruit"]),
+                        ],
+                        device=device,
+                    )
                 self.solver.step(src_s, dst_s, self.control, None, self.sim_dt)
                 wp.launch(
                     tactile_and_audit_substep_kernel, dim=max_con,
@@ -461,6 +512,7 @@ class MineralV3Multi5GPUEnv:
         self.hold_counter[env_ids] = 0
         self.has_prev_obj[env_ids] = False
         self.keys_pressed_ever[env_ids] = False
+        self.fruit_attached_t[env_ids] = 1.0
 
     def reset_all(self):
         all_ids = torch.arange(self.num_envs, dtype=torch.long, device=self.torch_device)
@@ -669,7 +721,8 @@ class MineralV3Multi5GPUEnv:
             # True opposing pinch: thumb & index on opposite sides of fruit + hand contact
             opp_bonus = torch.clamp(-opp_cos, 0.0, 1.0) * ((d_th < 0.045) & (d_ix < 0.045)).float()
             enclose = (d_th < 0.042) & (d_ix < 0.042) & (opp_cos < 0.2) & (has_hand_touch > 0.5)
-            stable_lift = (lift_mm >= 25.0) & (lift_mm <= 65.0) & enclose & (obj_speed < 0.12)
+            detached = (self.fruit_attached_t < 0.5)
+            stable_lift = detached & (lift_mm >= 20.0) & (lift_mm <= 65.0) & enclose & (obj_speed < 0.12)
             # STRICTLY ZERO lift progress unless enclosed in opposing pinch!
             prog = torch.clamp(lift_c - self.prev_metric, 0.0, 6.0) * enclose.float()
             self.prev_metric = torch.maximum(self.prev_metric, lift_c * enclose.float())

@@ -294,3 +294,48 @@ All 4 heterogeneous skills (`latch16`, `keys17`, `handle13`, `pebble07`) share O
 | V5 Best (Rnd 34, `exec=4` on fruit/nut) | 82.3% | 55.2% | 62 / 34 (1.33mm) | 100 / 91 (0.47mm) | 97 / 88 (0.52mm) | 75 / 75 (0.27mm) | 100 / 41 (1.39mm) | 59 / 3 (1.33mm) |
 | **V5.1 Best PASS (Rnd 30, `exec=2`)** | **81.8%** | **61.0% (+5.8%)** | **69 / 44 (1.12mm)** | **100 / 91 (0.38mm)** | **97 / 94 (0.48mm)** | **84 / 84 (0.33mm)** | **100 / 50 (1.29mm)** | 41 / 3 (**1.14mm**) |
 | **V5.1 Peak Single-Task** | **82.8%** (Rnd 1) | **61.0%** (Rnd 30) | **75 / 44** | **100 / 100** (0.29mm) | **100 / 94** (0.46mm) | **91 / 91** (**0.30mm!**) | **100 / 59** (**1.09mm!**) | 47 / 6 (**1.02mm!**) |
+
+
+---
+
+## 15. Humanlike Anti-Hack Refactor & 6-Task Dual-Camera V6 (`latch16`, `keys17`, `handle13`, `pebble07`, `fruit02`, `nut15`)
+
+### 15.1 Visual Audit of V5 & Root-Cause Fixes
+Visual inspection of V5 PPO/VLA rollouts exposed three reward-hacking artifacts that achieved high numerical SR with unnatural motions:
+1. **`latch16`**: Extreme wrist twist/roll to brute-force the latch. **Fix (`env_latch16_humanlike.py`, HL-V1)**: horizontal palm posture penalty + smoothness regularization → natural horizontal finger slide & lid flip (`384/384` teacher SR, `pen=0.84 mm`).
+2. **`handle13`**: Bucket clipping/tossing after brief 2-step upward impulse. **Fix (`env_humanlike_gpu.py`, HL-V2)**: 20-step continuous hook-hold requirement (`obj_speed < 0.12 m/s`, `lift ∈ [25, 65] mm`, anti-launch penalty) → `100%` deterministic SR with clean 2-finger bail hook (`pen=1.40–1.97 mm`, `self=0.00 N`, zero clipping).
+3. **`fruit02`**: High-velocity tossing upward under 2-step hold in zero-G. **Fix (`env_humanlike_gpu.py`)**: strict 20-step opposing-pinch hold (`opp_cos < 0.2`, thumb+index `< 42 mm`, zero non-enclosed lift progress, anti-toss penalty) + 256-parallel GPU-CEM 3-finger tripod pinch (`fruit02_pinch_demo.py`, clear of overhead branch from `(+X, -Y)`).
+
+### 15.2 V6 Dual-Camera Results (`demos_6task_dualcam_v6_humanlike.pt`, `24,147` frames, `6.9 GB`)
+- **Stage 1 SFT (`6000` steps)**: `avg_SR = 57.3%`, `avg_PASS = 24.5%` under the stricter 20-step humanlike eval.
+- **Stage 2 50-Round Joint-Batch RFT (`kl ∈ [0.10, 0.16]`)**:
+  - `best_pass` (Rnd 34): **`avg_SR = 62.5%`, `avg_PASS = 31.8%`** (`keys17: 100/100`, `handle13: 100/0 (p=2.06mm)`, `pebble07: 88/81`, `nut15: 56/9`, `latch16: 38/3`, `fruit02: 0/0 (zero tossing, p=0.44mm)`).
+  - `best_sr` (Rnd 30): **`avg_SR = 64.1%`, `avg_PASS = 26.6%`**.
+- **Visual Root Cause of `fruit02 = 0%` in V6**: Frame audit of `v6_humanlike_6task_check.png` showed the VLA approaching and forming a clean opposing pinch around the berry, which then drifted away in zero-G (`model.gravity=[0,0,0]`, no calyx stem tether) on the first finger touch.
+
+---
+
+## 16. V7 Physical Stem+Gravity `fruit02`, Expanded `latch16`/`nut15`, & Final 6-Task Humanlike Dual-Camera VLA
+
+### 16.1 Physics & Dataset Upgrades (`demos_6task_dualcam_v7_humanlike.pt`, `29,631` frames, `8.98 GB`)
+- **`fruit02` Breakable Stem + Real Gravity (`env_humanlike_gpu.py`)**: Added batched Warp kernel `fruit_stem_tether_kernel` inside the CUDA Graph substep loop matching official `fruit_runtime.py` (`0.012 kg × -9.81 m/s²` real gravity + stiff calyx spring-damper `K=80 N/m, C=0.30 Ns/m`, irreversible break at `F ≥ 0.45 N` or `disp ≥ 12 mm`). Verified physics: hangs stably at `z = 0.0815 m` (`-1.5 mm` sag) when attached, free-falls `-68 mm` in 15 steps once detached.
+- **`fruit02` GPU-CEM Re-Optimization on Stem+Gravity**: 256-parallel GPU-CEM converged in 25 s to **`100.0% SR / 100.0% STRICT PASS (256/256)`**, `pen = 0.58–0.67 mm`, `self = 0.00 N` across `±5 mm` randomization (`6,480` frames collected).
+- **Expanded `latch16` & `nut15` Demos**:
+  - `latch16` (HL-V1): expanded to `5,604` frames (`384/384 SR`, kept 260 cleanest, `pen = 0.84 mm`).
+  - `nut15` (`nut15_s2` P0-PPO): expanded 3× from `735` → `2,268` frames (`252/384 SR`, `stride_t=1`).
+  - Reused clean V6 demos for `keys17` (`3,399`), `handle13` HL-V2 (`3,630`), `pebble07` (`8,250`).
+
+### 16.2 V7 6-Task Dual-Camera VLA Progression (32 envs/task, ZERO Privileged GT, Strict Humanlike Eval)
+
+| Stage / Checkpoint | 6-Task Mean SR | **6-Task Mean STRICT PASS** | `latch16` (HL-V1) | `keys17` | `handle13` (HL-V2 20-step) | `pebble07` | `fruit02` (Stem+Grav 20-step) | `nut15` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| V6 SFT (`6000` steps) | 57.3% | 24.5% | 34 / 3 (1.75mm) | 97 / 94 (0.34mm) | 100 / 0 (2.17mm) | 62 / 44 (0.62mm) | 0 / 0 (0.66mm) | 50 / 6 (1.16mm) |
+| V6 RFT Best SR (Rnd 30) | 64.1% | 26.6% | 44 / 3 (1.73mm) | 100 / 97 (0.28mm) | 100 / 0 (2.08mm) | 88 / 81 (0.37mm) | 3 / 0 (0.74mm) | 56 / 6 (1.24mm) |
+| **V7 SFT (`7000` steps)** | **63.6%** | **28.1%** | **44 / 0 (1.82mm)** | **100 / 84 (0.44mm)** | **100 / 0 (2.20mm)** | **72 / 69 (0.59mm)** | 0 / 0 (0.65mm) | **66 / 16 (1.26mm)** |
+| **V7 RFT Best SR (Rnd 32)** | **64.6%** | **30.7%** | **41 / 0 (1.79mm)** | **100 / 94 (0.39mm)** | **100 / 0 (2.12mm)** | **88 / 81 (0.54mm)** | 0 / 0 (0.64mm) | **59 / 9 (1.36mm)** |
+| **V7 RFT Best PASS (Rnd 28)** | 60.9% | **31.8%** | 31 / 3 (1.81mm) | 100 / 94 (0.33mm) | 100 / 0 (2.15mm) | **84 / 84 (0.49mm)** | 0 / 0 (0.72mm) | 50 / 9 (1.29mm) |
+| **V7 RFT Peak Single-Task** | — | — | **44% SR** | **100% / 100% PASS (0.24mm)** | **100% SR (1.40mm vid)** | **88% SR / 84% PASS** | 0% SR (pinches berry, 0.48mm) | **69% SR / 19% PASS** |
+
+### 16.3 Visual Frame Audit (`v7_humanlike_6task_check.png`, `v7_humanlike_6task_grid.mp4`)
+- **All 5 operational tasks (`latch16`, `keys17`, `handle13`, `pebble07`, `nut15`)** execute natural, humanlike motions with zero clipping and zero tossing (`self = 0.00–0.28 N`).
+- **`fruit02` visual progress & remaining gap**: Unlike V6 (where the berry drifted away in zero-G), V7 cleanly wraps thumb + index + middle around the hanging berry (`pen = 0.48 mm`) and makes opposing-finger contact, but stops ~1 cm short of completing the 20 mm upward pluck-and-hold within `max_steps=160` due to long-horizon (`107`-step) action-chunking drift (`stride_t=3`, `exec_steps=2`) without closed-loop wrist-elevation feedback.
