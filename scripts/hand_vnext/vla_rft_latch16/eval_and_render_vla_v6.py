@@ -1,11 +1,14 @@
 """Render Mineral v3 dual-view MP4 of SmolVLM2-500M Post-RFT VLA (v6) & plot SFT+RFT curves."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import os
 os.environ["MUJOCO_GL"] = "egl"
 
 import json
 import subprocess
-import sys
-from pathlib import Path
 import numpy as np
 import torch
 from PIL import Image, ImageDraw
@@ -13,9 +16,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-sys.path.insert(0, "/home/zjh/mineral_v3_rl_latch16")
-sys.path.insert(0, "/home/zjh/mineral_v3_vla_rft")
-sys.path.insert(0, "/home/zjh/ax50_hand_vnext_20261205/scripts/hand_vnext")
+sys.path.insert(0, f"{_ROOT}/mineral_v3_rl_latch16")
+sys.path.insert(0, f"{_ROOT}/mineral_v3_vla_rft")
+sys.path.insert(0, f"{_ROOT}/scripts/hand_vnext")
 
 from env_gpu_v2 import MineralV3Latch16GPUEnvV2
 from fast_render import FastLatchEGLRenderer
@@ -174,8 +177,8 @@ def render_vla_mp4(ep, out_mp4: Path):
 
 
 def plot_curves(out_png: Path):
-    h_pc = json.loads(Path("/home/zjh/mineral_v3_vla_rft/runs/smolvla_latch16_v6_perchunk_rft/history.json").read_text())
-    h_un = json.loads(Path("/home/zjh/mineral_v3_vla_rft/runs/smolvla_latch16_v6_surgical_rft2/history.json").read_text())
+    h_pc = json.loads(Path(f"{_DATA}/mineral_v3_vla_rft/runs/smolvla_latch16_v6_perchunk_rft/history.json").read_text())
+    h_un = json.loads(Path(f"{_DATA}/mineral_v3_vla_rft/runs/smolvla_latch16_v6_surgical_rft2/history.json").read_text())
 
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.2), dpi=160)
 
@@ -214,7 +217,7 @@ def plot_curves(out_png: Path):
 
 
 if __name__ == "__main__":
-    out_dir = Path("/home/zjh/mineral_v3_vla_rft/runs/smolvla_latch16_v6_perchunk_rft")
+    out_dir = Path(f"{_DATA}/mineral_v3_vla_rft/runs/smolvla_latch16_v6_perchunk_rft")
     ep = rollout_best_vla_episode(out_dir / "vla_rft_best.pt")
     render_vla_mp4(ep, out_dir / "mineral_v3_vla_v6_rft_pass.mp4")
     plot_curves(out_dir / "mineral_v3_vla_rft_v6_curves.png")

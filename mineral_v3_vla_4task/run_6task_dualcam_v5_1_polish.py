@@ -3,19 +3,20 @@ Resume from V5 best_pass checkpoint (no SFT rerun needed!) and run 30 rounds of 
 Per-Chunk RFT with finer closed-loop replanning (exec_steps=2 = 40ms) on latch16, fruit02, and nut15
 (short-horizon / tight-contact tasks) to slash fruit02 & nut15 penetration into STRICT PASS!
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import os
 os.environ['MUJOCO_GL'] = 'egl'
 
 import copy, json, sys, time
-from pathlib import Path
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-sys.path.insert(0, '/home/zjh/mineral_v3_rl_latch16')
-sys.path.insert(0, '/home/zjh/mineral_v3_rl_multi5')
-sys.path.insert(0, '/home/zjh/mineral_v3_vla_4task')
 
 from env_gpu_v2 import MineralV3Latch16GPUEnvV2
 from env_multi5_gpu import MineralV3Multi5GPUEnv
@@ -29,11 +30,11 @@ EXEC_STEPS_MAP = {0: 2, 1: 4, 2: 4, 3: 4, 4: 2, 5: 2}  # latch16, fruit02, nut15
 
 
 def main():
-    out_dir = Path('/home/zjh/mineral_v3_vla_4task/runs/dualcam_6task_v5_1_exec2_polish')
+    out_dir = Path(f'{_DATA}/mineral_v3_vla_4task/runs/dualcam_6task_v5_1_exec2_polish')
     out_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device('cuda:0')
 
-    ds = torch.load('/home/zjh/mineral_v3_vla_4task/demos_6task_dualcam_v5.pt', map_location='cpu', weights_only=False)
+    ds = torch.load(f'{_DATA}/mineral_v3_vla_4task/demos_6task_dualcam_v5.pt', map_location='cpu', weights_only=False)
     ds_h, ds_w, ds_obs, ds_chunk, ds_tid = ds['head_u8'], ds['wrist_u8'], ds['obs'], ds['chunk'], ds['task_id']
     obs_mean = ds['obs_mean'].to(device)
     obs_std = ds['obs_std'].to(device)
@@ -42,7 +43,7 @@ def main():
     task_pools = [torch.nonzero(ds_tid == i, as_tuple=False).squeeze(-1) for i in range(NUM_TASKS)]
 
     # Load V5 best_pass checkpoint (resume directly into RFT polish!)
-    v5_ckpt_path = '/home/zjh/mineral_v3_vla_4task/runs/dualcam_6task_v5_p0_sft6k_rft50/vla_dualcam6_rft_best_pass.pt'
+    v5_ckpt_path = f'{_DATA}/mineral_v3_vla_4task/runs/dualcam_6task_v5_p0_sft6k_rft50/vla_dualcam6_rft_best_pass.pt'
     ckpt = torch.load(v5_ckpt_path, map_location=device, weights_only=False)
     policy = DualCamMultiTaskSmolVLA(obs_dim=312, act_dim=27, task_prompts=prompts, chunk_size=8, unfreeze_last_k=2, init_std=0.008)
     policy.load_state_dict(ckpt['model'])

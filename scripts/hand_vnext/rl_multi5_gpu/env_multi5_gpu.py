@@ -9,12 +9,15 @@ All scenes share Mineral v3 Implicit PD + CUDA Graph + 32D zero-copy GPU tactile
 """
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import numpy as np
 import torch
 from scipy.spatial.transform import Rotation as R
 
-sys.path.insert(0, "/home/zjh/ax50_hand_vnext_20261205")
-sys.path.insert(0, "/home/zjh/mineral_v3_rl_latch16")
+sys.path.insert(0, f"{_ROOT}")
+sys.path.insert(0, f"{_ROOT}/mineral_v3_rl_latch16")
 
 # MUST import PrototypeHand (calls bootstrap()) before newton/warp
 from ax50_hand_vnext.prototype import PrototypeHand, DISTAL_FINGERS
@@ -23,7 +26,7 @@ import newton.solvers
 import warp as wp
 from env_gpu_v2 import zero_step_buffers_kernel, tactile_and_audit_substep_kernel
 
-ROOT = Path("/home/zjh/ax50_hand_vnext_20261205")
+ROOT = Path(f"{_ROOT}")
 TABLETOP_QUAT = np.array([0.44514418624689656, 0.705903984856238, -0.5449858748045009, -0.08084932824857297], dtype=np.float64)
 TABLETOP_BASE_POS = np.array([-0.055482547772499204, -0.06922770923208367, 0.16216702990602735], dtype=np.float64)
 TABLETOP_REF_OBJ = np.array([-0.093, 0.003, 0.0314], dtype=np.float64)
@@ -42,7 +45,7 @@ SCENE_CONFIGS = {
     ),
     "stack09": dict(
         title="09 石料堆放",
-        xml=str(ROOT / "outputs/ax50_scene_objects/09.xml"),
+        xml=str(ROOT / "assets/ax50_scene_objects/09.xml"),
         init_tip=np.array([-0.093, 0.003, 0.082], dtype=np.float64),
         max_steps=200,
         key_bodies=["upper", "lower"],
@@ -62,7 +65,7 @@ SCENE_CONFIGS = {
     ),
     "keys17": dict(
         title="17 多指按键",
-        xml="/home/zjh/mineral_v3_rl_multi5/keys17_object.xml",
+        xml=f"{_ROOT}/mineral_v3_rl_multi5/keys17_object.xml",
         init_tip=np.array([-0.123, 0.001, 0.145], dtype=np.float64),
         max_steps=180,
         key_bodies=["key0", "key1", "key2", "key3"],
@@ -72,7 +75,7 @@ SCENE_CONFIGS = {
     ),
     "clip22": dict(
         title="22 夹具按压",
-        xml=str(ROOT / "outputs/ax50_scene_objects/22.xml"),
+        xml=str(ROOT / "assets/ax50_scene_objects/22.xml"),
         init_tip=np.array([-0.099, 0.019, 0.120], dtype=np.float64),
         max_steps=180,
         key_bodies=["plug", "ear0", "ear1"],

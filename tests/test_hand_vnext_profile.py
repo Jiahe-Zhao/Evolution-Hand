@@ -2,7 +2,7 @@
 
 Run with the pinned interpreter, e.g.::
 
-    /home/zjh/Evolution_PC_flip/IsaacLab3/.venv/bin/python \
+    python \
         tests/test_hand_vnext_profile.py -v
 
 Importing ``render_vnext`` first bootstraps ``portable_runtime`` and the

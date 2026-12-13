@@ -32,7 +32,7 @@ cap_ix = float(os.environ.get('CAP_IX', '0.10'))
 mu_val = float(os.environ.get('MU', '0.90'))
 BEAD_HALF_W = 0.0072  # 14.4 mm narrow width / 2
 
-RIGID_ASSETS = Path('/home/zjh/evolution_rigid_tactile_20261130/assets/rigid_pebble_1130')
+RIGID_ASSETS = next(p for p in Path(__file__).resolve().parents if (p / 'scripts/unpack_ax50.py').is_file()) / 'assets/rigid_pebble_1130'
 cand = json.loads((RIGID_ASSETS / 'candidate.json').read_text())
 anti = json.loads((RIGID_ASSETS / 'antipodal_com0_left.json').read_text())
 q_anti = np.array(anti['q'], dtype=float)  # 27 dims: 6 wrist + 21 hand

@@ -9,8 +9,11 @@ Upgrades over v1:
 """
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
 
-REPO_ROOT = Path("/home/zjh/ax50_hand_vnext_20261205")
+
+REPO_ROOT = Path(f"{_ROOT}")
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "scripts/nov20/ax50_latch16"))
 

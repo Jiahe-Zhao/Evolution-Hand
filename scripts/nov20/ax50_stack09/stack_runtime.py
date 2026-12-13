@@ -13,7 +13,7 @@ from types import MethodType
 import os, sys, json
 import xml.etree.ElementTree as ET
 
-ROOT = Path('/home/zjh/Evolution_PC')
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'scripts/unpack_ax50.py').is_file())
 sys.path.insert(0, str(ROOT / 'scripts/nov20/ax50_handle13'))
 sys.path.insert(0, str(ROOT / 'scripts/nov20/ax50_pebble07'))
 from handle_runtime import damped_adapter, newton, np, wp  # noqa: E402

@@ -1,0 +1,213 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="mechanical_v2_motion_contact_v3_arboreal_comparative_prior_v1_left">
+ <compiler angle="radian" />
+ <asset>
+    </asset>
+ <worldbody>
+  <geom name="floor" type="plane" size="1 1 .01" pos="0 0 0" rgba=".35 .39 .42 1" friction="1 .01 .001" contype="2" conaffinity="3" />
+  <light pos="0 0 .55" dir="0 0 -1" diffuse=".8 .8 .8" ambient=".4 .4 .4" />
+  <body name="plug" pos="-0.0990772822593507 0.01930136574027541 0.0680988705135962">
+   <freejoint name="plugfree" />
+   <geom name="spineLower" type="box" pos="0.0 0.0 -0.025" size="0.006 0.0013 0.017" rgba=".15 .45 .61 1" friction=".85 .003 .0002" contype="2" conaffinity="3" mass="0.004" />
+   <geom name="spineUpper" type="box" pos="0.0 0.0 0.002" size="0.006 0.0013 0.006" rgba=".15 .45 .61 1" friction=".85 .003 .0002" contype="2" conaffinity="3" mass="0.002" />
+   <geom name="rail-1" type="box" pos="-0.0048 0.0 -0.006" size="0.0012 0.0013 0.002" rgba=".15 .45 .61 1" friction=".85 .003 .0002" contype="2" conaffinity="3" mass="0.0005" />
+   <geom name="rail1" type="box" pos="0.0048 0.0 -0.006" size="0.0012 0.0013 0.002" rgba=".15 .45 .61 1" friction=".85 .003 .0002" contype="2" conaffinity="3" mass="0.0005" />
+   <geom name="shank" type="box" pos="0.0 0.0 -0.035" size="0.0068 0.0081 0.01" rgba=".15 .45 .61 1" friction=".85 .003 .0002" contype="2" conaffinity="3" mass="0.005" />
+   <body name="ear0">
+    <joint name="travel0" type="slide" axis="0 -1 0" range="0 .0038" damping=".65" armature=".0008" />
+    <geom name="runner0" type="box" pos="0.002 0.0034 -0.006" size="0.0013 0.0034 0.0013" rgba=".93 .51 .14 1" friction=".85 .003 .0002" contype="2" conaffinity="3" mass="0.0002" />
+    <geom name="arm0" type="box" pos="0.0 0.0066 -0.01" size="0.004 0.0008 0.012" rgba=".93 .51 .14 1" friction=".85 .003 .0002" contype="2" conaffinity="3" mass="0.0008" />
+    <geom name="hook0" type="box" pos="0.0 0.00845 -0.0206" size="0.004 0.0021 0.0015" rgba=".93 .51 .14 1" friction=".85 .003 .0002" contype="2" conaffinity="3" mass="0.0007" />
+    <geom name="pad0" type="box" pos="0.0 0.0089 0.001" size="0.009 0.0017 0.0065" rgba=".93 .51 .14 1" friction=".85 .003 .0002" contype="2" conaffinity="3" mass="0.002" />
+    <geom name="lip0" type="box" pos="0.0 0.0099 0.008" size="0.009 0.0027 0.001" rgba=".93 .51 .14 1" friction=".85 .003 .0002" contype="2" conaffinity="3" mass="0.0005" />
+   </body>
+   <body name="ear1">
+    <joint name="travel1" type="slide" axis="0 1 0" range="0 .0038" damping=".65" armature=".0008" />
+    <geom name="runner1" type="box" pos="-0.002 -0.0034 -0.006" size="0.0013 0.0034 0.0013" rgba=".22 .72 .53 1" friction=".85 .003 .0002" contype="2" conaffinity="3" mass="0.0002" />
+    <geom name="arm1" type="box" pos="0.0 -0.0066 -0.01" size="0.004 0.0008 0.012" rgba=".22 .72 .53 1" friction=".85 .003 .0002" contype="2" conaffinity="3" mass="0.0008" />
+    <geom name="hook1" type="box" pos="0.0 -0.00845 -0.0206" size="0.004 0.0021 0.0015" rgba=".22 .72 .53 1" friction=".85 .003 .0002" contype="2" conaffinity="3" mass="0.0007" />
+    <geom name="pad1" type="box" pos="0.0 -0.0089 0.001" size="0.009 0.0017 0.0065" rgba=".22 .72 .53 1" friction=".85 .003 .0002" contype="2" conaffinity="3" mass="0.002" />
+    <geom name="lip1" type="box" pos="0.0 -0.0099 0.008" size="0.009 0.0027 0.001" rgba=".22 .72 .53 1" friction=".85 .003 .0002" contype="2" conaffinity="3" mass="0.0005" />
+   </body>
+  </body>
+  <geom name="landing" type="box" pos="-0.059077282259350695 0.01930136574027541 0.0430988705135962" size="0.021 0.02 0.002" rgba=".24 .36 .39 1" friction=".85 .003 .0002" contype="2" conaffinity="3" />
+  <geom name="leg" type="box" pos="-0.059077282259350695 0.01930136574027541 0.027098870513596197" size="0.017 0.016 0.014" rgba=".32 .42 .45 1" friction=".85 .003 .0002" contype="2" conaffinity="3" />
+  <geom name="base" type="box" pos="-0.0990772822593507 0.01930136574027541 0.0210988705135962" size="0.012 0.015 0.002" rgba=".32 .42 .45 1" friction=".85 .003 .0002" contype="2" conaffinity="3" />
+  <geom name="guideX-1" type="box" pos="-0.1073772822593507 0.01930136574027541 0.0375988705135962" size="0.0012 0.012 0.0145" rgba=".32 .42 .45 1" friction=".85 .003 .0002" contype="2" conaffinity="3" />
+  <geom name="guideY-1" type="box" pos="-0.0990772822593507 0.009501365740275412 0.033098870513596196" size="0.0072 0.0013 0.01" rgba=".32 .42 .45 1" friction=".85 .003 .0002" contype="2" conaffinity="3" />
+  <geom name="wall-1" type="box" pos="-0.0990772822593507 0.006301365740275412 0.0455988705135962" size="0.0072 0.001 0.0075" rgba=".32 .42 .45 1" friction=".85 .003 .0002" contype="2" conaffinity="3" />
+  <geom name="catch-1" type="box" pos="-0.0990772822593507 0.008601365740275412 0.0510988705135962" size="0.0072 0.0022 0.0015" rgba=".55 .58 .59 1" friction=".85 .003 .0002" contype="2" conaffinity="3" />
+  <geom name="guideX1" type="box" pos="-0.0907772822593507 0.01930136574027541 0.0375988705135962" size="0.0012 0.012 0.0145" rgba=".32 .42 .45 1" friction=".85 .003 .0002" contype="2" conaffinity="3" />
+  <geom name="guideY1" type="box" pos="-0.0990772822593507 0.02910136574027541 0.033098870513596196" size="0.0072 0.0013 0.01" rgba=".32 .42 .45 1" friction=".85 .003 .0002" contype="2" conaffinity="3" />
+  <geom name="wall1" type="box" pos="-0.0990772822593507 0.03230136574027541 0.0455988705135962" size="0.0072 0.001 0.0075" rgba=".32 .42 .45 1" friction=".85 .003 .0002" contype="2" conaffinity="3" />
+  <geom name="catch1" type="box" pos="-0.0990772822593507 0.030001365740275412 0.0510988705135962" size="0.0072 0.0022 0.0015" rgba=".55 .58 .59 1" friction=".85 .003 .0002" contype="2" conaffinity="3" />
+ </worldbody>
+ <actuator />
+ <contact>
+  <pair geom1="spineLower" geom2="landing" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineLower" geom2="leg" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineLower" geom2="base" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineLower" geom2="guideX-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineLower" geom2="guideY-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineLower" geom2="wall-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineLower" geom2="catch-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineLower" geom2="guideX1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineLower" geom2="guideY1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineLower" geom2="wall1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineLower" geom2="catch1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineUpper" geom2="landing" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineUpper" geom2="leg" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineUpper" geom2="base" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineUpper" geom2="guideX-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineUpper" geom2="guideY-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineUpper" geom2="wall-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineUpper" geom2="catch-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineUpper" geom2="guideX1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineUpper" geom2="guideY1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineUpper" geom2="wall1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="spineUpper" geom2="catch1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail-1" geom2="landing" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail-1" geom2="leg" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail-1" geom2="base" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail-1" geom2="guideX-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail-1" geom2="guideY-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail-1" geom2="wall-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail-1" geom2="catch-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail-1" geom2="guideX1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail-1" geom2="guideY1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail-1" geom2="wall1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail-1" geom2="catch1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail1" geom2="landing" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail1" geom2="leg" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail1" geom2="base" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail1" geom2="guideX-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail1" geom2="guideY-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail1" geom2="wall-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail1" geom2="catch-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail1" geom2="guideX1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail1" geom2="guideY1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail1" geom2="wall1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="rail1" geom2="catch1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="shank" geom2="landing" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="shank" geom2="leg" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="shank" geom2="base" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="shank" geom2="guideX-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="shank" geom2="guideY-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="shank" geom2="wall-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="shank" geom2="catch-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="shank" geom2="guideX1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="shank" geom2="guideY1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="shank" geom2="wall1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="shank" geom2="catch1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner0" geom2="landing" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner0" geom2="leg" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner0" geom2="base" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner0" geom2="guideX-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner0" geom2="guideY-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner0" geom2="wall-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner0" geom2="catch-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner0" geom2="guideX1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner0" geom2="guideY1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner0" geom2="wall1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner0" geom2="catch1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm0" geom2="landing" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm0" geom2="leg" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm0" geom2="base" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm0" geom2="guideX-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm0" geom2="guideY-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm0" geom2="wall-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm0" geom2="catch-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm0" geom2="guideX1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm0" geom2="guideY1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm0" geom2="wall1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm0" geom2="catch1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook0" geom2="landing" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook0" geom2="leg" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook0" geom2="base" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook0" geom2="guideX-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook0" geom2="guideY-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook0" geom2="wall-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook0" geom2="catch-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook0" geom2="guideX1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook0" geom2="guideY1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook0" geom2="wall1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook0" geom2="catch1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad0" geom2="landing" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad0" geom2="leg" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad0" geom2="base" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad0" geom2="guideX-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad0" geom2="guideY-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad0" geom2="wall-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad0" geom2="catch-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad0" geom2="guideX1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad0" geom2="guideY1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad0" geom2="wall1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad0" geom2="catch1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip0" geom2="landing" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip0" geom2="leg" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip0" geom2="base" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip0" geom2="guideX-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip0" geom2="guideY-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip0" geom2="wall-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip0" geom2="catch-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip0" geom2="guideX1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip0" geom2="guideY1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip0" geom2="wall1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip0" geom2="catch1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner1" geom2="landing" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner1" geom2="leg" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner1" geom2="base" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner1" geom2="guideX-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner1" geom2="guideY-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner1" geom2="wall-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner1" geom2="catch-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner1" geom2="guideX1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner1" geom2="guideY1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner1" geom2="wall1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="runner1" geom2="catch1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm1" geom2="landing" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm1" geom2="leg" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm1" geom2="base" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm1" geom2="guideX-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm1" geom2="guideY-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm1" geom2="wall-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm1" geom2="catch-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm1" geom2="guideX1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm1" geom2="guideY1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm1" geom2="wall1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="arm1" geom2="catch1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook1" geom2="landing" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook1" geom2="leg" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook1" geom2="base" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook1" geom2="guideX-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook1" geom2="guideY-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook1" geom2="wall-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook1" geom2="catch-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook1" geom2="guideX1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook1" geom2="guideY1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook1" geom2="wall1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="hook1" geom2="catch1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad1" geom2="landing" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad1" geom2="leg" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad1" geom2="base" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad1" geom2="guideX-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad1" geom2="guideY-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad1" geom2="wall-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad1" geom2="catch-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad1" geom2="guideX1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad1" geom2="guideY1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad1" geom2="wall1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="pad1" geom2="catch1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip1" geom2="landing" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip1" geom2="leg" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip1" geom2="base" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip1" geom2="guideX-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip1" geom2="guideY-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip1" geom2="wall-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip1" geom2="catch-1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip1" geom2="guideX1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip1" geom2="guideY1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip1" geom2="wall1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+  <pair geom1="lip1" geom2="catch1" friction=".32 .32 .001 .0001 .0001" solref=".004 1" />
+ </contact>
+</mujoco>

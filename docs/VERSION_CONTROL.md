@@ -1,4 +1,5 @@
 # Version Control Notes
+Current three-worktree layout and release verification: [P0 V7](P0_V7.md). Earlier branch conventions below are historical.
 
 ## Goal
 

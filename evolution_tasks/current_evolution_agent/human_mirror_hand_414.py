@@ -1,13 +1,15 @@
+import os
+from pathlib import Path
 
 import isaaclab.sim as sim_utils
 from isaaclab.actuators.actuator_cfg import ImplicitActuatorCfg
 from isaaclab.assets.articulation import ArticulationCfg
 from isaaclab.utils.assets import ISAAC_NUCLEUS_DIR
 
-# Configuration based on URDF file /share/home/zjh/Evolution/Isaaclab_other/human_mirror_hand_414.urdf
+# Configuration based on URDF file Isaaclab_other/human_mirror_hand_414.urdf
 CURRENT_HAND_CFG = ArticulationCfg(
     spawn=sim_utils.UrdfFileCfg(
-        asset_path="/share/home/zjh/Evolution/Isaaclab_other/human_mirror_hand_414.urdf",  
+        asset_path=str(Path(os.environ.get("EVOLUTION_CODE_ROOT", Path(__file__).resolve().parents[2])) / "Isaaclab_other" / "human_mirror_hand_414.urdf"),
         activate_contact_sensors=False,  # 禁用接触传感器模拟
         fix_base=True,
         rigid_props=sim_utils.RigidBodyPropertiesCfg(

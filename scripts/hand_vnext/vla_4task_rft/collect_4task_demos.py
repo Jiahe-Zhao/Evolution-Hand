@@ -8,21 +8,24 @@ Unified Privilege-Free State (78D/frame x 4 frames = 312D):
   q_can (31D) + fingertips FK (15D) + tanh(tactile) (32D)  -- ZERO privileged object GT!
 High-Contrast Studio RGB (224x224x3) + Per-Task Language Prompt!
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import os
 os.environ["MUJOCO_GL"] = "egl"
 
 import json
-import sys
 import time
-from pathlib import Path
 import numpy as np
 import torch
 from PIL import Image, ImageDraw
 
-sys.path.insert(0, "/home/zjh/mineral_v3_rl_latch16")
-sys.path.insert(0, "/home/zjh/mineral_v3_rl_multi5")
-sys.path.insert(0, "/home/zjh/mineral_v3_vla_rft")
-sys.path.insert(0, "/home/zjh/mineral_v3_vla_4task")
+sys.path.insert(0, f"{_ROOT}/mineral_v3_rl_latch16")
+sys.path.insert(0, f"{_ROOT}/mineral_v3_rl_multi5")
+sys.path.insert(0, f"{_ROOT}/mineral_v3_vla_rft")
+sys.path.insert(0, f"{_ROOT}/mineral_v3_vla_4task")
 
 from env_gpu_v2 import MineralV3Latch16GPUEnvV2
 from env_multi5_gpu import MineralV3Multi5GPUEnv
@@ -190,7 +193,7 @@ def collect_ppo_expert(scene_name, task_id, ckpt_path, env_cls, stride_t, previe
 def collect_pebble07(preview_imgs):
     t0 = time.perf_counter()
     N = 256
-    cand = json.loads(open("/home/zjh/ax50_hand_vnext_20261205/assets/rigid_pebble_1130/candidate.json").read())
+    cand = json.loads(open(f"{_ROOT}/assets/rigid_pebble_1130/candidate.json").read())
     env = MineralV3Multi5GPUEnvV4("pebble07", num_envs=N, rand_xyz_m=0.005, rand_rot_rad=0.012, rand_finger_rad=0.015, seed=104)
     renderer = MultiTaskEGLRenderer(env.solver.mj_model, "pebble07", width=224, height=224)
 
@@ -277,8 +280,8 @@ def collect_pebble07(preview_imgs):
 def main():
     preview_imgs = {}
     r0 = collect_latch16(preview_imgs)
-    r1 = collect_ppo_expert("keys17",   1, "/home/zjh/mineral_v3_rl_multi5/runs_v5/keys17/ckpt_best.pt",   MineralV3Multi5GPUEnvV4, stride_t=1, preview_step=12, preview_imgs=preview_imgs)
-    r2 = collect_ppo_expert("handle13", 2, "/home/zjh/mineral_v3_rl_multi5/runs_v3/handle13/ckpt_best.pt", MineralV3Multi5GPUEnv,   stride_t=2, preview_step=24, preview_imgs=preview_imgs)
+    r1 = collect_ppo_expert("keys17",   1, f"{_DATA}/mineral_v3_rl_multi5/runs_v5/keys17/ckpt_best.pt",   MineralV3Multi5GPUEnvV4, stride_t=1, preview_step=12, preview_imgs=preview_imgs)
+    r2 = collect_ppo_expert("handle13", 2, f"{_DATA}/mineral_v3_rl_multi5/runs_v3/handle13/ckpt_best.pt", MineralV3Multi5GPUEnv,   stride_t=2, preview_step=24, preview_imgs=preview_imgs)
     r3 = collect_pebble07(preview_imgs)
 
     # Save 4-task high-contrast RGB preview strip
@@ -288,7 +291,7 @@ def main():
         if tn in preview_imgs:
             strip.paste(Image.fromarray(preview_imgs[tn]), (k * 228, 24))
         draw.text((k * 228 + 6, 5), f"{k}: {tn}", fill=(245, 245, 245))
-    strip.save("/home/zjh/mineral_v3_vla_4task/vla_4task_rgb_preview.png")
+    strip.save(f"{_DATA}/mineral_v3_vla_4task/vla_4task_rgb_preview.png")
 
     # Merge all 4 tasks
     ds_rgb = torch.stack(r0[0] + r1[0] + r2[0] + r3[0], dim=0)
@@ -299,7 +302,7 @@ def main():
     obs_mean = ds_obs.mean(dim=0)
     obs_std = ds_obs.std(dim=0).clamp(min=0.05)
 
-    out_path = Path("/home/zjh/mineral_v3_vla_4task/demos_4task_privfree.pt")
+    out_path = Path(f"{_DATA}/mineral_v3_vla_4task/demos_4task_privfree.pt")
     torch.save(
         {
             "rgb": ds_rgb,

@@ -93,7 +93,7 @@ def main(task: str) -> None:
     import isaaclab_tasks  # noqa: F401
 
     def prepare_hand(output_root: Path):
-        code_root = Path(os.environ.get("EVOLUTION_CODE_ROOT", "/home/zjh/Evolution_PC"))
+        code_root = Path(os.environ.get("EVOLUTION_CODE_ROOT", Path(__file__).resolve().parents[2]))
         sys.path.insert(0, str(code_root / "Isaaclab_other"))
         from code_to_urdf import generate_urdf_from_dict
         from human_hand_agent import initial_agent_hand

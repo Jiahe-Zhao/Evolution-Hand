@@ -12,11 +12,11 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-RIGID_REPO = Path('/home/zjh/evolution_rigid_tactile_20261130')
+RIGID_REPO = next(p for p in Path(__file__).resolve().parents if (p / 'scripts/unpack_ax50.py').is_file())
 if str(RIGID_REPO) not in sys.path:
     sys.path.insert(0, str(RIGID_REPO))
 
-ROOT = Path('/home/zjh/Evolution_PC')
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'scripts/unpack_ax50.py').is_file())
 sys.path.insert(0, str(ROOT / 'scripts/nov20/ax50_card19'))
 from card_runtime import create_card_hand, OUT_DIR, CX, CY, TABLE_Z, CARD_COUNT, CARD_CORNERS  # noqa: E402
 import newton  # noqa: E402

@@ -1,10 +1,10 @@
 """Verify demonstrations, initialize BC, probe 4096 environments, then launch v4."""
 from pathlib import Path
 import os,sys,json,subprocess,hashlib,time
-root=Path('/home/zjh/Evolution_PC');work=root/'Isaaclab_other'
+root=Path(__file__).resolve().parents[1];work=root/'Isaaclab_other'
 out=root/'outputs/strike_v3_training_20261020'
 assets=work/'outputs/mechanical_evolution/rigid_palm_smoke_20261017_baseline/phenotypes/a1104f889e1574a32bee519c96e7d5490250a9ecec9aa54edd517575b472d272/assets'
-env=dict(os.environ,EVOLUTION_ROOT=str(root),ISAACLAB_ROOT='/home/zjh/IsaacLab',CONDA_PREFIX='/home/zjh/miniconda3/envs/evolution_isaaclab',TERM='xterm',PYTHONUNBUFFERED='1',ACCEPT_EULA='Y',PRIVACY_CONSENT='Y',CUDA_VISIBLE_DEVICES='0',ISAAC_SIM_SETUP='/dev/null',OMP_NUM_THREADS='8',MKL_NUM_THREADS='8',EVOLUTION_STRIKE_BC_MODE='1',EVOLUTION_BRANCH_BC_MODE='1',EVOLUTION_STRIKE_SCENE_PRESET='open_grasp_v4',EVOLUTION_STRIKE_V4_TOOL_WIDTH_M='0.018',EVOLUTION_STRIKE_V4_PREGRASP='0.0')
+env=dict(os.environ,EVOLUTION_ROOT=str(root),ISAACLAB_ROOT=os.environ['ISAACLAB_ROOT'],CONDA_PREFIX=os.environ.get('CONDA_PREFIX',sys.prefix),TERM='xterm',PYTHONUNBUFFERED='1',ACCEPT_EULA='Y',PRIVACY_CONSENT='Y',CUDA_VISIBLE_DEVICES='0',ISAAC_SIM_SETUP='/dev/null',OMP_NUM_THREADS='8',MKL_NUM_THREADS='8',EVOLUTION_STRIKE_BC_MODE='1',EVOLUTION_BRANCH_BC_MODE='1',EVOLUTION_STRIKE_SCENE_PRESET='open_grasp_v4',EVOLUTION_STRIKE_V4_TOOL_WIDTH_M='0.018',EVOLUTION_STRIKE_V4_PREGRASP='0.0')
 status={'experiment':'exp_20261020_free_tool_v4_BC15g_v2','stages':[]}
 def save(): (out/'pipeline_status.json').write_text(json.dumps(status,indent=2))
 def run(label,cmd,timeout=3600):

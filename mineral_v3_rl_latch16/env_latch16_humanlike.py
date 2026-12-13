@@ -9,8 +9,11 @@ Upgrades over v1:
 """
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
 
-REPO_ROOT = Path("/home/zjh/ax50_hand_vnext_20261205")
+
+REPO_ROOT = Path(f"{_ROOT}")
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "scripts/nov20/ax50_latch16"))
 
@@ -19,7 +22,6 @@ from ax50_hand_vnext.prototype import PrototypeHand, DISTAL_FINGERS
 import numpy as np
 import torch
 import warp as wp
-if "/home/zjh/mineral_v3_rl_multi5" not in sys.path: sys.path.insert(0, "/home/zjh/mineral_v3_rl_multi5")
 from p0_mjcf_patch import apply_p0_builder_excludes, apply_p0_mjw_physics
 import newton
 from scipy.spatial.transform import Rotation as R

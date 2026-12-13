@@ -1,13 +1,15 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import os
 os.environ['MUJOCO_GL'] = 'egl'
 import subprocess, sys
-from pathlib import Path
 import numpy as np
 import torch
 from PIL import Image, ImageDraw
 
-sys.path.insert(0, '/home/zjh/mineral_v3_rl_multi5')
-sys.path.insert(0, '/home/zjh/mineral_v3_vla_4task')
 
 from env_humanlike_gpu import MineralV3Multi5GPUEnv as HumanlikeMultiEnv
 from train_ppo_humanlike import ActorCritic as MultiAC
@@ -47,15 +49,15 @@ def annotate(head_rgb, wrist_rgb, title, step_i, pen_mm, self_n, extra_txt):
 
 
 def main():
-    out_dir = Path('/home/zjh/mineral_v3_vla_4task/runs/humanlike_v2_videos')
+    out_dir = Path(f'{_DATA}/mineral_v3_vla_4task/runs/humanlike_v2_videos')
     out_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device('cuda:0')
     N = 32
 
     for idx, sc, title in [(2, 'handle13', 'handle13 HL-V2'), (4, 'fruit02', 'fruit02 HL-V2')]:
-        ck_p = f'/home/zjh/mineral_v3_rl_multi5/runs_humanlike_v2/{sc}_s2/ckpt_best.pt'
+        ck_p = f'{_DATA}/mineral_v3_rl_multi5/runs_humanlike_v2/{sc}_s2/ckpt_best.pt'
         if not Path(ck_p).exists():
-            ck_p = f'/home/zjh/mineral_v3_rl_multi5/runs_humanlike_v2/{sc}_s1/ckpt_best.pt'
+            ck_p = f'{_DATA}/mineral_v3_rl_multi5/runs_humanlike_v2/{sc}_s1/ckpt_best.pt'
         env = HumanlikeMultiEnv(sc, num_envs=N, seed=999)
         ren = DualCamEGLRenderer(env.solver.mj_model, sc, width=384, height=384)
         ac = MultiAC(env.obs_dim, env.act_dim).cuda()

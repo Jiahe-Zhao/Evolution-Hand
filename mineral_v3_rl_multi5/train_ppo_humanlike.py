@@ -1,9 +1,12 @@
 """All-GPU Batched RSL-RL PPO Trainer for Mineral v3 Multi-Scene Suite (5 concurrent scenes on RTX 4090)."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import argparse
 import json
-import sys
 import time
-from pathlib import Path
 from collections import deque
 
 import numpy as np
@@ -11,7 +14,6 @@ import torch
 import torch.nn as nn
 from torch.distributions import Normal
 
-sys.path.insert(0, "/home/zjh/mineral_v3_rl_multi5")
 from env_humanlike_gpu import MineralV3Multi5GPUEnv, SCENE_CONFIGS
 
 
@@ -101,7 +103,7 @@ def main():
     p.add_argument("--out-dir", type=str, default="")
     args = p.parse_args()
 
-    out_dir = Path(args.out_dir) if args.out_dir else Path(f"/home/zjh/mineral_v3_rl_multi5/runs_p0_v3/{args.scene}")
+    out_dir = Path(args.out_dir) if args.out_dir else Path(f"{_DATA}/mineral_v3_rl_multi5/runs_p0_v3/{args.scene}")
     out_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda:0")
 

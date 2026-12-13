@@ -7,7 +7,7 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-ROOT = Path('/home/zjh/Evolution_PC')
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'scripts/unpack_ax50.py').is_file())
 sys.path.insert(0, str(ROOT / 'outputs/ax50_visualskin_v3_0_0'))
 sys.path.insert(0, str(ROOT / 'scripts/nov20/ax50_keys17'))
 

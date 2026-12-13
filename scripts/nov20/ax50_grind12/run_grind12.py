@@ -29,7 +29,7 @@ stroke_amp = float(os.environ.get('STROKE_AMP', '0.066'))
 t_stroke = float(os.environ.get('T_STROKE', '1.10'))
 GRIP_HALF_W = 0.0074  # 14.8 mm grip ellipsoid width / 2
 
-RIGID_ASSETS = Path('/home/zjh/evolution_rigid_tactile_20261130/assets/rigid_pebble_1130')
+RIGID_ASSETS = next(p for p in Path(__file__).resolve().parents if (p / 'scripts/unpack_ax50.py').is_file()) / 'assets/rigid_pebble_1130'
 cand = json.loads((RIGID_ASSETS / 'candidate.json').read_text())
 anti = json.loads((RIGID_ASSETS / 'antipodal_com0_left.json').read_text())
 q_anti = np.array(anti['q'], dtype=float)

@@ -109,7 +109,7 @@ def _resolve_checkpoint() -> str:
     run_name = next((value for key, value in run_names.items() if key.endswith(f":{env_id}")), None)
     if run_name is None:
         raise FileNotFoundError(f"No {stage} run metadata for {args.task}")
-    root = Path(os.environ.get("EVOLUTION_CODE_ROOT", "/home/zjh/Evolution_PC"))
+    root = Path(os.environ.get("EVOLUTION_CODE_ROOT", Path(__file__).resolve().parents[2]))
     nn_dir = root / "evolution_tasks" / "logs" / "evolution_task" / run_name / "nn"
     named = nn_dir / "evolution_task.pth"
     if named.is_file():
@@ -225,7 +225,7 @@ def _prepare_morphology(output_dir: Path) -> MorphologyContext | None:
     if not args.individual_key:
         raise ValueError("--lineage_json requires --individual_key")
 
-    code_root = Path(os.environ.get("EVOLUTION_CODE_ROOT", "/home/zjh/Evolution_PC"))
+    code_root = Path(os.environ.get("EVOLUTION_CODE_ROOT", Path(__file__).resolve().parents[2]))
     sys.path.insert(0, str(code_root / "Isaaclab_other"))
     from code_to_urdf import generate_urdf_from_dict
     from isaaclab_tool import parse_urdf_and_generate_articulation_cfg

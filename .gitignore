@@ -59,3 +59,4 @@ _isaac_sim/
 # Portable scene environment and regenerated artifacts
 .venv/
 .portable_validation/
+/.local-data/

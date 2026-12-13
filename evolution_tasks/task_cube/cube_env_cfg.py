@@ -1,3 +1,5 @@
+import os
+from pathlib import Path
 # from isaaclab_tasks.evolution_tasks.current_evolution_agent.human_hand_414 import CURRENT_HAND_CFG
 from isaaclab_tasks.evolution_tasks.current_evolution_agent.human_mirror_hand_414 import CURRENT_HAND_CFG
 # from isaaclab_tasks.evolution_tasks.current_evolution_agent.current_hand_cfg import CURRENT_HAND_CFG
@@ -119,7 +121,7 @@ class EventCfg:
 class HandEnvCfg(DirectRLEnvCfg):
     # Configuration for the environment
 
-    urdf_path = "/share/home/zjh/Evolution/Isaaclab_other/human_mirror_hand_414.urdf"
+    urdf_path = str(Path(os.environ.get("EVOLUTION_CODE_ROOT", Path(__file__).resolve().parents[2])) / "Isaaclab_other" / "human_mirror_hand_414.urdf")
 
     # urdf_path = "/share/home/zjh/IsaacLab/source/isaaclab_tasks/isaaclab_tasks/evolution_tasks/current_evolution_agent/urdf/current_agent.urdf"
     observation_number = 341

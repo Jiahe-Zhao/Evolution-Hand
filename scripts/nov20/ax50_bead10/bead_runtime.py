@@ -6,8 +6,8 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-ROOT = Path("/home/zjh/Evolution_PC")
-RIGID_REPO = Path("/home/zjh/evolution_rigid_tactile_20261130")
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'scripts/unpack_ax50.py').is_file())
+RIGID_REPO = next(p for p in Path(__file__).resolve().parents if (p / 'scripts/unpack_ax50.py').is_file())
 sys.path.insert(0, str(RIGID_REPO))
 
 from ax50_rigid import HandRuntime

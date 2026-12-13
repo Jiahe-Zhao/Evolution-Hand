@@ -8,7 +8,7 @@ import numpy as np
 from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation as R
 
-ROOT = Path('/home/zjh/Evolution_PC'); OUT = ROOT / 'outputs/nov20/ax50_stack09'
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'scripts/unpack_ax50.py').is_file()); OUT = ROOT / 'outputs/nov20/ax50_stack09'
 m = mj.MjModel.from_binary_path(str(ROOT / 'outputs/nov20/ax50_keys17/left_ik.mjb')); d = mj.MjData(m)
 ids = [next(i for i in range(m.nbody) if m.body(i).name.endswith(n)) for n in ['link_1_2', 'link_2_3']]
 slots = np.array([0, 1, 2, 3, 16, 17, 18, 19, 20])

@@ -1,15 +1,18 @@
 """Collect 64 randomized natural Mineral v3 Scene 16 demos with chunk-relative target positions (SmolVLA/ACT format)."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import os
 os.environ["MUJOCO_GL"] = "egl"
 
-import sys
 import time
-from pathlib import Path
 import numpy as np
 import torch
 
-sys.path.insert(0, "/home/zjh/mineral_v3_rl_latch16")
-sys.path.insert(0, "/home/zjh/mineral_v3_vla_rft")
+sys.path.insert(0, f"{_ROOT}/mineral_v3_rl_latch16")
+sys.path.insert(0, f"{_ROOT}/mineral_v3_vla_rft")
 
 from env_gpu_v2 import MineralV3Latch16GPUEnvV2
 from fast_render import FastLatchEGLRenderer
@@ -161,7 +164,7 @@ def main():
     obs_mean = ds_obs.mean(dim=0)
     obs_std = ds_obs.std(dim=0).clamp(min=1e-4)
 
-    out_path = Path("/home/zjh/mineral_v3_vla_rft/demos_natural_vla.pt")
+    out_path = Path(f"{_DATA}/mineral_v3_vla_rft/demos_natural_vla.pt")
     torch.save(
         {
             "rgb": ds_rgb,

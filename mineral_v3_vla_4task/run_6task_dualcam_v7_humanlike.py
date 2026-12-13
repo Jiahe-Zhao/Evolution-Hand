@@ -1,29 +1,28 @@
-"""Unified 6-Task Humanlike Privilege-Free Dual-Camera SmolVLM2-500M (V6):
+"""Unified 6-Task Humanlike Privilege-Free Dual-Camera SmolVLM2-500M (V7):
   - Dataset: demos_6task_dualcam_v7_humanlike.pt (ALL 6 tasks clean humanlike under P0 physics)
-  - Stage 1: SFT 6000 steps (unfreeze_last_k=2, balanced 6-task batches)
+  - Stage 1: SFT 7000 steps (unfreeze_last_k=2, balanced 6-task batches)
   - Stage 2: 50-Round Joint-Batch Per-Chunk RFT with:
       * Humanlike anti-hack envs for latch16 (HL-V1), handle13 (20-step hook-hold), fruit02 (20-step opposing-pinch)
       * Opposing-pinch gated fruit02 progress reward (zero tossing loophole!)
       * exec_steps=2 (40ms replanning) on latch16, fruit02, nut15; exec_steps=4 on keys17, handle13, pebble07
       * Frozen VLM backbone + KL anchor + balanced SFT anchor
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import os
 os.environ["MUJOCO_GL"] = "egl"
 
 import copy
 import json
-import sys
 import time
-from pathlib import Path
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-sys.path.insert(0, "/home/zjh/mineral_v3_rl_latch16")
-sys.path.insert(0, "/home/zjh/mineral_v3_rl_multi5")
-sys.path.insert(0, "/home/zjh/mineral_v3_vla_rft")
-sys.path.insert(0, "/home/zjh/mineral_v3_vla_4task")
 
 from env_latch16_humanlike import MineralV3Latch16GPUEnvV2 as HumanlikeLatch16Env
 from env_humanlike_gpu import MineralV3Multi5GPUEnv as HumanlikeMultiEnv
@@ -242,11 +241,13 @@ def collect_dual_rollouts(policy, env, ren, tid, obs_mean, obs_std, chunk_scale,
 
 
 def main():
-    out_dir = Path("/home/zjh/mineral_v3_vla_4task/runs/dualcam_6task_v7_humanlike_sft7k_rft50")
+    out_dir = Path(f"{_DATA}/mineral_v3_vla_4task/runs/dualcam_6task_v7_humanlike_sft7k_rft50")
+    if out_dir.exists() and any(out_dir.iterdir()):
+        raise FileExistsError(f"Preserving previous run: {out_dir}. Choose a fresh EVOLUTION_DATA.")
     out_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda:0")
 
-    ds = torch.load("/home/zjh/mineral_v3_vla_4task/demos_6task_dualcam_v7_humanlike.pt", map_location="cpu", weights_only=False)
+    ds = torch.load(f"{_DATA}/mineral_v3_vla_4task/demos_6task_dualcam_v7_humanlike.pt", map_location="cpu", weights_only=False)
     ds_h, ds_w, ds_obs, ds_chunk, ds_tid = ds["head_u8"], ds["wrist_u8"], ds["obs"], ds["chunk"], ds["task_id"]
     obs_mean = ds["obs_mean"].to(device)
     obs_std = ds["obs_std"].to(device)
@@ -337,7 +338,7 @@ def main():
     opt_rft = torch.optim.AdamW([p for p in policy.parameters() if p.requires_grad], lr=2e-5, weight_decay=1e-4)
     joint_rounds = 50
     clip_eps, kl_coef, sft_anchor_coef = 0.2, 0.10, 0.15
-    history = [{"phase": "v6_sft_eval", "round": 0, "avg_sr": avg_sr0, "avg_pass": avg_ps0, "tasks": base_evals}]
+    history = [{"phase": "v7_sft_eval", "round": 0, "avg_sr": avg_sr0, "avg_pass": avg_ps0, "tasks": base_evals}]
     best_pass_key = (avg_ps0, avg_sr0)
     best_sr_key = (avg_sr0, avg_ps0)
 
@@ -392,7 +393,7 @@ def main():
             asr = round(float(np.mean([r["sr_pct"] for r in evs])), 1)
             aps = round(float(np.mean([r["pass_pct"] for r in evs])), 1)
             print(f"[V7 RFT {rnd:2d}/{joint_rounds}] {time.perf_counter()-t0:4.1f}s | kl={kl_m:.4f} | avg_SR={asr:.1f}% avg_PASS={aps:.1f}% | " + " | ".join(f"{r['task']}:{r['sr_pct']:.0f}/{r['pass_pct']:.0f}(p={r['pen_mm']:.2f})" for r in evs), flush=True)
-            history.append({"phase": f"v6_rft_{rnd}", "round": rnd, "kl": kl_m, "avg_sr": asr, "avg_pass": aps, "tasks": evs})
+            history.append({"phase": f"v7_rft_{rnd}", "round": rnd, "kl": kl_m, "avg_sr": asr, "avg_pass": aps, "tasks": evs})
             if (aps, asr) > best_pass_key:
                 best_pass_key = (aps, asr)
                 torch.save({"model": policy.state_dict(), "obs_mean": obs_mean, "obs_std": obs_std, "chunk_scale": chunk_scale, "task_names": TASK_NAMES, "task_prompts": prompts, "exec_steps_map": EXEC_STEPS_MAP}, out_dir / "vla_dualcam6_v7_rft_best_pass.pt")

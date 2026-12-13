@@ -23,7 +23,7 @@ y_start_off = float(os.environ.get('Y0_OFF', '0.000'))
 z_app = float(os.environ.get('Z_APP', '0.020'))
 kz_adm = float(os.environ.get('KZ', '0.000012'))
 
-RIGID_ASSETS = Path('/home/zjh/evolution_rigid_tactile_20261130/assets/rigid_pebble_1130')
+RIGID_ASSETS = next(p for p in Path(__file__).resolve().parents if (p / 'scripts/unpack_ax50.py').is_file()) / 'assets/rigid_pebble_1130'
 cand = json.loads((RIGID_ASSETS / 'candidate.json').read_text())
 anti = json.loads((RIGID_ASSETS / 'antipodal_com0_left.json').read_text())
 lp_ix = np.array(anti['pad_local'][1], dtype=float)

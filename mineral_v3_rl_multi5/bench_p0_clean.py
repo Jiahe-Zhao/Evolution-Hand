@@ -1,5 +1,9 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import json, sys, time, numpy as np, torch
-sys.path.insert(0, '/home/zjh/mineral_v3_rl_multi5')
 from bench_p0_ablation import make_env
 from train_ppo_multi5 import ActorCritic
 import newton, warp as wp
@@ -7,7 +11,7 @@ import newton, warp as wp
 
 def test_pebble07(label, flags, z_off=0.015, sc=0.55):
     N = 32
-    cand = json.loads(open('/home/zjh/ax50_hand_vnext_20261205/assets/rigid_pebble_1130/candidate.json').read())
+    cand = json.loads(open(f'{_ROOT}/assets/rigid_pebble_1130/candidate.json').read())
     env = make_env('pebble07', flags, num_envs=N, seed=104)
     q_base = env.init_q_single.clone()
     env.q_view[0] = q_base
@@ -138,6 +142,6 @@ test_pebble07('d+s+e (sc=0.70)', P0_CLEAN, sc=0.70)
 test_pebble07('all_no4 (sc=0.70)', P0_CLEAN_SOLREF, sc=0.70)
 
 for lbl, fl in [('baseline', set()), ('damp+solv+excl', P0_CLEAN), ('all_no_condim4', P0_CLEAN_SOLREF)]:
-    test_ppo('keys17', '/home/zjh/mineral_v3_rl_multi5/runs_v5/keys17/ckpt_best.pt', lbl, fl)
-    test_ppo('handle13', '/home/zjh/mineral_v3_rl_multi5/runs_v3/handle13/ckpt_best.pt', lbl, fl)
+    test_ppo('keys17', f'{_DATA}/mineral_v3_rl_multi5/runs_v5/keys17/ckpt_best.pt', lbl, fl)
+    test_ppo('handle13', f'{_DATA}/mineral_v3_rl_multi5/runs_v3/handle13/ckpt_best.pt', lbl, fl)
     test_stack09(lbl, fl)

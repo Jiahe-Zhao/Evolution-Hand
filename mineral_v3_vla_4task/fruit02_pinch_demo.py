@@ -4,21 +4,22 @@ Discovered via 256-parallel GPU-CEM on env_humanlike_gpu("fruit02"):
   - Natural 3-finger opposing tripod pinch (thumb opposing index + middle, opp_cos < -0.6)
   - 20-step continuous lifted hold (>= 35mm), zero tossing, pen < 0.8mm, self = 0.00N.
 """
-import json
-import subprocess
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
+import json
+import subprocess
 import numpy as np
 import torch
 from PIL import Image, ImageDraw
 
-sys.path.insert(0, "/home/zjh/mineral_v3_rl_multi5")
-sys.path.insert(0, "/home/zjh/mineral_v3_vla_4task")
 from env_humanlike_gpu import MineralV3Multi5GPUEnv as HumanlikeFruitEnv
 from dual_cam_render import DualCamEGLRenderer
 import newton
 
-CAND_PATH = "/home/zjh/ax50_hand_vnext_20261205/assets/rigid_pebble_1130/candidate.json"
+CAND_PATH = f"{_ROOT}/assets/rigid_pebble_1130/candidate.json"
 
 # CEM-verified clean opposing-pinch parameters (58/256 STRICT PASS, pen=0.00mm, self=0.00N)
 DEFAULT_PARAMS = dict(
@@ -216,7 +217,7 @@ if __name__ == "__main__":
     print(f"Rendering env #{best_i}: won={bool(won[best_i])} steps={int(won_step[best_i])} pen={pen_trajs[best_i][-1]:.2f}mm self={slf_trajs[best_i][-1]:.2f}N")
 
     ren = DualCamEGLRenderer(env.solver.mj_model, "fruit02", width=384, height=384)
-    out_dir = Path("/home/zjh/mineral_v3_vla_4task/videos_humanlike_v2")
+    out_dir = Path(f"{_DATA}/mineral_v3_vla_4task/videos_humanlike_v2")
     out_dir.mkdir(parents=True, exist_ok=True)
     frames = []
     T = len(q_trajs[best_i])

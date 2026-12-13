@@ -1,20 +1,23 @@
 """End-to-end SmolVLM2-500M Chunk-Relative VLA: SFT Cold-Start + Online Chunk-GRPO RFT in simulation."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import os
 os.environ["MUJOCO_GL"] = "egl"
 
 import copy
 import json
-import sys
 import time
-from pathlib import Path
 
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-sys.path.insert(0, "/home/zjh/mineral_v3_rl_latch16")
-sys.path.insert(0, "/home/zjh/mineral_v3_vla_rft")
+sys.path.insert(0, f"{_ROOT}/mineral_v3_rl_latch16")
+sys.path.insert(0, f"{_ROOT}/mineral_v3_vla_rft")
 
 from env_gpu_v2 import MineralV3Latch16GPUEnvV2
 from fast_render import FastLatchEGLRenderer
@@ -108,11 +111,11 @@ def reset_grouped(env, n_groups: int, group_size: int):
 
 
 def main():
-    out_dir = Path("/home/zjh/mineral_v3_vla_rft/runs/smolvla_latch16_v3")
+    out_dir = Path(f"{_DATA}/mineral_v3_vla_rft/runs/smolvla_latch16_v3")
     out_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda:0")
 
-    ds = torch.load("/home/zjh/mineral_v3_vla_rft/demos_natural_vla.pt", map_location="cpu")
+    ds = torch.load(f"{_DATA}/mineral_v3_vla_rft/demos_natural_vla.pt", map_location="cpu")
     ds_rgb = ds["rgb"]
     ds_obs = ds["obs"]
     ds_chunk = ds["chunk"]

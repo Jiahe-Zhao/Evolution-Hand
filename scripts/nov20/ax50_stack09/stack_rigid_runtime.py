@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial.transform import Rotation as R
 
-RIGID_REPO = Path('/home/zjh/evolution_rigid_tactile_20261130')
+RIGID_REPO = next(p for p in Path(__file__).resolve().parents if (p / 'scripts/unpack_ax50.py').is_file())
 if str(RIGID_REPO) not in sys.path:
     sys.path.insert(0, str(RIGID_REPO))
 
@@ -14,7 +14,7 @@ from ax50_rigid import HandRuntime  # noqa: E402
 import newton  # noqa: E402
 from newton._src.sim.builder import _BuilderShapeCollisionFilterPairs  # noqa: E402
 
-ROOT = Path('/home/zjh/Evolution_PC')
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'scripts/unpack_ax50.py').is_file())
 OUT_DIR = ROOT / 'outputs/nov20/ax50_stack09'
 SRC_XML = ROOT / 'outputs/nov20/stack09/stack09.xml'
 CLEAN_XML = OUT_DIR / 'stack_clean.xml'

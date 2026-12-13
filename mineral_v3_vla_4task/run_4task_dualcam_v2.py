@@ -3,22 +3,22 @@
   Stage 2: 50-round Frozen-VLM Joint-Batch Per-Chunk Online GRPO RFT (all 4 tasks per update!)
 ZERO privileged object ground truth across all 4 tasks!
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import os
 os.environ["MUJOCO_GL"] = "egl"
 
 import copy
 import json
-import sys
 import time
-from pathlib import Path
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-sys.path.insert(0, "/home/zjh/mineral_v3_rl_latch16")
-sys.path.insert(0, "/home/zjh/mineral_v3_rl_multi5")
-sys.path.insert(0, "/home/zjh/mineral_v3_vla_4task")
 
 from env_gpu_v2 import MineralV3Latch16GPUEnvV2
 from env_multi5_gpu import MineralV3Multi5GPUEnv
@@ -198,11 +198,11 @@ def collect_dual_rollouts(policy, env, ren, tid, obs_mean, obs_std, chunk_scale,
 
 
 def main():
-    out_dir = Path("/home/zjh/mineral_v3_vla_4task/runs/dualcam_4task_v2_sft5k_rft50")
+    out_dir = Path(f"{_DATA}/mineral_v3_vla_4task/runs/dualcam_4task_v2_sft5k_rft50")
     out_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda:0")
 
-    ds = torch.load("/home/zjh/mineral_v3_vla_4task/demos_4task_dualcam_v2.pt", map_location="cpu")
+    ds = torch.load(f"{_DATA}/mineral_v3_vla_4task/demos_4task_dualcam_v2.pt", map_location="cpu")
     ds_h, ds_w, ds_obs, ds_chunk, ds_tid = ds.get("head_rgb", ds["head_u8"]), ds.get("wrist_rgb", ds["wrist_u8"]), ds["obs"], ds["chunk"], ds["task_id"]
     obs_mean = ds["obs_mean"].to(device)
     obs_std = ds["obs_std"].to(device)

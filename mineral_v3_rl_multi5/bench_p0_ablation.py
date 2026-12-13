@@ -1,5 +1,9 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import json, sys, time, numpy as np, torch
-sys.path.insert(0, '/home/zjh/mineral_v3_rl_multi5')
 import env_multi5_gpu_v4 as ev4
 from env_multi5_gpu_v4 import MineralV3Multi5GPUEnv
 from train_ppo_multi5 import ActorCritic
@@ -106,7 +110,7 @@ def make_env(scene_name, flags, num_envs=32, seed=104):
 
 def bench_pebble07(label, flags):
     N = 32
-    cand = json.loads(open('/home/zjh/ax50_hand_vnext_20261205/assets/rigid_pebble_1130/candidate.json').read())
+    cand = json.loads(open(f'{_ROOT}/assets/rigid_pebble_1130/candidate.json').read())
     env = make_env('pebble07', flags, num_envs=N, seed=104)
     q_base = env.init_q_single.clone()
     env.q_view[0] = q_base

@@ -7,23 +7,22 @@
       * exec_steps=2 (40ms replanning) on latch16, fruit02, nut15; exec_steps=4 on keys17, handle13, pebble07
       * Frozen VLM backbone + KL anchor + balanced SFT anchor
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import os
 os.environ["MUJOCO_GL"] = "egl"
 
 import copy
 import json
-import sys
 import time
-from pathlib import Path
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-sys.path.insert(0, "/home/zjh/mineral_v3_rl_latch16")
-sys.path.insert(0, "/home/zjh/mineral_v3_rl_multi5")
-sys.path.insert(0, "/home/zjh/mineral_v3_vla_rft")
-sys.path.insert(0, "/home/zjh/mineral_v3_vla_4task")
 
 from env_latch16_humanlike import MineralV3Latch16GPUEnvV2 as HumanlikeLatch16Env
 from env_humanlike_gpu import MineralV3Multi5GPUEnv as HumanlikeMultiEnv
@@ -241,11 +240,11 @@ def collect_dual_rollouts(policy, env, ren, tid, obs_mean, obs_std, chunk_scale,
 
 
 def main():
-    out_dir = Path("/home/zjh/mineral_v3_vla_4task/runs/dualcam_6task_v6_humanlike_sft6k_rft50")
+    out_dir = Path(f"{_DATA}/mineral_v3_vla_4task/runs/dualcam_6task_v6_humanlike_sft6k_rft50")
     out_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda:0")
 
-    ds = torch.load("/home/zjh/mineral_v3_vla_4task/demos_6task_dualcam_v6_humanlike.pt", map_location="cpu", weights_only=False)
+    ds = torch.load(f"{_DATA}/mineral_v3_vla_4task/demos_6task_dualcam_v6_humanlike.pt", map_location="cpu", weights_only=False)
     ds_h, ds_w, ds_obs, ds_chunk, ds_tid = ds["head_u8"], ds["wrist_u8"], ds["obs"], ds["chunk"], ds["task_id"]
     obs_mean = ds["obs_mean"].to(device)
     obs_std = ds["obs_std"].to(device)

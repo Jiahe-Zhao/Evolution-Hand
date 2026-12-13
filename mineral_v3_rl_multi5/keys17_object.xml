@@ -1,0 +1,23 @@
+<mujoco model="keys17_object">
+  <compiler angle="radian" />
+  <worldbody>
+    <geom name="floor" type="plane" size="1 1 .01" pos="0 0 0" rgba=".35 .39 .42 1" friction="1 .01 .001" contype="2" conaffinity="3" />
+    <geom name="deck" type="box" pos="-.114 -.028 .080" size=".035 .043 .002" rgba=".23 .27 .32 1" mass="1" contype="2" conaffinity="1" />
+    <body name="key0" pos="-0.123 0.001 .096">
+      <joint name="slide0" type="slide" axis="0 0 -1" range="0 .004" damping=".8" armature=".001" stiffness="2.0" />
+      <geom name="cap0" type="box" pos="0 0 0" size=".009 .0075 .002" rgba=".85 .35 .18 1" mass=".004" contype="2" conaffinity="1" />
+    </body>
+    <body name="key1" pos="-0.128 -0.018 .096">
+      <joint name="slide1" type="slide" axis="0 0 -1" range="0 .004" damping=".8" armature=".001" stiffness="2.0" />
+      <geom name="cap1" type="box" pos="0 0 0" size=".009 .0075 .002" rgba=".86 .65 .15 1" mass=".004" contype="2" conaffinity="1" />
+    </body>
+    <body name="key2" pos="-0.118 -0.037 .096">
+      <joint name="slide2" type="slide" axis="0 0 -1" range="0 .004" damping=".8" armature=".001" stiffness="2.0" />
+      <geom name="cap2" type="box" pos="0 0 0" size=".009 .0075 .002" rgba=".19 .62 .56 1" mass=".004" contype="2" conaffinity="1" />
+    </body>
+    <body name="key3" pos="-0.097 -0.056 .096">
+      <joint name="slide3" type="slide" axis="0 0 -1" range="0 .004" damping=".8" armature=".001" stiffness="2.0" />
+      <geom name="cap3" type="box" pos="0 0 0" size=".009 .0075 .002" rgba=".25 .51 .83 1" mass=".004" contype="2" conaffinity="1" />
+    </body>
+  </worldbody>
+</mujoco>

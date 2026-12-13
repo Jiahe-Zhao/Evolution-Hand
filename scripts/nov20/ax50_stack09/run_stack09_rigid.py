@@ -29,7 +29,7 @@ place_dx = float(os.environ.get('PLACE_DX', '0.0000'))
 place_dy = float(os.environ.get('PLACE_DY', '0.0000'))
 UPPER_HALF_W = 0.0060  # 12 mm narrow width / 2
 
-RIGID_ASSETS = Path('/home/zjh/evolution_rigid_tactile_20261130/assets/rigid_pebble_1130')
+RIGID_ASSETS = next(p for p in Path(__file__).resolve().parents if (p / 'scripts/unpack_ax50.py').is_file()) / 'assets/rigid_pebble_1130'
 cand = json.loads((RIGID_ASSETS / 'candidate.json').read_text())
 anti = json.loads((RIGID_ASSETS / 'antipodal_com0_left.json').read_text())
 q_anti = np.array(anti['q'], dtype=float)

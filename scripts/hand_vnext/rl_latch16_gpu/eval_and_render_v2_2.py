@@ -1,20 +1,23 @@
 """Deterministic offline evaluation (1000Hz & 4000Hz) + Mineral v3 MP4 video rendering."""
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import subprocess
 import numpy as np
 import torch
 
-sys.path.insert(0, "/home/zjh/mineral_v3_rl_latch16")
+sys.path.insert(0, f"{_ROOT}/mineral_v3_rl_latch16")
 from env_gpu_v2 import MineralV3Latch16GPUEnvV2, RAD2DEG
 from train_ppo_gpu_v2 import ActorCritic, RunningMeanStdGPU
 
-sys.path.insert(0, "/home/zjh/ax50_hand_vnext_20261205/scripts/hand_vnext")
+sys.path.insert(0, f"{_ROOT}/scripts/hand_vnext")
 import render_mineral_v3_latch as rml
 from PIL import Image, ImageDraw
 
-CKPT_PATH = "/home/zjh/mineral_v3_rl_latch16/runs/left_n2048_v2_2/ckpt_iter1100.pt"
-OUT_DIR = Path("/home/zjh/mineral_v3_rl_latch16/runs/left_n2048_v2_2")
+CKPT_PATH = f"{_DATA}/mineral_v3_rl_latch16/runs/left_n2048_v2_2/ckpt_iter1100.pt"
+OUT_DIR = Path(f"{_DATA}/mineral_v3_rl_latch16/runs/left_n2048_v2_2")
 
 
 def eval_config(dt, substeps, iterations, n_envs=64, seed=20261208, record_best=False):

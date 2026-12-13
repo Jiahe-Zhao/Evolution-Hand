@@ -2,22 +2,25 @@
 Collects rollouts from ALL 4 tasks per round and applies ONE joint balanced GRPO update
 (eliminates round-robin cross-task gradient interference & KL spikes!).
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import os
 os.environ["MUJOCO_GL"] = "egl"
 
 import copy
 import json
-import sys
 import time
-from pathlib import Path
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-sys.path.insert(0, "/home/zjh/mineral_v3_rl_latch16")
-sys.path.insert(0, "/home/zjh/mineral_v3_rl_multi5")
-sys.path.insert(0, "/home/zjh/mineral_v3_vla_4task")
+sys.path.insert(0, f"{_ROOT}/mineral_v3_rl_latch16")
+sys.path.insert(0, f"{_ROOT}/mineral_v3_rl_multi5")
+sys.path.insert(0, f"{_ROOT}/mineral_v3_vla_4task")
 
 from env_gpu_v2 import MineralV3Latch16GPUEnvV2
 from env_multi5_gpu import MineralV3Multi5GPUEnv
@@ -135,12 +138,12 @@ def collect_task_rollouts(policy, env, renderer, tid, obs_mean, obs_std, chunk_s
 
 
 def main():
-    sft_dir = Path("/home/zjh/mineral_v3_vla_4task/runs/sft_4task_privfree_v2")
-    out_dir = Path("/home/zjh/mineral_v3_vla_4task/runs/rft_4task_joint")
+    sft_dir = Path(f"{_DATA}/mineral_v3_vla_4task/runs/sft_4task_privfree_v2")
+    out_dir = Path(f"{_DATA}/mineral_v3_vla_4task/runs/rft_4task_joint")
     out_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda:0")
 
-    ds = torch.load("/home/zjh/mineral_v3_vla_4task/demos_4task_privfree.pt", map_location="cpu")
+    ds = torch.load(f"{_DATA}/mineral_v3_vla_4task/demos_4task_privfree.pt", map_location="cpu")
     ds_rgb, ds_obs, ds_chunk, ds_tid = ds["rgb"], ds["obs"], ds["chunk"], ds["task_id"]
     ckpt = torch.load(sft_dir / "vla_4task_sft.pt", map_location=device, weights_only=False)
     obs_mean, obs_std, chunk_scale = ckpt["obs_mean"].to(device), ckpt["obs_std"].to(device), ckpt["chunk_scale"].to(device)

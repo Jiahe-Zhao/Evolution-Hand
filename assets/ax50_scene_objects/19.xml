@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="mechanical_v2_motion_contact_v3_arboreal_comparative_prior_v1_left">
+ <compiler angle="radian" />
+ <asset>
+  <mesh name="edge0a" vertex="-0.025 -0.016 -0.0004 -0.025 -0.016 0.0004 -0.025 0.016 -0.0004 -0.025 0.016 0.0004 -0.027 -0.015 -0.00021 -0.027 -0.015 0.00021 -0.027 0.015 -0.00021 -0.027 0.015 0.00021" />
+  <mesh name="edge0b" vertex="0.025 -0.016 -0.0004 0.025 -0.016 0.0004 0.025 0.016 -0.0004 0.025 0.016 0.0004 0.027 -0.015 -0.00021 0.027 -0.015 0.00021 0.027 0.015 -0.00021 0.027 0.015 0.00021" />
+  <mesh name="edge1a" vertex="-0.025 -0.016 -0.0004 -0.025 -0.016 0.0004 -0.025 0.016 -0.0004 -0.025 0.016 0.0004 -0.027 -0.015 -0.00021 -0.027 -0.015 0.00021 -0.027 0.015 -0.00021 -0.027 0.015 0.00021" />
+  <mesh name="edge1b" vertex="0.025 -0.016 -0.0004 0.025 -0.016 0.0004 0.025 0.016 -0.0004 0.025 0.016 0.0004 0.027 -0.015 -0.00021 0.027 -0.015 0.00021 0.027 0.015 -0.00021 0.027 0.015 0.00021" />
+  <mesh name="edge2a" vertex="-0.025 -0.016 -0.0004 -0.025 -0.016 0.0004 -0.025 0.016 -0.0004 -0.025 0.016 0.0004 -0.027 -0.015 -0.00021 -0.027 -0.015 0.00021 -0.027 0.015 -0.00021 -0.027 0.015 0.00021" />
+  <mesh name="edge2b" vertex="0.025 -0.016 -0.0004 0.025 -0.016 0.0004 0.025 0.016 -0.0004 0.025 0.016 0.0004 0.027 -0.015 -0.00021 0.027 -0.015 0.00021 0.027 0.015 -0.00021 0.027 0.015 0.00021" />
+  <mesh name="edge3a" vertex="-0.025 -0.016 -0.0004 -0.025 -0.016 0.0004 -0.025 0.016 -0.0004 -0.025 0.016 0.0004 -0.027 -0.015 -0.00021 -0.027 -0.015 0.00021 -0.027 0.015 -0.00021 -0.027 0.015 0.00021" />
+  <mesh name="edge3b" vertex="0.025 -0.016 -0.0004 0.025 -0.016 0.0004 0.025 0.016 -0.0004 0.025 0.016 0.0004 0.027 -0.015 -0.00021 0.027 -0.015 0.00021 0.027 0.015 -0.00021 0.027 0.015 0.00021" />
+  <mesh name="edge4a" vertex="-0.025 -0.016 -0.0004 -0.025 -0.016 0.0004 -0.025 0.016 -0.0004 -0.025 0.016 0.0004 -0.027 -0.015 -0.00021 -0.027 -0.015 0.00021 -0.027 0.015 -0.00021 -0.027 0.015 0.00021" />
+  <mesh name="edge4b" vertex="0.025 -0.016 -0.0004 0.025 -0.016 0.0004 0.025 0.016 -0.0004 0.025 0.016 0.0004 0.027 -0.015 -0.00021 0.027 -0.015 0.00021 0.027 0.015 -0.00021 0.027 0.015 0.00021" />
+ </asset>
+ <worldbody>
+  <geom name="floor" type="plane" size="1 1 .01" pos="0 0 0" rgba=".35 .39 .42 1" friction="1 .01 .001" contype="2" conaffinity="3" />
+  <light pos="0 0 .55" dir="0 0 -1" diffuse=".8 .8 .8" ambient=".4 .4 .4" />
+  <geom name="deck_table" type="box" pos="-0.111 0.021 0.0335" size=".097 .058 .0335" rgba=".30 .32 .34 1" friction=".85 .005 .0001" contype="2" conaffinity="3" />
+  <body name="card1" pos="-0.123 0.021 0.06742000000000001">
+   <freejoint name="free0" />
+   <geom name="face0" type="box" pos="0 0 0" size=".025 .016 .0004" rgba=".33 .40 .60 1" friction=".85 .005 .0001" contype="2" conaffinity="3" mass="0.0017280000000000002" />
+   <geom name="edge0a" type="mesh" pos="0 0 0" size=".01" rgba=".33 .40 .60 1" friction=".85 .005 .0001" contype="2" conaffinity="3" mesh="edge0a" mass="5.122799999999999e-05" />
+   <geom name="edge0b" type="mesh" pos="0 0 0" size=".01" rgba=".33 .40 .60 1" friction=".85 .005 .0001" contype="2" conaffinity="3" mesh="edge0b" mass="5.122799999999999e-05" />
+  </body>
+  <body name="card2" pos="-0.123 0.021 0.06824000000000001">
+   <freejoint name="free1" />
+   <geom name="face1" type="box" pos="0 0 0" size=".025 .016 .0004" rgba=".71 .44 .30 1" friction=".85 .005 .0001" contype="2" conaffinity="3" mass="0.0017280000000000002" />
+   <geom name="edge1a" type="mesh" pos="0 0 0" size=".01" rgba=".71 .44 .30 1" friction=".85 .005 .0001" contype="2" conaffinity="3" mesh="edge1a" mass="5.122799999999999e-05" />
+   <geom name="edge1b" type="mesh" pos="0 0 0" size=".01" rgba=".71 .44 .30 1" friction=".85 .005 .0001" contype="2" conaffinity="3" mesh="edge1b" mass="5.122799999999999e-05" />
+  </body>
+  <body name="card3" pos="-0.123 0.021 0.06906000000000001">
+   <freejoint name="free2" />
+   <geom name="face2" type="box" pos="0 0 0" size=".025 .016 .0004" rgba=".42 .59 .48 1" friction=".85 .005 .0001" contype="2" conaffinity="3" mass="0.0017280000000000002" />
+   <geom name="edge2a" type="mesh" pos="0 0 0" size=".01" rgba=".42 .59 .48 1" friction=".85 .005 .0001" contype="2" conaffinity="3" mesh="edge2a" mass="5.122799999999999e-05" />
+   <geom name="edge2b" type="mesh" pos="0 0 0" size=".01" rgba=".42 .59 .48 1" friction=".85 .005 .0001" contype="2" conaffinity="3" mesh="edge2b" mass="5.122799999999999e-05" />
+  </body>
+  <body name="card4" pos="-0.123 0.021 0.06988">
+   <freejoint name="free3" />
+   <geom name="face3" type="box" pos="0 0 0" size=".025 .016 .0004" rgba=".82 .69 .46 1" friction=".85 .005 .0001" contype="2" conaffinity="3" mass="0.0017280000000000002" />
+   <geom name="edge3a" type="mesh" pos="0 0 0" size=".01" rgba=".82 .69 .46 1" friction=".85 .005 .0001" contype="2" conaffinity="3" mesh="edge3a" mass="5.122799999999999e-05" />
+   <geom name="edge3b" type="mesh" pos="0 0 0" size=".01" rgba=".82 .69 .46 1" friction=".85 .005 .0001" contype="2" conaffinity="3" mesh="edge3b" mass="5.122799999999999e-05" />
+  </body>
+  <body name="card5" pos="-0.123 0.021 0.07070000000000001">
+   <freejoint name="free4" />
+   <geom name="face4" type="box" pos="0 0 0" size=".025 .016 .0004" rgba=".32 .65 .68 1" friction=".85 .005 .0001" contype="2" conaffinity="3" mass="0.0017280000000000002" />
+   <geom name="edge4a" type="mesh" pos="0 0 0" size=".01" rgba=".32 .65 .68 1" friction=".85 .005 .0001" contype="2" conaffinity="3" mesh="edge4a" mass="5.122799999999999e-05" />
+   <geom name="edge4b" type="mesh" pos="0 0 0" size=".01" rgba=".32 .65 .68 1" friction=".85 .005 .0001" contype="2" conaffinity="3" mesh="edge4b" mass="5.122799999999999e-05" />
+  </body>
+ </worldbody>
+ <actuator />
+ <contact>
+  <pair geom1="face0" geom2="deck_table" friction="0.72 0.72 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge0a" geom2="deck_table" friction="0.72 0.72 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge0b" geom2="deck_table" friction="0.72 0.72 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face1" geom2="deck_table" friction="0.72 0.72 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face1" geom2="face0" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face1" geom2="edge0a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face1" geom2="edge0b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge1a" geom2="deck_table" friction="0.72 0.72 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge1a" geom2="face0" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge1a" geom2="edge0a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge1a" geom2="edge0b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge1b" geom2="deck_table" friction="0.72 0.72 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge1b" geom2="face0" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge1b" geom2="edge0a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge1b" geom2="edge0b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face2" geom2="deck_table" friction="0.72 0.72 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face2" geom2="face0" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face2" geom2="edge0a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face2" geom2="edge0b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face2" geom2="face1" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face2" geom2="edge1a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face2" geom2="edge1b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge2a" geom2="deck_table" friction="0.72 0.72 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge2a" geom2="face0" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge2a" geom2="edge0a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge2a" geom2="edge0b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge2a" geom2="face1" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge2a" geom2="edge1a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge2a" geom2="edge1b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge2b" geom2="deck_table" friction="0.72 0.72 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge2b" geom2="face0" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge2b" geom2="edge0a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge2b" geom2="edge0b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge2b" geom2="face1" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge2b" geom2="edge1a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge2b" geom2="edge1b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face3" geom2="deck_table" friction="0.72 0.72 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face3" geom2="face0" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face3" geom2="edge0a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face3" geom2="edge0b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face3" geom2="face1" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face3" geom2="edge1a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face3" geom2="edge1b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face3" geom2="face2" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face3" geom2="edge2a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face3" geom2="edge2b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3a" geom2="deck_table" friction="0.72 0.72 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3a" geom2="face0" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3a" geom2="edge0a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3a" geom2="edge0b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3a" geom2="face1" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3a" geom2="edge1a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3a" geom2="edge1b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3a" geom2="face2" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3a" geom2="edge2a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3a" geom2="edge2b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3b" geom2="deck_table" friction="0.72 0.72 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3b" geom2="face0" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3b" geom2="edge0a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3b" geom2="edge0b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3b" geom2="face1" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3b" geom2="edge1a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3b" geom2="edge1b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3b" geom2="face2" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3b" geom2="edge2a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge3b" geom2="edge2b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face4" geom2="deck_table" friction="0.72 0.72 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face4" geom2="face0" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face4" geom2="edge0a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face4" geom2="edge0b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face4" geom2="face1" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face4" geom2="edge1a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face4" geom2="edge1b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face4" geom2="face2" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face4" geom2="edge2a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face4" geom2="edge2b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face4" geom2="face3" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face4" geom2="edge3a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="face4" geom2="edge3b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4a" geom2="deck_table" friction="0.72 0.72 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4a" geom2="face0" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4a" geom2="edge0a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4a" geom2="edge0b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4a" geom2="face1" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4a" geom2="edge1a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4a" geom2="edge1b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4a" geom2="face2" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4a" geom2="edge2a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4a" geom2="edge2b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4a" geom2="face3" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4a" geom2="edge3a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4a" geom2="edge3b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4b" geom2="deck_table" friction="0.72 0.72 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4b" geom2="face0" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4b" geom2="edge0a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4b" geom2="edge0b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4b" geom2="face1" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4b" geom2="edge1a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4b" geom2="edge1b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4b" geom2="face2" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4b" geom2="edge2a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4b" geom2="edge2b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4b" geom2="face3" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4b" geom2="edge3a" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+  <pair geom1="edge4b" geom2="edge3b" friction="0.23 0.23 .00005 .000001 .000001" solref="0.003 1" solimp=".95 .99 .0001 .5 2" />
+ </contact>
+</mujoco>

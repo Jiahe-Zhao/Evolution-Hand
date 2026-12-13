@@ -1,10 +1,14 @@
 """All-GPU RSL-RL style PPO trainer for Mineral v3 Scene 16 (Latch)."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import argparse
 import json
 import os
 import resource
 import time
-from pathlib import Path
 
 import torch
 import torch.nn as nn
@@ -103,7 +107,7 @@ def main():
     ap.add_argument("--vf-coef", type=float, default=1.0)
     ap.add_argument("--max-grad-norm", type=float, default=1.0)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--out-dir", type=str, default="/home/zjh/mineral_v3_rl_latch16/runs/left_n1024")
+    ap.add_argument("--out-dir", type=str, default=f"{_DATA}/mineral_v3_rl_latch16/runs/left_n1024")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)

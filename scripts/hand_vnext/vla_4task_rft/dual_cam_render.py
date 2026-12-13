@@ -1,6 +1,11 @@
 """Unified Dual-Camera GPU EGL Renderer (1 Fixed Head Cam + 1 Rigid Palm-Mounted Wrist Cam).
 100% identical camera geometry across ALL Mineral v3 tasks (Sim2Real-aligned).
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import os
 os.environ.setdefault("MUJOCO_GL", "egl")
 
@@ -116,8 +121,8 @@ class DualCamEGLRenderer:
 if __name__ == "__main__":
     import sys
     from PIL import Image, ImageDraw
-    sys.path.insert(0, "/home/zjh/mineral_v3_rl_latch16")
-    sys.path.insert(0, "/home/zjh/mineral_v3_rl_multi5")
+    sys.path.insert(0, f"{_ROOT}/mineral_v3_rl_latch16")
+    sys.path.insert(0, f"{_ROOT}/mineral_v3_rl_multi5")
     from env_gpu_v2 import MineralV3Latch16GPUEnvV2
     from env_multi5_gpu import MineralV3Multi5GPUEnv
     from env_multi5_gpu_v4 import MineralV3Multi5GPUEnv as MineralV3Multi5GPUEnvV4
@@ -141,6 +146,6 @@ if __name__ == "__main__":
         draw.text((col * (W + 4) + 6, 5), f"HEAD (Unified) | {name}", fill=(245, 245, 245))
         draw.text((col * (W + 4) + 6, H + 33), f"WRIST (Palmar Root) | {name}", fill=(160, 225, 255))
         ren.close(); del env
-    out = "/home/zjh/mineral_v3_vla_4task/vla_4task_dualcam_preview.png"
+    out = f"{_DATA}/mineral_v3_vla_4task/vla_4task_dualcam_preview.png"
     grid.save(out)
     print(f"[SAVED DUAL-CAM PREVIEW] {out}")

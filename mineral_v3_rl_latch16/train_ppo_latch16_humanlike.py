@@ -3,11 +3,15 @@
 Supports Implicit PD, GPU tactile (32D), anti-farming reward, and per-substep
 penetration / self-contact physical acceptance tracking.
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import argparse
 import json
 import resource
 import time
-from pathlib import Path
 
 import torch
 import torch.nn as nn
@@ -107,7 +111,7 @@ def main():
     ap.add_argument("--no-tactile", action="store_true")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--resume", type=str, default="")
-    ap.add_argument("--out-dir", type=str, default="/home/zjh/mineral_v3_rl_latch16/runs/left_n2048_v2_implicit")
+    ap.add_argument("--out-dir", type=str, default=f"{_DATA}/mineral_v3_rl_latch16/runs/left_n2048_v2_implicit")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)

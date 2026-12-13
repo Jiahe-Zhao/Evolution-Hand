@@ -7,7 +7,7 @@ import numpy as np
 import mujoco as mj
 import trimesh
 
-ROOT = Path('/home/zjh/Evolution_PC')
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'scripts/unpack_ax50.py').is_file())
 pkg = ROOT / 'outputs/ax50_visualskin_v3_0_0'
 sys.path[:0] = [str(pkg), str(pkg / 'tools')]
 import ax50_visualskin  # noqa: F401

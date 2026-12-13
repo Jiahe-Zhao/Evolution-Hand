@@ -1,13 +1,15 @@
 """Build 6-Task Unified Dual-Camera V5 dataset by appending fruit02 (tid=4) & nut15 (tid=5)
 P0-PPO experts to demos_4task_dualcam_v4.pt."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import os
 os.environ['MUJOCO_GL'] = 'egl'
 import sys, time
-from pathlib import Path
 import torch
 
-sys.path.insert(0, '/home/zjh/mineral_v3_rl_multi5')
-sys.path.insert(0, '/home/zjh/mineral_v3_vla_4task')
 
 from env_multi9_gpu import MineralV3Multi5GPUEnv
 from train_ppo_multi9_p0 import ActorCritic
@@ -82,10 +84,10 @@ def collect_new_ppo(scene_name, task_id, ckpt_path, N, stride_t, max_demos=150):
     return res
 
 
-p4 = collect_new_ppo('fruit02', 4, '/home/zjh/mineral_v3_rl_multi5/runs_p0_2stage/fruit02_s3/ckpt_best.pt', N=192, stride_t=1, max_demos=150)
-p5 = collect_new_ppo('nut15',   5, '/home/zjh/mineral_v3_rl_multi5/runs_p0_2stage/nut15_s2/ckpt_best.pt',   N=256, stride_t=2, max_demos=150)
+p4 = collect_new_ppo('fruit02', 4, f'{_DATA}/mineral_v3_rl_multi5/runs_p0_2stage/fruit02_s3/ckpt_best.pt', N=192, stride_t=1, max_demos=150)
+p5 = collect_new_ppo('nut15',   5, f'{_DATA}/mineral_v3_rl_multi5/runs_p0_2stage/nut15_s2/ckpt_best.pt',   N=256, stride_t=2, max_demos=150)
 
-v4 = torch.load('/home/zjh/mineral_v3_vla_4task/demos_4task_dualcam_v4.pt', map_location='cpu', weights_only=False)
+v4 = torch.load(f'{_DATA}/mineral_v3_vla_4task/demos_4task_dualcam_v4.pt', map_location='cpu', weights_only=False)
 head = torch.cat([v4['head_u8'], torch.stack(p4[0] + p5[0], dim=0)], dim=0)
 wrist = torch.cat([v4['wrist_u8'], torch.stack(p4[1] + p5[1], dim=0)], dim=0)
 obs = torch.cat([v4['obs'], torch.stack(p4[2] + p5[2], dim=0)], dim=0)
@@ -95,7 +97,7 @@ tid = torch.cat([v4['task_id'], torch.tensor(p4[4] + p5[4], dtype=torch.long)], 
 obs_mean = obs.mean(dim=0)
 obs_std = obs.std(dim=0).clamp(min=0.05)
 
-out_path = Path('/home/zjh/mineral_v3_vla_4task/demos_6task_dualcam_v5.pt')
+out_path = Path(f'{_DATA}/mineral_v3_vla_4task/demos_6task_dualcam_v5.pt')
 torch.save({
     'head_u8': head, 'wrist_u8': wrist, 'obs': obs, 'chunk': chunk, 'task_id': tid,
     'obs_mean': obs_mean, 'obs_std': obs_std,

@@ -1,13 +1,14 @@
 """Replace latch16 open-loop demos in demos_4task_dualcam_v3.pt with P0-PPO latch16 expert demos (ckpt_iter1300.pt)."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import os
 os.environ['MUJOCO_GL'] = 'egl'
 import sys, time
-from pathlib import Path
 import torch
 
-sys.path.insert(0, '/home/zjh/mineral_v3_rl_latch16')
-sys.path.insert(0, '/home/zjh/mineral_v3_rl_multi5')
-sys.path.insert(0, '/home/zjh/mineral_v3_vla_4task')
 
 from env_gpu_v2 import MineralV3Latch16GPUEnvV2
 from train_ppo_gpu_v2 import ActorCritic, RunningMeanStdGPU
@@ -23,7 +24,7 @@ env = MineralV3Latch16GPUEnvV2(
     rand_xyz_m=0.010, rand_rot_rad=0.025, rand_finger_rad=0.03, seed=401,
 )
 ren = DualCamEGLRenderer(env.solver.mj_model, 'latch16', width=224, height=224)
-ckpt = torch.load('/home/zjh/mineral_v3_rl_latch16/runs/left_n1024_p0_ft/ckpt_iter1300.pt', map_location='cuda:0', weights_only=False)
+ckpt = torch.load(f'{_DATA}/mineral_v3_rl_latch16/runs/left_n1024_p0_ft/ckpt_iter1300.pt', map_location='cuda:0', weights_only=False)
 ac = ActorCritic(env.obs_dim, env.act_dim).cuda()
 ac.load_state_dict(ckpt['model'])
 ac.eval()
@@ -71,7 +72,7 @@ print(f'[DUAL V4 0: latch16 PPO] {int(passed.sum())}/{N} SR, {int(phys_p.sum())}
 ren.close(); del env; torch.cuda.empty_cache()
 
 # Merge with tasks 1, 2, 3 from demos_4task_dualcam_v3.pt
-v3 = torch.load('/home/zjh/mineral_v3_vla_4task/demos_4task_dualcam_v3.pt', map_location='cpu', weights_only=False)
+v3 = torch.load(f'{_DATA}/mineral_v3_vla_4task/demos_4task_dualcam_v3.pt', map_location='cpu', weights_only=False)
 keep_mask = v3['task_id'] != 0
 head = torch.cat([torch.stack(p0[0], dim=0), v3['head_u8'][keep_mask]], dim=0)
 wrist = torch.cat([torch.stack(p0[1], dim=0), v3['wrist_u8'][keep_mask]], dim=0)
@@ -82,7 +83,7 @@ tid = torch.cat([torch.tensor(p0[4], dtype=torch.long), v3['task_id'][keep_mask]
 obs_mean = obs_all.mean(dim=0)
 obs_std = obs_all.std(dim=0).clamp(min=0.05)
 
-out_path = Path('/home/zjh/mineral_v3_vla_4task/demos_4task_dualcam_v4.pt')
+out_path = Path(f'{_DATA}/mineral_v3_vla_4task/demos_4task_dualcam_v4.pt')
 torch.save({
     'head_u8': head, 'wrist_u8': wrist, 'obs': obs_all, 'chunk': chunk, 'task_id': tid,
     'obs_mean': obs_mean, 'obs_std': obs_std,

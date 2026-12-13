@@ -1,18 +1,17 @@
 """Record fixed-endframe HD Dual-Cam videos + 2x3 grid + 6-row contact sheet for V6 Humanlike 6-task VLA."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from mineral_paths import ROOT as _ROOT, DATA as _DATA
+
 import os
 os.environ["MUJOCO_GL"] = "egl"
 
 import subprocess
-import sys
-from pathlib import Path
 import numpy as np
 import torch
 from PIL import Image, ImageDraw
 
-sys.path.insert(0, "/home/zjh/mineral_v3_rl_latch16")
-sys.path.insert(0, "/home/zjh/mineral_v3_rl_multi5")
-sys.path.insert(0, "/home/zjh/mineral_v3_vla_rft")
-sys.path.insert(0, "/home/zjh/mineral_v3_vla_4task")
 
 from env_latch16_humanlike import MineralV3Latch16GPUEnvV2 as HumanlikeLatch16Env
 from env_humanlike_gpu import MineralV3Multi5GPUEnv as HumanlikeMultiEnv
@@ -58,7 +57,7 @@ def make_env(tid, N=16):
 
 def main():
     device = torch.device("cuda:0")
-    ckpt_path = "/home/zjh/mineral_v3_vla_4task/runs/dualcam_6task_v6_humanlike_sft6k_rft50/vla_dualcam6_v6_rft_best_pass.pt"
+    ckpt_path = f"{_DATA}/mineral_v3_vla_4task/runs/dualcam_6task_v6_humanlike_sft6k_rft50/vla_dualcam6_v6_rft_best_pass.pt"
     ck = torch.load(ckpt_path, map_location=device, weights_only=False)
     policy = DualCamMultiTaskSmolVLA(obs_dim=312, act_dim=27, task_prompts=ck["task_prompts"], chunk_size=8, unfreeze_last_k=0, init_std=0.008)
     policy.load_state_dict(ck["model"])
@@ -67,7 +66,7 @@ def main():
     obs_std = ck["obs_std"].to(device)
     chunk_scale = torch.as_tensor(ck["chunk_scale"], dtype=torch.float32, device=device)
 
-    out_dir = Path("/home/zjh/mineral_v3_vla_4task/videos_v6_humanlike")
+    out_dir = Path(f"{_DATA}/mineral_v3_vla_4task/videos_v6_humanlike")
     out_dir.mkdir(parents=True, exist_ok=True)
     N = 16
     all_mp4s = []
