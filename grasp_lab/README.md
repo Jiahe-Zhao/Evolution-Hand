@@ -44,3 +44,20 @@ F 首抓沿用 E。后续按上次物理结果选择动作。深穿透或高重�
 共用 P4.2D 的 H54 模型来源、分支顺序和物理门槛。远端 2026-12-17 工作稿 P4.2J 在 20 种拓扑 × 32 个物体条件中考察同池 48 条候选的前四命中，旧排序 95/640、新排序 118/640。该工作稿未提交到本分支。这里固定 H54、使用新石块并依据上次结果重新生成候选，不能把两个百分比直接当作手型差距。对接时以 hand、digits、stone、pos、com、mass、D、mu 为配对键，同时记录每次路径预算、预演预算、控制器及试验序号。先用相同物体条件、同一候选池比较首轮排序，再单列允许反馈重试时的恢复率。不要把控制器补偿计作手型本身收益。当前只完成接口和指标对照，未运行跨拓扑联合评测。
 
 视频为正常速度主轨迹，末尾显示独立复验结果。21 号滑落后换姿态，70 号负 X 推力失败后补紧，85 号减压失败再换姿态，16 号展示 E 比 F 更早通过的反例。
+
+## 20 种拓扑 × 原始与自适应控制
+
+[跨手型配对报告](topology/README.md) · [各手型数据](topology/hands.csv) · [同步回放](topology/paired.mp4)
+
+本轮使用 20 份原版 P4.1 XML，冻结 Critic v3，关闭跨任务经验检索，独立比较 E 与 F。在上面完成安装和 setup_lab.py 后，直接从 grasp_lab 目录运行以下命令，无需先做 H54 单手实验。
+
+```bash
+python bench_topology.py
+python audit_topology.py
+python -m pip install pillow playwright
+npm ci --ignore-scripts
+python plot_topology.py
+python movie_topology.py
+```
+
+前两条用于仿真和审核，后四条用于重新制图及视频。视频使用 Chrome、ffmpeg 和本机临时端口，不需要启动网站。中文字体默认取 macOS 华文黑体，可设置 CJK_FONT。批处理默认 7 个进程，可用 WORKERS 调整。runs/topology 保存每个配对的原始记录，重复运行从缺失的配对继续。修改模型或测试参数后应使用独立目录。不同平台浮点结果可能有差异，以本机跑出的配对记录核对回放。
