@@ -73,3 +73,9 @@ python movie_topology.py
 [49 格热力图、64 块新石头的独立复验与复现步骤](mount_scan/README.md) · [同步回放](mount_scan/paired.mp4) · [配对效应](mount_scan/effects.csv)
 
 延续结构消融使用的 H54 原始尺寸和 E 控制器。只改变拇指朝向及向掌根的位移，未改默认模型。
+
+## H54 拇指 15° 至 30° 扩展搜索
+
+[56 组热力图和独立复验](mount_ext/README.md) · [首抓同步对照与接触力](mount_ext/paired.mp4)
+
+沿用掌体与拇指首段参与自碰撞的设置。+15°、5 mm 在筛选集领先，+15°、9 mm 在独立集领先，暂不替换基准。

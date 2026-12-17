@@ -25,8 +25,8 @@ def choose(split):
             clips.append((name,i,keys))
     return clips
 
-def panel(page,key,i,checks,split,seed):
-    row=read(split,key,i)
+def panel(page,key,i,checks,split,seed,reader=read):
+    row=reader(split,key,i)
     c=lab.config('H54','E')
     m,o,_,_=lab.build(key,i,seed)
     assert o['stone']==row['stone']

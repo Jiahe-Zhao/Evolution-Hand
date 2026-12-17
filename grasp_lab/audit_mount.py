@@ -15,24 +15,24 @@ def check_split(seed=TEST):
             prior.update(map(int,data[k]['stones']))
     assert len(set(ids))==64 and not prior.intersection(ids)
     return ids
-def save(name,rows):
-    with (OUT/name).open('w',newline='') as f:
+def save(name,rows,folder=OUT):
+    with (folder/name).open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
 
-def audit(split,keys,n,seed):
+def audit(split,keys,n,seed,*,grid=GRID,reader=read,reference=CONTROL[0]):
     ids=stones(seed,n)
     summary=[];cases=[];trials=[];outcomes={}
-    base=[read(split,CONTROL[0],i) for i in range(n)]
+    base=[reader(split,reference,i) for i in range(n)]
     for k in keys:
-        mm,deg=GRID[k]
-        rows=[read(split,k,i) for i in range(n)]
+        mm,deg=grid[k]
+        rows=[reader(split,k,i) for i in range(n)]
         for i,(r,ref) in enumerate(zip(rows,base)):
             assert r['key']==k and r['stone']==ids[i] and r['case']==i+1
             assert all(r[f]==ref[f] for f in ('stone','pos','com','mass','bend','thumb','arc','spread','torque'))
             assert r['hand']=='H54' and r['dof']==25 and r['neq']==0
-            np.testing.assert_allclose(np.subtract(r['base'],ref['base'])*1000,[-mm,0,0],atol=1e-7)
+            np.testing.assert_allclose(np.subtract(r['base'],ref['base'])*1000,[grid[reference][0]-mm,0,0],atol=1e-7)
             a=np.radians(deg/2)
             np.testing.assert_allclose(r['quat'],[np.cos(a),0,0,np.sin(a)],atol=1e-8)
             ts=r['attempts']
