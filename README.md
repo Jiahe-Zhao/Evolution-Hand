@@ -1,4 +1,6 @@
 # Evolution Hand
+**[MorphLab 开发者入口与复现实验](MORPHLAB.md) · [平台开发交接](docs/MorphLab_Platform_HandOff.md)**
+
 **2026-12-13 · [Mineral v3 / V7 从零安装、六任务双相机验证和权重加载](docs/P0_V7.md)**
 
 当前状态与阅读入口：[项目简报](docs/CURRENT_STATUS.md)。历史正文按需查看压缩归档。

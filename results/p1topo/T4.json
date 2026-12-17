@@ -1,0 +1,57 @@
+{
+  "actions": [
+    "arch_2",
+    "digit_2_abduct",
+    "digit_2_flex_1",
+    "digit_2_flex_2",
+    "arch_3",
+    "digit_3_abduct",
+    "digit_3_flex_1",
+    "digit_3_flex_2",
+    "arch_4",
+    "digit_4_abduct",
+    "digit_4_flex_1",
+    "digit_4_flex_2",
+    "thumb_sweep",
+    "arch_1",
+    "thumb_axial",
+    "digit_1_flex_1",
+    "digit_1_flex_2"
+  ],
+  "dependent": {
+    "digit_2_flex_3": "digit_2_flex_2",
+    "digit_3_flex_3": "digit_3_flex_2",
+    "digit_4_flex_3": "digit_4_flex_2"
+  },
+  "tactile": [
+    "link_2_0",
+    "link_2_1",
+    "link_2_2",
+    "link_2_3",
+    "link_3_0",
+    "link_3_1",
+    "link_3_2",
+    "link_3_3",
+    "link_4_0",
+    "link_4_1",
+    "link_4_2",
+    "link_4_3",
+    "link_1_0",
+    "link_1_1",
+    "link_1_2"
+  ],
+  "pairs": [
+    [
+      "thumb",
+      "index"
+    ],
+    [
+      "thumb",
+      "middle"
+    ],
+    [
+      "thumb",
+      "ring"
+    ]
+  ]
+}
