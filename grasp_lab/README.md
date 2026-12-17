@@ -61,3 +61,9 @@ python movie_topology.py
 ```
 
 前两条用于仿真和审核，后四条用于重新制图及视频。视频使用 Chrome、ffmpeg 和本机临时端口，不需要启动网站。中文字体默认取 macOS 华文黑体，可设置 CJK_FONT。批处理默认 7 个进程，可用 WORKERS 调整。runs/topology 保存每个配对的原始记录，重复运行从缺失的配对继续。修改模型或测试参数后应使用独立目录。不同平台浮点结果可能有差异，以本机跑出的配对记录核对回放。
+
+## 三项结构消融与拇指独立复测
+
+[报告、对照图与复现步骤](structure/README.md) · [四格同步回放](structure/paired.mp4) · [新石块复验](structure/independent.csv)
+
+沿用 20 手型比较的 E 控制器与 32 个物体条件，单独改变力矩、普通指屈曲范围与联动、拇指安装。原 XML 和默认控制不变。

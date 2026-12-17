@@ -1,0 +1,233 @@
+{
+  "H54": {
+    "hand": "H54",
+    "torque": "",
+    "arc": 0,
+    "couple": false,
+    "sync": false,
+    "dx": 0,
+    "dz": 0,
+    "ry": 0,
+    "rz": 0
+  },
+  "H64": {
+    "hand": "H64",
+    "torque": "",
+    "arc": 0,
+    "couple": false,
+    "sync": false,
+    "dx": 0,
+    "dz": 0,
+    "ry": 0,
+    "rz": 0
+  },
+  "H53": {
+    "hand": "H53",
+    "torque": "",
+    "arc": 0,
+    "couple": false,
+    "sync": false,
+    "dx": 0,
+    "dz": 0,
+    "ry": 0,
+    "rz": 0
+  },
+  "H52": {
+    "hand": "H52",
+    "torque": "",
+    "arc": 0,
+    "couple": false,
+    "sync": false,
+    "dx": 0,
+    "dz": 0,
+    "ry": 0,
+    "rz": 0
+  },
+  "six_match": {
+    "hand": "H64",
+    "torque": "match",
+    "arc": 0,
+    "couple": false,
+    "sync": false,
+    "dx": 0,
+    "dz": 0,
+    "ry": 0,
+    "rz": 0
+  },
+  "six_shift": {
+    "hand": "H64",
+    "torque": "shift",
+    "arc": 0,
+    "couple": false,
+    "sync": false,
+    "dx": 0,
+    "dz": 0,
+    "ry": 0,
+    "rz": 0
+  },
+  "five_low": {
+    "hand": "H54",
+    "torque": "low",
+    "arc": 0,
+    "couple": false,
+    "sync": false,
+    "dx": 0,
+    "dz": 0,
+    "ry": 0,
+    "rz": 0
+  },
+  "three_short": {
+    "hand": "H53",
+    "torque": "",
+    "arc": 3,
+    "couple": false,
+    "sync": false,
+    "dx": 0,
+    "dz": 0,
+    "ry": 0,
+    "rz": 0
+  },
+  "four_short": {
+    "hand": "H54",
+    "torque": "",
+    "arc": 3,
+    "couple": false,
+    "sync": false,
+    "dx": 0,
+    "dz": 0,
+    "ry": 0,
+    "rz": 0
+  },
+  "four_link": {
+    "hand": "H54",
+    "torque": "",
+    "arc": 0,
+    "couple": true,
+    "sync": false,
+    "dx": 0,
+    "dz": 0,
+    "ry": 0,
+    "rz": 0
+  },
+  "four_short_link": {
+    "hand": "H54",
+    "torque": "",
+    "arc": 3,
+    "couple": true,
+    "sync": false,
+    "dx": 0,
+    "dz": 0,
+    "ry": 0,
+    "rz": 0
+  },
+  "dx+": {
+    "hand": "H54",
+    "torque": "",
+    "arc": 0,
+    "couple": false,
+    "sync": false,
+    "dx": 5,
+    "dz": 0,
+    "ry": 0,
+    "rz": 0
+  },
+  "dx-": {
+    "hand": "H54",
+    "torque": "",
+    "arc": 0,
+    "couple": false,
+    "sync": false,
+    "dx": -5,
+    "dz": 0,
+    "ry": 0,
+    "rz": 0
+  },
+  "dz+": {
+    "hand": "H54",
+    "torque": "",
+    "arc": 0,
+    "couple": false,
+    "sync": false,
+    "dx": 0,
+    "dz": 4,
+    "ry": 0,
+    "rz": 0
+  },
+  "dz-": {
+    "hand": "H54",
+    "torque": "",
+    "arc": 0,
+    "couple": false,
+    "sync": false,
+    "dx": 0,
+    "dz": -4,
+    "ry": 0,
+    "rz": 0
+  },
+  "ry+": {
+    "hand": "H54",
+    "torque": "",
+    "arc": 0,
+    "couple": false,
+    "sync": false,
+    "dx": 0,
+    "dz": 0,
+    "ry": 7.5,
+    "rz": 0
+  },
+  "ry-": {
+    "hand": "H54",
+    "torque": "",
+    "arc": 0,
+    "couple": false,
+    "sync": false,
+    "dx": 0,
+    "dz": 0,
+    "ry": -7.5,
+    "rz": 0
+  },
+  "rz+": {
+    "hand": "H54",
+    "torque": "",
+    "arc": 0,
+    "couple": false,
+    "sync": false,
+    "dx": 0,
+    "dz": 0,
+    "ry": 0,
+    "rz": 7.5
+  },
+  "rz-": {
+    "hand": "H54",
+    "torque": "",
+    "arc": 0,
+    "couple": false,
+    "sync": false,
+    "dx": 0,
+    "dz": 0,
+    "ry": 0,
+    "rz": -7.5
+  },
+  "link_sync": {
+    "hand": "H54",
+    "torque": "",
+    "arc": 0,
+    "couple": true,
+    "sync": true,
+    "dx": 0,
+    "dz": 0,
+    "ry": 0,
+    "rz": 0
+  },
+  "free_sync": {
+    "hand": "H54",
+    "torque": "",
+    "arc": 0,
+    "couple": false,
+    "sync": true,
+    "dx": 0,
+    "dz": 0,
+    "ry": 0,
+    "rz": 0
+  }
+}

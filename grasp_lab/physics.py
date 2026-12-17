@@ -20,8 +20,10 @@ def sample(h,seed,i):
  rot=R.from_euler('yx',[yaw,tilt],degrees=True)
  com=rng.normal(size=3);com=com/np.linalg.norm(com)*5*rng.random()**(1/3)
  return dict(shape=h,seed=seed,i=i,x=x,z=z,height=height,tilt=tilt,yaw=yaw,quat=np.roll(rot.as_quat(),1).tolist(),com=com.tolist(),mu=rng.uniform(.4,1),mass=rng.uniform(20,150),D=rng.uniform(40,60),stone=int(rng.integers(1,10000000)))
-def model(name,o):
- x=hand_xml(name,o.get('digits',{}));b=ET.SubElement(x.find('worldbody'),'body',simple='false',name='object');ET.SubElement(b,'freejoint')
+def model(name,o,edit=None):
+ x=hand_xml(name,o.get('digits',{}))
+ if edit is not None:edit(x)
+ b=ET.SubElement(x.find('worldbody'),'body',simple='false',name='object');ET.SubElement(b,'freejoint')
  h=o['shape'];r=o['D']/2000;kw=dict(type=h,size=str(r))
  if h=='box':kw['size']=fmt([r*.85,r,r*1.35])
  if h=='cylinder':kw['size']=fmt([r,r*1.9])
@@ -97,6 +99,11 @@ def paths(m,o,rng):
   if k==0:base=item
   if score>best:best=score;opt=item
   yield score,(start,ids,base,item,feas)
+def _sync_distal(ctrl,pairs):
+ # Orthogonal projection onto the 1:1 distal linkage. Same combined target.
+ if pairs is not None:
+  ctrl[pairs]=ctrl[pairs].mean(axis=1,keepdims=True)
+
 def preview(m,o,plan,c):
  u=m.nu;d=mj.MjData(m);start,ids,base,opt,feas=plan
  q,dirs,k,num,ok=base if c==1 else opt
@@ -109,6 +116,7 @@ def preview(m,o,plan,c):
   if i<700:d.qpos[u:]=o['pos'];d.qvel[u:]=0
   if i<=600 or c>=3 and i%5==0:
    a=min(i/600,1);d.ctrl[:]=np.clip(start+(q-start)*a+(force@dirs)*max(0,10*a-9),*m.jnt_range[:u].T)
+   _sync_distal(d.ctrl,o.get('_sync_pairs'))
   mj.mj_step(m,d);sense=np.zeros(len(dirs));normal=0
   for j,ctc in enumerate(d.contact):
    if ctc.dist>=0:continue
@@ -152,6 +160,7 @@ def execute(m,o,plan,c,record=None):
   if i<700:d.qpos[u:]=o['pos'];d.qvel[u:]=0
   if i<=600 or c>=3 and i%5==0:
    a=min(i/600,1);d.ctrl[:]=np.clip(start+(q-start)*a+(force@dirs)*max(0,10*a-9),*m.jnt_range[:u].T)
+   _sync_distal(d.ctrl,o.get('_sync_pairs'))
   mj.mj_step(m,d);sense=np.zeros(len(dirs));normal=0
   for j,ctc in enumerate(d.contact):
    if ctc.dist>=0:continue
@@ -174,7 +183,7 @@ def execute(m,o,plan,c,record=None):
   if i>=700:slip=max(slip,1000*np.linalg.norm(d.qpos[u:u+3]-p))
   if i==1099:last=d.qpos[u:u+3].copy()
   if i>=1100:contact+=normal>.01;drift=max(drift,1000*np.linalg.norm(d.qpos[u:u+3]-last))
-  if record and i%10==0:record(i,d,normal)
+  if record and i%getattr(record,'stride',10)==0:record(i,d,normal)
   if peak>.8 or slip>10:break
  assert np.isfinite(d.qpos).all() and not any(v.number for v in d.warning)
  stable=int(i==1199 and peak<=.8 and slip<=10 and drift<=1 and contact>=90)
