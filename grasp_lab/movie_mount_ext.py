@@ -16,13 +16,14 @@ def choose(keys):
             chosen.append(min(pool,key=lambda p:(sum(t[0]['all9']!=s for t,s in zip(p[1:],target)),p[0]))[0])
     return chosen
 
-def paint(panels,i,n):
+def paint(panels,i,n,size=None):
     im=Image.new('RGB',(1600,1030),'#0c1826')
     d=ImageDraw.Draw(im)
     white,dim='#f1f6fb','#aac0d4'
     def txt(x,y,t,size=23,col=white):
         d.text((x,y),t,font=font(size),fill=col,anchor='lm')
-    txt(35,50,f'H54    /    新石块 {i+1:02d}    /    首抓同步对照',33)
+    prefix=f'H54  /  {size} mm' if size else 'H54'
+    txt(35,50,f'{prefix}    /    新石块 {i+1:02d}    /    首抓同步对照',33)
     txt(1030,50,'1×     700 ms 撤托      '+(f'{n*40:4} ms' if n<30 else '结果停帧'),24,dim)
     ceiling=max(1,math.ceil(max(f[1] for p in panels for f in p[3])))
     for j,(key,t,shots,frames,final) in enumerate(panels):

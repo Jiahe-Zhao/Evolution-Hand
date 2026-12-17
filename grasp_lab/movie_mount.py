@@ -27,7 +27,7 @@ def choose(split):
 
 def panel(page,key,i,checks,split,seed,reader=read):
     row=reader(split,key,i)
-    c=lab.config('H54','E')
+    c=dict(lab.config('H54','E'),size=lab.V[key].size_mm)
     m,o,_,_=lab.build(key,i,seed)
     assert o['stone']==row['stone']
     q,_,remaining=lab.calibrate(m,o)

@@ -14,6 +14,7 @@ class Variant:
     arc:float=0
     couple:bool=False
     sync:bool=False
+    size_mm:int=50
     check_mount:bool=False
     dx:float=0
     dz:int=0
@@ -34,7 +35,7 @@ def refcap(h):
     return float(create(config(h,'E'),h,0)[0].actuator_forcerange[0,1])
 
 def build(key,i,stone_seed=SEED):
-    v=V[key];h=v.hand;c=config(h,'E')
+    v=V[key];h=v.hand;c=dict(config(h,'E'),size=v.size_mm)
     o=bank(stone_seed,i,'rock',mass=c['mass'],D=c['size'],mu=c['mu']);o['digits']={}
     def edit(x):
         if v.check_mount:
@@ -70,7 +71,7 @@ def trial(key,i,stone_seed=SEED):
     if v.sync:o['_sync_pairs']=b[:,-2:]
     q,initial,remaining=calibrate(m,o);o['pregrasp']=q.tolist()
     lim=m.actuator_forcerange[:,1]
-    row=dict(key=key,hand=h,case=i+1,stone=o['stone'],pos=o['pos'],com=o['com'],
+    row=dict(key=key,hand=h,size_mm=o['D'],object_mass=m.body_mass[-1],radius=m.geom_rbound[-1],case=i+1,stone=o['stone'],pos=o['pos'],com=o['com'],
          pre=q,remaining=remaining,dof=m.nu,neq=m.neq,torque=lim.sum(),
          bend=lim[b[0,0]],spread=lim[spread[0]],thumb=lim[-5:].sum(),
          arc=m.jnt_range[b[0],1].sum(),mass=m.body_mass[:-1].sum(),
@@ -92,7 +93,7 @@ def trial(key,i,stone_seed=SEED):
                 thumb_sat=int((r[:,-5:]>=.999999).any(1).sum()),
                 peak_load=float(r.max()),bend_load=float(r[:,b].max()),steps=len(pos)))
         return record,save
-    row['attempts']=attempts(dict(config(h,'E'),_hand=h),m,o,i,False,factory)['attempts']
+    row['attempts']=attempts(dict(config(h,'E'),_hand=h,size=v.size_mm),m,o,i,False,factory)['attempts']
     return row
 def job(key,i,stone_seed=SEED,dest=WORK):
     row=trial(key,i,stone_seed);p=dest/f'{key}_{i}.json'

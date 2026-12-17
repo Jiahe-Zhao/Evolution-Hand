@@ -79,3 +79,9 @@ python movie_topology.py
 [56 组热力图和独立复验](mount_ext/README.md) · [首抓同步对照与接触力](mount_ext/paired.mp4)
 
 沿用掌体与拇指首段参与自碰撞的设置。+15°、5 mm 在筛选集领先，+15°、9 mm 在独立集领先，暂不替换基准。
+
+## H54 跨尺寸复验
+
+[200 块新石头、三档尺寸的配对统计](mount_size/README.md) · [同步回放](mount_size/paired.mp4)
+
+固定 +15°，比较向掌根移动 5 mm 与 9 mm。三档等权通过率提高 4.67 个百分点，60 mm 的主要失败表现为滑移。
