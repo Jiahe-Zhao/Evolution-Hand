@@ -14,7 +14,8 @@ class Variant:
     arc:float=0
     couple:bool=False
     sync:bool=False
-    dx:int=0
+    check_mount:bool=False
+    dx:float=0
     dz:int=0
     ry:float=0
     rz:float=0
@@ -36,6 +37,9 @@ def build(key,i,stone_seed=SEED):
     v=V[key];h=v.hand;c=config(h,'E')
     o=bank(stone_seed,i,'rock',mass=c['mass'],D=c['size'],mu=c['mu']);o['digits']={}
     def edit(x):
+        if v.check_mount:
+            contact=x.find('contact')
+            contact.remove(contact.find("exclude[@body1='palm'][@body2='link_1_0']"))
         if v.dx or v.dz or v.ry or v.rz:
             root=x.find(".//body[@name='thumb_cmc_base']")
             root.set('pos',fmt(np.fromstring(root.get('pos'),sep=' ')+np.array([v.dx,0,v.dz])*.001))

@@ -67,3 +67,9 @@ python movie_topology.py
 [报告、对照图与复现步骤](structure/README.md) · [四格同步回放](structure/paired.mp4) · [新石块复验](structure/independent.csv)
 
 沿用 20 手型比较的 E 控制器与 32 个物体条件，单独改变力矩、普通指屈曲范围与联动、拇指安装。原 XML 和默认控制不变。
+
+## H54 拇指安装二维搜索
+
+[49 格热力图、64 块新石头的独立复验与复现步骤](mount_scan/README.md) · [同步回放](mount_scan/paired.mp4) · [配对效应](mount_scan/effects.csv)
+
+延续结构消融使用的 H54 原始尺寸和 E 控制器。只改变拇指朝向及向掌根的位移，未改默认模型。
